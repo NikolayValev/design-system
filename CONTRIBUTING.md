@@ -83,8 +83,8 @@ On merge to `main`:
 ### Release Pipeline Contract
 
 - Publishing is handled only by `.github/workflows/release.yml`.
-- Repository secret `NPM_TOKEN` is required for publish runs.
-- The workflow validates npm auth (`npm whoami`) before `changeset publish`.
+- npm auth is [trusted publishing](https://docs.npmjs.com/trusted-publishers) (GitHub OIDC). There is no `NPM_TOKEN` secret; each published package registers `release.yml` as its trusted publisher on npmjs.com. See [docs/SETUP_NPM_PUBLISH.md](docs/SETUP_NPM_PUBLISH.md).
+- Renaming `release.yml` or publishing from another workflow breaks publishing until the trusted publisher on npmjs.com is updated to match.
 - If no changesets are present, the workflow attempts to publish any unpublished packages.
 
 ## Development

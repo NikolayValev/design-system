@@ -1,10 +1,11 @@
 # NPM Publish Setup
 
-One package is published to npm under `@nikolayvalev`:
+Two packages are published to npm under `@nikolayvalev`:
 
 | Package                       | npm                                           |
 | ----------------------------- | --------------------------------------------- |
 | `@nikolayvalev/design-system` | Components, CLI, VDE visions + per-vision CSS |
+| `@nikolayvalev/command-panel` | Generative-UI chat engine                     |
 
 The MCP server (`@nikolayvalev/design-system-mcp`) is **not** published to npm — it is marked `private` and ships as a hosted Vercel endpoint, so Changesets skips it.
 
@@ -12,32 +13,43 @@ Publishing is handled by [Changesets](https://github.com/changesets/changesets) 
 
 ---
 
-## One-time setup
+## How CI authenticates
 
-### 1. Create an npm automation token
+`release.yml` uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers). The job
+has `id-token: write`; at publish time npm exchanges GitHub's OIDC token for a short-lived
+credential scoped to that one publish. There is no `NPM_TOKEN` secret, and nothing expires.
+Every version published this way carries a provenance attestation.
 
-1. Log in to [npmjs.com](https://www.npmjs.com) as the account that owns the `@nikolayvalev` scope
-2. **Account → Access Tokens → Generate New Token → Classic Token → Automation**
-3. Copy the token (starts with `npm_…`)
+We moved off tokens after 3.0.0 failed to publish: npm caps write tokens at 90 days, the
+`NPM_TOKEN` secret expired, and npm reports a rejected token on publish as `E404 Not Found`.
 
-> Use a **Classic Automation** token, not a Granular one. Automation tokens authenticate with `npm whoami`, bypass 2FA in CI, and can create new packages in the scope. Granular tokens often return `401` on `whoami` and `E404` on publish (npm masks auth failures as 404).
->
-> Verify the token locally before adding it to CI — it should print your username:
->
-> ```bash
-> printf '//registry.npmjs.org/:_authToken=%s\n' "npm_YOURTOKEN" > /tmp/npmrc
-> npm whoami --registry=https://registry.npmjs.org --userconfig /tmp/npmrc
-> ```
+Requirements the workflow already meets — keep them when editing it:
 
-### 2. Add the token to GitHub secrets
+- `permissions: id-token: write`
+- npm ≥ 11.5.1 on the runner (`changeset publish` → `pnpm publish` → `npm publish`)
+- no `NPM_TOKEN` in the Changesets step's env — if it is set, `changesets/action` writes it
+  to `.npmrc` and npm uses the token instead of OIDC
+- each package's `repository.url` is exactly `https://github.com/NikolayValev/design-system`;
+  npm checks it against the provenance and rejects a mismatch
 
-1. Go to your repo on GitHub → **Settings → Secrets and variables → Actions**
-2. Click **New repository secret**
-3. Name: `NPM_TOKEN`
-4. Value: paste the raw token (do NOT wrap it in quotes or prefix with `_authToken=`)
-5. Save
+## One-time setup (per package)
 
-That's it — the release workflow will detect it and publish on the next changeset.
+Do this on [npmjs.com](https://www.npmjs.com), as the account that owns the `@nikolayvalev`
+scope, for **every** published package:
+
+1. Package page → **Settings → Trusted Publisher → GitHub Actions**
+2. Organization or user: `NikolayValev`
+3. Repository: `design-system`
+4. Workflow filename: `release.yml`
+5. Environment: leave blank
+6. Save
+
+The package has to exist on npm before a trusted publisher can be attached. A **new**
+package therefore needs its first version published by hand (see below), then this setup.
+
+After the first CI publish succeeds, lock the package down: **Settings → Publishing access →
+Require two-factor authentication and disallow tokens**. Trusted publishing keeps working;
+tokens, including leaked ones, are refused.
 
 ---
 
@@ -59,12 +71,16 @@ git push
 
 ---
 
-## Manual publish (emergency)
+## Manual publish (emergency, or a brand-new package)
+
+Prefer re-running the **Release** workflow (`gh workflow run release.yml`). If CI genuinely
+can't publish, publish from a clean checkout of `main` with your own interactive login —
+packages set to "disallow tokens" refuse automation tokens:
 
 ```bash
+npm login               # completes 2FA in the browser
 pnpm install --frozen-lockfile
-pnpm run build          # builds all packages
-NPM_TOKEN=npm_xxx pnpm run release
+pnpm run release        # builds @nikolayvalev/* and runs changeset publish
 ```
 
 ---
@@ -73,4 +89,6 @@ NPM_TOKEN=npm_xxx pnpm run release
 
 ```bash
 npm info @nikolayvalev/design-system
+# non-empty output = published through trusted publishing, with provenance
+npm view @nikolayvalev/design-system@<version> dist.attestations
 ```
