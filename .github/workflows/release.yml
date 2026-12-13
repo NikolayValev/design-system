@@ -11,6 +11,8 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 permissions:
   contents: write
   pull-requests: write
+  # npm trusted publishing: the publish step exchanges a GitHub OIDC token for
+  # a short-lived npm credential. There is no NPM_TOKEN secret to expire.
   id-token: write
 
 jobs:
@@ -26,12 +28,14 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           registry-url: https://registry.npmjs.org
-          
+
+      # pnpm 9 hands the upload to `npm publish`, and npm only speaks trusted
+      # publishing from 11.5.1.
       - name: Use npm with trusted publishing support
         run: npm install -g npm@^11.5.1
-        
+
       - name: Enable pnpm
         run: corepack enable
 
@@ -42,6 +46,7 @@ jobs:
         shell: bash
         run: |
           echo "npm registry: $(npm config get registry)"
+          echo "npm version: $(npm --version)"
           pnpm changeset status || echo "No pending changesets (or no changeset metadata to report)."
 
       # Prod-domain smoke check for Storybook proxy + MCP endpoint.
@@ -68,5 +73,3 @@ jobs:
           commit: 'chore: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ env.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ env.NODE_AUTH_TOKEN }}

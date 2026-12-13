@@ -5,17 +5,14 @@ All CI/CD is handled by two workflows:
 - **`release.yml`** — publishes npm packages via Changesets
 - **`monorepo-deploy.yml`** — deploys apps/packages to Vercel
 
-Both require secrets configured at **Settings → Secrets and variables → Actions** in your GitHub repo.
+`monorepo-deploy.yml` requires secrets configured at **Settings → Secrets and variables → Actions** in your GitHub repo.
+
+`release.yml` needs **no** secret: it publishes with npm trusted publishing (GitHub OIDC). The
+setup lives on npmjs.com, not in GitHub — see [SETUP_NPM_PUBLISH.md](SETUP_NPM_PUBLISH.md).
 
 ---
 
 ## Required secrets
-
-### npm publishing (`release.yml`)
-
-| Secret | Value |
-| --- | --- |
-| `NPM_TOKEN` | npm automation token. Create at npmjs.com → Account → Access Tokens → Generate New Token → **Automation**. Copy the raw `npm_…` value. |
 
 ### Vercel deployments (`monorepo-deploy.yml`)
 
@@ -57,6 +54,3 @@ vercel link   # run inside the app directory, then read .vercel/project.json
 
 After adding secrets, push any commit to `main`. The `monorepo-deploy.yml` run will show
 "Skipped" for any app whose secret is still missing, and "Deployed" for configured ones.
-
-For npm, the `release.yml` run will print the result of `npm whoami` at step 8 —
-a successful auth confirms `NPM_TOKEN` is correctly set.
