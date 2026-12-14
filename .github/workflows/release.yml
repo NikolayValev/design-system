@@ -11,6 +11,9 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 permissions:
   contents: write
   pull-requests: write
+  # npm trusted publishing: the publish step exchanges a GitHub OIDC token for
+  # a short-lived npm credential. There is no NPM_TOKEN secret to expire.
+  id-token: write
 
 jobs:
   release:
@@ -25,8 +28,13 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           registry-url: https://registry.npmjs.org
+
+      # pnpm 9 hands the upload to `npm publish`, and npm only speaks trusted
+      # publishing from 11.5.1.
+      - name: Use npm with trusted publishing support
+        run: npm install -g npm@^11.5.1
 
       - name: Enable pnpm
         run: corepack enable
@@ -34,52 +42,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Prepare npm auth token
-        shell: bash
-        env:
-          RAW_NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [ -z "$RAW_NPM_TOKEN" ]; then
-            echo "::error::Missing NPM_TOKEN secret. Configure repository secret NPM_TOKEN for release publishing."
-            exit 1
-          fi
-
-          CLEAN_NPM_TOKEN="$(printf '%s' "$RAW_NPM_TOKEN" | tr -d '\r\n')"
-          CLEAN_NPM_TOKEN="$(printf '%s' "$CLEAN_NPM_TOKEN" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')"
-          CLEAN_NPM_TOKEN="$(printf '%s' "$CLEAN_NPM_TOKEN" | sed -E "s/^\"(.*)\"$/\1/; s/^'(.*)'$/\1/")"
-          CLEAN_NPM_TOKEN="$(printf '%s' "$CLEAN_NPM_TOKEN" | sed -E 's#^//registry\.npmjs\.org/:_authToken=##; s#^_authToken=##')"
-          if [ -z "$CLEAN_NPM_TOKEN" ]; then
-            echo "::error::NPM_TOKEN became empty after normalization. Set NPM_TOKEN to the raw npm token value only."
-            exit 1
-          fi
-
-          if [ "$RAW_NPM_TOKEN" != "$CLEAN_NPM_TOKEN" ]; then
-            echo "::warning::NPM_TOKEN required normalization (whitespace/quotes/.npmrc prefix removed). Sanitized token will be used."
-          fi
-
-          echo "::add-mask::$CLEAN_NPM_TOKEN"
-          echo "NPM_TOKEN=$CLEAN_NPM_TOKEN" >> "$GITHUB_ENV"
-          echo "NODE_AUTH_TOKEN=$CLEAN_NPM_TOKEN" >> "$GITHUB_ENV"
-
       - name: Release diagnostics
         shell: bash
         run: |
           echo "npm registry: $(npm config get registry)"
+          echo "npm version: $(npm --version)"
           pnpm changeset status || echo "No pending changesets (or no changeset metadata to report)."
-
-      # Advisory only. `npm whoami` returns 401 for package-scoped granular
-      # tokens that can still publish, so a hard gate here produces false
-      # negatives and blocks the changesets "Version Packages" PR (which only
-      # needs GITHUB_TOKEN). The publish step below is the source of truth for
-      # npm auth.
-      - name: Check npm authentication (advisory)
-        shell: bash
-        run: |
-          if npm whoami --registry=https://registry.npmjs.org; then
-            echo "npm authentication OK."
-          else
-            echo "::warning::npm whoami did not succeed. This is expected for package-scoped granular tokens; publishing is validated by the publish step. If publishing fails, ensure NPM_TOKEN is a valid token with publish access for @nikolayvalev and is the raw token value (npm_xxx), not an .npmrc line."
-          fi
 
       # Prod-domain smoke check for Storybook proxy + MCP endpoint.
       # Blocks the release when prod integration is broken. Set repo variable
@@ -105,5 +73,3 @@ jobs:
           commit: 'chore: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ env.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ env.NODE_AUTH_TOKEN }}
