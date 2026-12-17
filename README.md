@@ -1,6 +1,8 @@
 # Design System
 
-A production-grade design system and component library by [Nikolay Valev](https://github.com/NikolayValev) — built with OKLCH color tokens, 13 curated visual themes (each with hand-tuned light **and** dark palettes), composable React components, and a hosted MCP server so AI agents can browse and install components directly.
+**One component library, 13 visual identities, and an accessibility floor no theme can break.**
+
+A React design system by [Nikolay Valev](https://github.com/NikolayValev). The core carries no look of its own; the identity lives in 13 named _visions_, each with a hand-tuned light **and** dark palette in OKLCH. The same component markup renders correctly in every vision, and every vision is held to the same floor (WCAG AA contrast, a 14px interactive minimum, visible focus, reduced motion), enforced in the CSS emitter and checked in CI. A hosted MCP server lets AI agents browse and install the components as source.
 
 ## Highlights
 
@@ -146,12 +148,16 @@ DESIGN_SYSTEM_SRC_DIR=/path/to/packages/design-system/src \
 ## Architecture
 
 ```
-src/
-|-- components/          # Token-driven primitives (Button, Card, Input)
-|-- intent/              # Goal/feeling/purpose style recipes (lab, pop, zen, museum, brutal, immersive)
-|-- vde-themes/          # Vision theme definitions (12 themes across 5 families)
-|-- vde-core/            # VisionProvider, useVision, registry types
-|-- styles/              # Per-vision CSS files (one per vision ID)
+packages/design-system/src/
+|-- vde-core/            # The contract: VisionTheme types, schema, CSS emitter, VisionProvider
+|-- vde-themes/          # The values: one file per vision (13 visions across 5 families)
+|-- components/          # Token-driven primitives and atmosphere components
+|-- charts/              # AreaChart, BarChart, LineChart, Donut
+|-- sections/            # Section templates
+|-- pages/               # Page templates
+|-- styles/              # global.css; per-vision CSS is generated at build time
+|-- cli/                 # `design-system init`
+|-- intent/              # Deprecated since v3, frozen, removed in v4
 ```
 
 ## Key Features
@@ -212,27 +218,9 @@ Built on Tailwind CSS v4 with:
 - `@custom-variant dark` for dark mode support
 - OKLCH color space throughout
 
-### Intent-Based Style Recipes
+### Intent recipes (deprecated)
 
-Use intent variants through explicit design intent: `goal + feeling + purpose`.
-Supported modes: `lab`, `pop`, `zen`, `museum`, `brutal`, `immersive`.
-Common purposes: `theme-wrapper`, `active-tab`, `card`, `button-primary`, `button-secondary`, `input-field`, `surface`, `layout-container`.
-
-```ts
-import {
-  getDesignStyle,
-  getDesignStyleByIntent,
-} from "@nikolayvalev/design-system";
-
-const cardClass = getDesignStyle("lab", "card");
-const brutalInputClass = getDesignStyle("brutal", "input-field");
-
-const primaryButtonClass = getDesignStyleByIntent({
-  goal: "joy",
-  feeling: "euphoria",
-  purpose: "button-primary",
-});
-```
+`getDesignStyle` and `getDesignStyleByIntent` are deprecated since v3 and will be removed in v4. They predate the token layer, don't respond to the active vision or mode, and don't meet the focus floor. Use the vision themes and `--vde-*` tokens instead.
 
 ### Semantic Tailwind Classes
 
@@ -248,9 +236,10 @@ No hardcoded colors. Styles adapt to the active vision.
 
 Core primitives and atmospheric components. Extensible through composition.
 
-- `Button` - Variants: default, secondary, destructive, outline, ghost
+- `Button` - Variants: default, secondary, destructive, outline, ghost; sizes; `loading` state
 - `Card` - Semantic container with CardHeader, CardTitle, CardContent
-- `Input` - Form primitive
+- `Input`, `Textarea`, `Checkbox`, `Label` - Form primitives
+- `Badge` - Compact status label
 - `Layout` - Token-driven section shell
 - `EditorialHeader` - Vision-aware display heading with `massive` size and writing mode support
 - `GalleryStage` - Material-shifting container with archetype ornaments
@@ -271,6 +260,10 @@ Page templates:
 
 - `MarketingLandingPage`
 - `ProductShowcasePage`
+
+Charts (each requires a `title` for its accessible name):
+
+- `AreaChart`, `BarChart`, `LineChart`, `Donut`
 
 All components read from CSS variables and update through `VisionProvider`/`useVision`.
 
@@ -317,19 +310,16 @@ After importing the per-vision CSS, override individual tokens in your own style
 }
 ```
 
-### Extend Tailwind theme
+### Extend the Tailwind theme
 
-```ts
-export default {
-  content: ["./app/**/*.{js,ts,jsx,tsx}"],
-  theme: {
-    extend: {
-      colors: {
-        brand: { coral: "hsl(16 100% 66%)" },
-      },
-    },
-  },
-};
+The system is built on Tailwind CSS v4, so project additions go in CSS:
+
+```css
+@theme {
+  --color-brand-coral: oklch(
+    0.72 0.17 40
+  ); /* adds bg-brand-coral, text-brand-coral, … */
+}
 ```
 
 Extensions don't break the base system.
@@ -399,12 +389,12 @@ Lock to a major version to control when visual updates happen:
 ```json
 {
   "dependencies": {
-    "@nikolayvalev/design-system": "^2.0.0"
+    "@nikolayvalev/design-system": "^3.0.0"
   }
 }
 ```
 
-See [MIGRATION.md](./MIGRATION.md) for upgrade guides and [CONTRIBUTING.md](./CONTRIBUTING.md) for versioning details.
+See [MIGRATION.md](./packages/design-system/MIGRATION.md) for upgrade guides and [CONTRIBUTING.md](./CONTRIBUTING.md) for versioning details.
 
 ## Getting Started
 

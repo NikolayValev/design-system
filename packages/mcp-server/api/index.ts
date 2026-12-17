@@ -1,10 +1,12 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { SERVER_NAME, SERVER_VERSION } from '../src/mcpServer.js';
 import { renderSitePage, sendHtml, sendJson, wantsHtml } from './_lib/site.js';
+import { PITCH, VISION_COUNT } from './_lib/facts.js';
 
 const metadata = {
   service: SERVER_NAME,
   version: SERVER_VERSION,
+  description: PITCH,
   endpoints: {
     mcp: '/mcp',
     healthz: '/healthz',
@@ -26,10 +28,11 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
     <section class="panel">
       <span class="pill">Design System</span>
       <span class="pill">v${SERVER_VERSION}</span>
-      <h1 class="hero-title">Production-grade design system.<br>AI-native from day one.</h1>
+      <h1 class="hero-title">Range with a floor.</h1>
       <p class="hero-subtitle">
-        OKLCH token system · 20 VDE visual themes · three CSS profiles ·
-        hosted MCP server so AI agents can browse and install components directly.
+        ${PITCH} Every vision ships its own light and dark palette, and every one is held
+        to WCAG AA contrast, a 14px interactive minimum, visible focus and reduced motion,
+        checked in CI rather than by eye.
       </p>
     </section>
 
@@ -37,16 +40,16 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
       <h2 style="margin-top:0">Where do you want to go?</h2>
       <div class="grid">
         <article class="card">
-          <h3><a href="/engineers">Engineers</a></h3>
-          <p>Install tokens, configure Tailwind, wire your AI client to MCP, scaffold components.</p>
+          <h3><a href="/engineers">Get started</a></h3>
+          <p>Install the package, import one vision, wrap the app in the provider, and wire your AI client to MCP.</p>
         </article>
         <article class="card">
           <h3><a href="/docs">Architecture</a></h3>
-          <p>Why OKLCH. How the token layers work. VDE themes. The MCP server internals.</p>
+          <p>Why OKLCH. How the theme contract and the CSS emitter enforce the floor. The MCP tool reference.</p>
         </article>
         <article class="card">
           <h3><a href="/storybook">Storybook ↗</a></h3>
-          <p>Live component playground. Switch all 20 VDE themes from the toolbar in real time.</p>
+          <p>Every component, section and page template. Switch between all ${VISION_COUNT} visions and both modes from the toolbar.</p>
         </article>
         <article class="card">
           <h3><a href="/catalog">Component Catalog</a></h3>
@@ -68,8 +71,8 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
   sendHtml(
     res,
     renderSitePage({
-      title: 'Design System Platform',
-      description: 'Public portal for design-system demo, docs, and MCP integration.',
+      title: 'Design System',
+      description: PITCH,
       pathname: '/',
       body,
     }),

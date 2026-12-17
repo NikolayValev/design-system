@@ -1,43 +1,24 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { renderSitePage, sendHtml, sendJson, wantsHtml } from "./_lib/site.js";
 import { getVisionThemeIds } from "@nikolayvalev/design-system";
+import {
+  MCP_RESOURCE_COUNT,
+  MCP_RESOURCES,
+  MCP_TOOL_COUNT,
+  MCP_TOOLS,
+  VISION_COUNT,
+} from "./_lib/facts.js";
 
 const DOCS_METADATA = {
   section: "docs",
-  topics: ["oklch", "token-system", "vde-themes", "mcp-tooling"],
+  topics: ["oklch", "theme-contract", "vde-themes", "mcp-tooling"],
   mcpServer: {
     url: "https://designsystem.nikolayvalev.com/mcp",
     transport: "streamable-http",
-    toolCount: 15,
-    resourceCount: 5,
-    tools: [
-      { name: "list_components", category: "discovery", params: "query?" },
-      { name: "list_sections", category: "discovery", params: "query?" },
-      { name: "list_pages", category: "discovery", params: "query?" },
-      { name: "list_artifacts", category: "discovery", params: "kind, query?" },
-      { name: "get_component_source", category: "source", params: "name" },
-      { name: "get_section_source", category: "source", params: "name" },
-      { name: "get_page_source", category: "source", params: "name" },
-      { name: "get_artifact_source", category: "source", params: "kind, name" },
-      { name: "get_component_bundle", category: "bundle", params: "names[]" },
-      { name: "get_section_bundle", category: "bundle", params: "names[]" },
-      { name: "get_page_bundle", category: "bundle", params: "names[]" },
-      {
-        name: "get_artifact_bundle",
-        category: "bundle",
-        params: "kind, names[]",
-      },
-      { name: "list_themes", category: "themes", params: "" },
-      { name: "get_theme", category: "themes", params: "id" },
-      { name: "get_contribution_guide", category: "guide", params: "" },
-    ],
-    resources: [
-      "design-system://components",
-      "design-system://sections",
-      "design-system://pages",
-      "design-system://themes",
-      "design-system://contribution-guide",
-    ],
+    toolCount: MCP_TOOL_COUNT,
+    resourceCount: MCP_RESOURCE_COUNT,
+    tools: MCP_TOOLS,
+    resources: MCP_RESOURCES,
   },
 };
 
@@ -78,31 +59,36 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
     </section>
 
     <section class="panel" style="margin-top:10px">
-      <h2 style="margin-top:0">Token system — two layers</h2>
+      <h2 style="margin-top:0">Two layers and no third</h2>
       <div class="step">
         <div class="step-num">1</div>
         <div class="step-body">
-          <p class="step-title">Base tokens (<code>base.ts</code>)</p>
-          <p>Raw OKLCH values with no semantic meaning. Shared foundation across all themes. Changes here ripple everywhere.</p>
+          <p class="step-title">The contract (<code>vde-core/</code>)</p>
+          <p>
+            <code>VisionTheme</code> in <code>vde-core/types.ts</code>, validated against <code>ThemeSchema.json</code>, defines what a vision
+            must supply: twenty semantic colours per mode, plus type, surface, boundary, shadow and motion settings.
+            The emitter in <code>vde-core/css.ts</code> turns a vision into <code>--vde-*</code> CSS variables and clamps the
+            type scale, so interactive text never drops below 14px and body text never below 16px, whatever the vision asks for.
+          </p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div class="step-body">
-          <p class="step-title">Tailwind preset + CSS variables (output)</p>
+          <p class="step-title">The values (<code>vde-themes/</code>)</p>
           <p>
-            <code>createTailwindPreset()</code> generates utility classes (<code>bg-primary</code>, <code>text-foreground</code>, <code>border-border</code>).<br />
-            CSS variables are emitted onto <code>:root</code> — a single unified token set consumed by all VDE themes.
+            One typed file per vision. Each supplies its own light and dark palette in OKLCH; neither mode is derived from the other.
+            <code>pnpm validate</code> checks seven contrast pairs for WCAG AA in both modes of every vision, and CI fails if any pair misses.
           </p>
         </div>
       </div>
     </section>
 
     <section class="panel" style="margin-top:10px">
-      <h2 style="margin-top:0">VDE Themes — visual identity layer</h2>
+      <h2 style="margin-top:0">${VISION_COUNT} visions — the identity layer</h2>
       <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 8px">
         VDE themes define <em>what the UI feels like</em> — typography personality, surface physics, motion curves, ornamental elements.
-        Applied via <code>&lt;VisionProvider theme="museum"&gt;</code>; every child component reads from the active vision via <code>useVision()</code>.
+        Applied via <code>&lt;VisionProvider defaultVisionId="museum"&gt;</code>; every child component reads from the active vision via <code>useVision()</code>.
         Swapping the theme swaps the entire design language at runtime — no recompile.
       </p>
       <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px">
@@ -116,7 +102,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
     </section>
 
     <section class="panel" style="margin-top:10px">
-      <h2 style="margin-top:0">MCP tooling — 15 tools, 5 resources</h2>
+      <h2 style="margin-top:0">MCP tooling — ${MCP_TOOL_COUNT} tools, ${MCP_RESOURCE_COUNT} resources</h2>
       <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 14px">
         AI agents (Claude, Cursor, Windsurf) call these tools directly. No copy-paste, no context switching.
         Connect at <code>https://designsystem.nikolayvalev.com/mcp</code> (streamable HTTP).
@@ -180,8 +166,10 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
 }</code></pre>
 
       <h3>Local / stdio mode</h3>
-      <pre><code>DESIGN_SYSTEM_SRC_DIR=/path/to/packages/design-system/src \\
-  npx @nikolayvalev/design-system-mcp --transport stdio</code></pre>
+      <p style="color:var(--muted);font-size:13px;margin:4px 0 8px">The MCP server isn't published to npm. Run it from a clone of the repo:</p>
+      <pre><code>pnpm --filter @nikolayvalev/design-system-mcp build
+DESIGN_SYSTEM_SRC_DIR=/path/to/packages/design-system/src \\
+  node packages/mcp-server/dist/index.js --transport stdio</code></pre>
     </section>
   `;
 
@@ -190,7 +178,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
     renderSitePage({
       title: "Architecture — Design System",
       description:
-        "Design decisions: OKLCH tokens, profile layers, VDE themes, and MCP-native tooling.",
+        "Design decisions: OKLCH colour, the theme contract and its accessibility floor, the visions, and the MCP tool reference.",
       pathname: "/docs",
       body,
     }),

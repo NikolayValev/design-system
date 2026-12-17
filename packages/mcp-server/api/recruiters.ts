@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { renderSitePage, sendHtml, sendJson, wantsHtml } from './_lib/site.js';
+import { MCP_TOOL_COUNT, PITCH, VISION_COUNT } from './_lib/facts.js';
 
 const RECRUITER_METADATA = {
   audience: 'recruiters',
@@ -8,7 +9,7 @@ const RECRUITER_METADATA = {
     catalog: '/catalog',
     engineers: '/engineers',
   },
-  pitch: 'Production-grade installable component platform with OKLCH token system, 20 visual themes, MCP-native delivery, and three CSS profiles for different product contexts.',
+  pitch: PITCH,
 };
 
 export default function handler(req: IncomingMessage, res: ServerResponse) {
@@ -19,12 +20,12 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
 
   const body = `
     <section class="panel">
-      <span class="pill">Recruiter View</span>
-      <h1 class="hero-title">Design System — Engineering Demo</h1>
+      <span class="pill">Overview</span>
+      <h1 class="hero-title">What this project shows</h1>
       <p class="hero-subtitle">
-        A production-grade component platform built to show system-level UI engineering:
-        semantic token architecture, runtime visual themes, AI-native component delivery,
-        and a hosted MCP server that lets AI agents install components directly into consuming repos.
+        ${PITCH} The same component markup renders correctly in every vision, and no
+        vision can drop below the accessibility floor, because the floor is enforced
+        in the CSS emitter and checked in CI.
       </p>
     </section>
 
@@ -33,41 +34,41 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
       <div class="grid">
         <article class="card">
           <h3><a href="/storybook">Storybook ↗</a></h3>
-          <p>Live components, sections, and full-page templates. Switch all 20 visual themes from the toolbar in real time — no reloads, no recompile.</p>
+          <p>Components, sections and page templates. Switch between all ${VISION_COUNT} visions and both modes from the toolbar.</p>
         </article>
         <article class="card">
-          <h3><a href="/catalog">Component Catalog</a></h3>
-          <p>Full live inventory pulled directly from the MCP source layer — the same data AI tools query when browsing components.</p>
+          <h3><a href="/catalog">Component catalog</a></h3>
+          <p>The live inventory from the MCP source layer, the same data an AI agent sees when it browses the system.</p>
         </article>
         <article class="card">
-          <h3><a href="/engineers">Engineer Guide</a></h3>
-          <p>Step-by-step integration: token install, Tailwind preset, MCP config, and the source-install workflow.</p>
+          <h3><a href="/engineers">Get started</a></h3>
+          <p>Install the package, import one vision, wire MCP, and install components as source.</p>
         </article>
         <article class="card">
           <h3><a href="/docs">Architecture</a></h3>
-          <p>Why OKLCH. How the token layers work. The VDE theme system. MCP tool reference.</p>
+          <p>Why OKLCH, how the theme contract and emitter enforce the floor, and the MCP tool reference.</p>
         </article>
       </div>
     </section>
 
     <section class="panel" style="margin-top:10px">
-      <h2 style="margin-top:0">Platform highlights</h2>
+      <h2 style="margin-top:0">Highlights</h2>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
         <article class="card">
-          <h3>OKLCH token system</h3>
-          <p>All colors defined in OKLCH for perceptual uniformity and P3 gamut support. Three profiles (public, dashboard, experimental) map raw tokens to semantic roles. One import — all CSS variables set.</p>
+          <h3>${VISION_COUNT} visions, each in light and dark</h3>
+          <p>Each vision is a typed theme file: an OKLCH palette per mode plus type, shape, depth and motion settings. Neither mode is derived from the other. Switch at runtime with <code>useVision().setVision(id)</code>.</p>
         </article>
         <article class="card">
-          <h3>20 runtime visual themes</h3>
-          <p>Visionary Design Engine (VDE) themes swap the entire design language at runtime via a single context provider — typography, surface physics, motion, and ornament all change with no structural re-render.</p>
+          <h3>A floor no vision can break</h3>
+          <p>Seven foreground/background pairs are checked for WCAG AA in both modes of every vision on every build. Interactive text is clamped to 14px in the emitter, and axe runs against every story in CI.</p>
         </article>
         <article class="card">
-          <h3>MCP-native component delivery</h3>
-          <p>Components are installed as source files — not imported from npm. A hosted MCP server with 17 tools lets Claude, Cursor, or Windsurf browse and install components without leaving the IDE. shadcn-style bundles resolve transitive deps automatically.</p>
+          <h3>Components that never branch on the theme</h3>
+          <p>Components read <code>--vde-*</code> CSS variables only. A lint rule fails the build on raw hex values and arbitrary font sizes.</p>
         </article>
         <article class="card">
-          <h3>Designed for reuse across repos</h3>
-          <p>The token package (<code>@nikolayvalev/design-tokens</code>) is the only runtime dependency. Components live in the consuming repo as first-class source. The <code>npx init</code> CLI scaffolds the full setup in under a minute.</p>
+          <h3>Installable by AI agents</h3>
+          <p>A hosted MCP server with ${MCP_TOOL_COUNT} tools lets Claude, Cursor or Windsurf browse components and install them as source, with dependencies resolved.</p>
         </article>
       </div>
     </section>
@@ -75,12 +76,12 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
     <section class="panel" style="margin-top:10px">
       <h2 style="margin-top:0">Technical summary</h2>
       <div class="endpoints">
-        <span class="endpoint">Stack &nbsp;&nbsp;&nbsp;&nbsp;React · TypeScript · Tailwind · Vite · Turborepo monorepo</span>
-        <span class="endpoint">Tokens &nbsp;&nbsp;&nbsp;OKLCH · 3 profiles · Tailwind preset + CSS variable output</span>
-        <span class="endpoint">Themes &nbsp;&nbsp;&nbsp;20 VDE themes · runtime swap · VisionProvider context</span>
-        <span class="endpoint">Delivery &nbsp;&nbsp;Hosted MCP server · 17 tools · shadcn-style install bundles</span>
-        <span class="endpoint">Storybook &nbsp;v8 · autodocs · 16 story files · theme toolbar switcher</span>
-        <span class="endpoint">CI/CD &nbsp;&nbsp;&nbsp;&nbsp;GitHub Actions · Vercel · Changesets for versioning</span>
+        <span class="endpoint">Stack &nbsp;&nbsp;&nbsp;&nbsp;React · TypeScript · Tailwind CSS v4 · Turborepo + pnpm</span>
+        <span class="endpoint">Tokens &nbsp;&nbsp;&nbsp;OKLCH · semantic --vde-* variables · shadcn-compatible aliases</span>
+        <span class="endpoint">Themes &nbsp;&nbsp;&nbsp;${VISION_COUNT} visions · light and dark · runtime switch via VisionProvider</span>
+        <span class="endpoint">Quality &nbsp;&nbsp;Contrast checks · axe in Storybook · Playwright visual regression</span>
+        <span class="endpoint">Delivery &nbsp;npm package · hosted MCP server, ${MCP_TOOL_COUNT} tools</span>
+        <span class="endpoint">CI/CD &nbsp;&nbsp;&nbsp;&nbsp;GitHub Actions · Vercel · Changesets · npm trusted publishing</span>
       </div>
     </section>
   `;
@@ -88,8 +89,8 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
   sendHtml(
     res,
     renderSitePage({
-      title: 'Demo — Design System Platform',
-      description: 'Recruiter-focused design-system overview with live Storybook, component catalog, and engineer integration guide.',
+      title: 'Overview — Design System',
+      description: PITCH,
       pathname: '/recruiters',
       body,
     }),

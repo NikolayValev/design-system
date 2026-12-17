@@ -47,7 +47,9 @@ const REMOTE_INDEX_CACHE_TTL_MS = 5 * 60 * 1000;
 const REMOTE_SOURCE_CACHE_TTL_MS = 15 * 60 * 1000;
 const REMOTE_TREE_CACHE_TTL_MS = 5 * 60 * 1000;
 
-const TOKEN_PACKAGE_NAME = '@nikolayvalev/design-tokens';
+// The tokens ship in the design-system package itself; the separate
+// @nikolayvalev/design-tokens package was removed in v3.
+const TOKEN_PACKAGE_NAME = '@nikolayvalev/design-system';
 const COMPONENT_INSTALL_ROOT = 'src/design-system';
 
 const SOURCE_EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs'] as const;
