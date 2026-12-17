@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { renderSitePage, sendHtml, sendJson, wantsHtml } from "./_lib/site.js";
+import { MCP_TOOL_COUNT } from "./_lib/facts.js";
 
 const ENGINEER_METADATA = {
   audience: "engineers",
@@ -98,7 +99,7 @@ import '@nikolayvalev/design-system/styles/fonts/quiet_workshop.css';</code></pr
           <p style="margin-top:6px">
             Browse first with <code>list_components()</code>, read one file with <code>get_component_source("Button")</code>,
             or install a full section template with <code>get_section_bundle(["HeroSection"])</code>.
-            17 tools total — see <a href="/docs">/docs</a> for the full reference.
+            ${MCP_TOOL_COUNT} tools total — see <a href="/docs">/docs</a> for the full reference.
           </p>
         </div>
       </div>
