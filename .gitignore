@@ -51,7 +51,7 @@ yarn.lock
 crash.log
 .storybook-dev.log
 .storybook-dev.err.log
-docs/linked-contract-readiness.md
+platform/docs/linked-contract-readiness.md
 
 # Impeccable runtime state (the design record itself is committed)
 .impeccable/live/sessions/

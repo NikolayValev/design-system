@@ -6,7 +6,7 @@
 - **Design system** (`packages/design-system`): token-driven, themeable UI primitives published as `@nikolayvalev/design-system`.
 - **Portal + MCP** (`packages/mcp-server`): serves `designsystem.nikolayvalev.com` and the hosted MCP endpoint agents install components through.
 - **Storybook** (`apps/storybook`): the component workbench and the home of the visual and accessibility tests.
-- **Infra**: Terraform (see `infra/terraform`).
+- **Infra**: Terraform (see `platform/infra/terraform`).
 
 Start with `PRODUCT.md` (who this is for and what it owes them) and `DESIGN.md` (the token contract and the floors). Those two files are normative; this one is a map.
 

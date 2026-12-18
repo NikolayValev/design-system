@@ -8,7 +8,7 @@
     },
     {
       "id": "command-panel",
-      "path": "apps/command-panel",
+      "path": "labs/command-panel-app",
       "required": true
     }
   ],
@@ -29,7 +29,7 @@
       "manifestPath": "app.manifest.json",
       "requiredManifest": false,
       "openapiPath": "openapi/openapi.json",
-      "openapiSnapshotPath": "openapi/second-brain.openapi.snapshot.json",
+      "openapiSnapshotPath": "platform/openapi/second-brain.openapi.snapshot.json",
       "requiredOpenapi": false,
       "errorEnvelopeSamplePath": "contracts/examples/error-envelope.sample.json",
       "requiredErrorEnvelope": false

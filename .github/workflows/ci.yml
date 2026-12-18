@@ -91,7 +91,7 @@ jobs:
         run: |
           args=()
           if [ "$STRICT" = "true" ]; then args+=("--strict"); fi
-          node scripts/ci/validate-linked-repo-manifests.mjs "${args[@]}"
+          node platform/scripts/ci/validate-linked-repo-manifests.mjs "${args[@]}"
 
       - name: Validate linked backend OpenAPI snapshots
         shell: bash
@@ -101,7 +101,7 @@ jobs:
         run: |
           args=(--check)
           if [ "$STRICT" = "true" ]; then args+=("--strict"); fi
-          node scripts/contracts/sync-linked-openapi-snapshots.mjs "${args[@]}"
+          node platform/scripts/contracts/sync-linked-openapi-snapshots.mjs "${args[@]}"
 
       - name: Validate linked error-envelope samples
         shell: bash
@@ -111,7 +111,7 @@ jobs:
         run: |
           args=()
           if [ "$STRICT" = "true" ]; then args+=("--strict"); fi
-          node scripts/contracts/validate-linked-error-envelopes.mjs "${args[@]}"
+          node platform/scripts/contracts/validate-linked-error-envelopes.mjs "${args[@]}"
 
       - name: Report linked contract readiness
         run: pnpm report:linked-contract-readiness:write
@@ -120,7 +120,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: linked-contract-readiness
-          path: docs/linked-contract-readiness.md
+          path: platform/docs/linked-contract-readiness.md
           if-no-files-found: error
 
       - name: Check OpenAPI snapshot drift (optional)
@@ -128,7 +128,7 @@ jobs:
         env:
           OPENAPI_SOURCE_URL: ${{ vars.OPENAPI_SOURCE_URL }}
           OPENAPI_AUTH_HEADER: ${{ secrets.OPENAPI_AUTH_HEADER }}
-          OPENAPI_OUT_PATH: openapi/second-brain.openapi.snapshot.json
+          OPENAPI_OUT_PATH: platform/openapi/second-brain.openapi.snapshot.json
         run: pnpm contracts:openapi:check
 
       - name: Build (with Turbo remote cache)
