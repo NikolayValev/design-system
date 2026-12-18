@@ -10,9 +10,9 @@
   "references": [
     { "path": "packages/config" },
     { "path": "packages/design-system" },
-    { "path": "packages/auth" },
-    { "path": "packages/state" },
-    { "path": "packages/utils" }
+    { "path": "platform/auth" },
+    { "path": "platform/state" },
+    { "path": "platform/utils" }
   ],
   "include": [],
   "exclude": ["node_modules"]

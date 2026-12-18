@@ -11,8 +11,8 @@ node_modules/
 # prettier over these risks producing output that differs from a fresh build,
 # which would fail the "Vision docs are up to date" check in CI for no reason.
 docs/visions/
-docs/linked-contract-readiness.md
-apps/command-panel/src/data/metrics.generated.json
+platform/docs/linked-contract-readiness.md
+labs/command-panel-app/src/data/metrics.generated.json
 packages/mcp-server/design-system-src/
 
 # Playwright artifacts

@@ -19,7 +19,7 @@ Describe the product or engineering reason.
 - [ ] `pnpm turbo run typecheck`
 - [ ] `pnpm turbo run lint`
 - [ ] `node scripts/ci/dry-run-design-system-impact.mjs` (if design-system changed)
-- [ ] `terraform -chdir=infra/terraform validate` (if infra changed)
+- [ ] `terraform -chdir=platform/infra/terraform validate` (if infra changed)
 
 ## Risk
 
