@@ -38,6 +38,8 @@ The full platform is browsable online:
 - **Component catalog** — `https://designsystem.nikolayvalev.com/catalog`
 - **Docs** — `https://designsystem.nikolayvalev.com/docs`
 - **Storybook** — `https://designsystem.nikolayvalev.com/storybook`
+- **Playground** — `https://designsystem.nikolayvalev.com/playground` (pick a vision, flip the mode, copy its CSS)
+- **Floor report** — `https://designsystem.nikolayvalev.com/floor`
 
 ## Packages
 
