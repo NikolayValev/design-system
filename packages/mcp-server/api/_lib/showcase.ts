@@ -5,7 +5,7 @@ import { escapeHtml } from './site.js';
  * The device showcase on the home page: one screen of a small reading app,
  * built only from the library, shown on a laptop and a phone in each vision.
  * The images are screenshots of the "Showcase/Reference screen" story, made
- * by the "Update Showcase Images" workflow and served from /showcase.
+ * by the "Update Visual Baselines" workflow and served from /showcase.
  *
  * Without script the first vision shows. With script, the picker swaps the
  * images, and the showcase steps through the visions on its own until the

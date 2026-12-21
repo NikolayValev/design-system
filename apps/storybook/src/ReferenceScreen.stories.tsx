@@ -16,7 +16,7 @@ import {
  * One realistic screen, built only from the library's components and
  * `--vde-*` tokens, so the same markup can be shown in every vision. The
  * portal's device showcase is a screenshot of this story at laptop and phone
- * size in each vision (see tests/showcase and the "Update Showcase Images"
+ * size in each vision (see tests/showcase and the "Update Visual Baselines"
  * workflow), so a change here changes those images too.
  */
 
