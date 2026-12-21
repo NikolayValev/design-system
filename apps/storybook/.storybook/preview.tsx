@@ -5,6 +5,10 @@ import {
   visionThemes,
 } from "@nikolayvalev/design-system";
 import "../src/styles.css";
+// Every vision's self-hosted faces. Without them each vision fell back to the
+// system font in Storybook, so its typography was never actually shown.
+// Browsers only download the faces a page uses.
+import "@nikolayvalev/design-system/styles/fonts/all.css";
 
 type StorybookVisionParameters = {
   forcedVision?: string;

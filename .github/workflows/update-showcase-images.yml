@@ -1,0 +1,48 @@
+name: Update Showcase Images
+
+# Renders the reference screen (Showcase/Reference screen in Storybook) in
+# every vision at laptop and phone size and commits the images the portal's
+# device showcase shows, in packages/mcp-server/showcase. Run it from the
+# Actions tab after changing the reference screen, a vision, or adding one.
+# It uses the same Playwright image as the visual baselines so fonts and
+# rendering match.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Render showcase images
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble
+    env:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Enable pnpm
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Render images
+        run: pnpm --filter @nikolayvalev/design-system build && pnpm --filter @apps/storybook showcase:images
+
+      - name: Commit and push updated images
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add packages/mcp-server/showcase
+          if git diff --staged --quiet; then
+            echo "No showcase changes to commit."
+          else
+            git commit -m "chore(portal): regenerate showcase images in Playwright container"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
