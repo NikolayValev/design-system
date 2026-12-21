@@ -402,13 +402,19 @@ See [MIGRATION.md](./packages/design-system/MIGRATION.md) for upgrade guides and
 - **Detailed examples:** See [USAGE.md](./packages/design-system/USAGE.md)
 - **Contributing:** See [CONTRIBUTING.md](./CONTRIBUTING.md)
 
-## Platform Ops
+## Repository layout
 
-- **Unified pipeline + deploy setup:** See [docs/PLATFORM_PIPELINE.md](./docs/PLATFORM_PIPELINE.md)
-- **Public domain route map:** See [docs/PUBLIC_PORTAL.md](./docs/PUBLIC_PORTAL.md)
-- **Terraform IaC for frontend/backend:** See [infra/terraform/README.md](./infra/terraform/README.md)
-- **Core project operating model:** See [docs/CORE_PROJECT_PLAYBOOK.md](./docs/CORE_PROJECT_PLAYBOOK.md)
-- **Roadmap:** See [docs/CORE_ROADMAP.md](./docs/CORE_ROADMAP.md)
-- **App bootstrap:** See [docs/APP_BOOTSTRAP.md](./docs/APP_BOOTSTRAP.md)
-- **Operating metrics:** See [docs/OPERATING_METRICS.md](./docs/OPERATING_METRICS.md)
-- **Component workbench:** See [docs/STORYBOOK.md](./docs/STORYBOOK.md)
+The design system is the main thing here. Two other folders sit beside it and are labeled for what they are:
+
+| Folder                                                            | What it holds                                                                                                                      |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/design-system`, `packages/mcp-server`, `apps/storybook` | The design system, its MCP server and portal, and its Storybook                                                                    |
+| `packages/config`                                                 | Shared TypeScript settings for every workspace                                                                                     |
+| [`labs/`](./labs/README.md)                                       | Experiments built on the design system, such as the command panel                                                                  |
+| [`platform/`](./platform/README.md)                               | Shared tooling for my other apps: auth and state packages, API contracts, Terraform, and the checks that keep linked repos in sync |
+
+More on the design system itself:
+
+- **Pipeline and deploys:** [docs/PLATFORM_PIPELINE.md](./docs/PLATFORM_PIPELINE.md)
+- **Public site routes:** [docs/PUBLIC_PORTAL.md](./docs/PUBLIC_PORTAL.md)
+- **Component workbench:** [docs/STORYBOOK.md](./docs/STORYBOOK.md)

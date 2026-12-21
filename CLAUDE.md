@@ -1,8 +1,14 @@
 # CLAUDE.md — design-system
 
-TurboRepo + pnpm workspaces. Publishes `@nikolayvalev/design-system`, hosts
-Storybook and the command panel, and acts as the **platform repo** that owns the
-contracts other repositories are validated against.
+TurboRepo + pnpm workspaces. The design system is the main product: it publishes
+`@nikolayvalev/design-system` and hosts Storybook and the MCP portal. Two labeled
+folders sit beside it:
+
+- `labs/` — experiments built on the system (the command panel, which also
+  publishes `@nikolayvalev/command-panel`).
+- `platform/` — shared tooling for other repos: `@repo/auth`, `@repo/state`,
+  `@repo/utils`, the contracts other repositories are validated against,
+  Terraform, and the scripts and docs for all of it.
 
 Package manager is **pnpm** (`pnpm@9.15.0`). Run everything from the repo root;
 Turbo fans out to the workspaces.
@@ -50,7 +56,7 @@ Anything touching OpenAPI, error envelopes, app manifests or
 `LINKED_MANIFESTS_STRICT` / `LINKED_OPENAPI_STRICT` without first running
 `pnpm report:linked-contract-readiness`.
 
-Design decisions are recorded in `docs/ADR/` — ADR-0002 covers the linked
+Design decisions are recorded in `platform/docs/ADR/` — ADR-0002 covers the linked
 contract workflow.
 
 ## Consumers

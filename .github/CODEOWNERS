@@ -3,8 +3,7 @@
 
 # Platform contracts
 /packages/design-system/ @nikolayvalev
-/packages/auth/ @nikolayvalev
-/packages/state/ @nikolayvalev
-/infra/ @nikolayvalev
+/platform/ @nikolayvalev
+/labs/ @nikolayvalev
 /docs/ @nikolayvalev
 

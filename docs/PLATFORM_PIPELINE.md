@@ -14,18 +14,18 @@
 - Enforces all required apps listed in `.github/dependent-apps.json` (`storybook`).
 - Runs linked external manifest validation for the product repos (Game, Second Brain, Strata) using:
   - `.github/dependent-apps.json -> linkedRepositories`
-  - `scripts/ci/validate-linked-repo-manifests.mjs`
-  - extracted runner: `scripts/ci/validate-linked-contracts.mjs`
+  - `platform/scripts/ci/validate-linked-repo-manifests.mjs`
+  - extracted runner: `platform/scripts/ci/validate-linked-contracts.mjs`
   - default CI mode is advisory (warnings on missing external manifests)
   - set `LINKED_MANIFESTS_STRICT=true` to enforce strict mode in CI
 - Runs linked backend OpenAPI snapshot checks using:
   - `.github/dependent-apps.json -> linkedRepositories[*].openapiPath`
-  - `scripts/contracts/sync-linked-openapi-snapshots.mjs`
+  - `platform/scripts/contracts/sync-linked-openapi-snapshots.mjs`
   - default CI mode is advisory (warnings while linked backends do not publish OpenAPI snapshots)
   - set `LINKED_OPENAPI_STRICT=true` to enforce strict mode in CI
 - Runs linked error-envelope sample checks using:
   - `.github/dependent-apps.json -> linkedRepositories[*].errorEnvelopeSamplePath`
-  - `scripts/contracts/validate-linked-error-envelopes.mjs`
+  - `platform/scripts/contracts/validate-linked-error-envelopes.mjs`
   - default CI mode is advisory
   - set `LINKED_ERROR_ENVELOPE_STRICT=true` to enforce strict mode in CI
 - Emits linked strict-readiness report on each CI run:
@@ -46,7 +46,7 @@ When an app is split across repositories (for example `second-brain-ui` + `Secon
 the external manifest using the same manifest v2 schema:
 
 ```bash
-node scripts/apps/validate-external-manifest.mjs --manifest <path-or-url> --app <id>
+node platform/scripts/apps/validate-external-manifest.mjs --manifest <path-or-url> --app <id>
 ```
 
 Recommended pattern:
@@ -57,7 +57,7 @@ Recommended pattern:
 - Keep topology as `polyrepo` and include frontend/backend repository URLs.
 - Add `manifestId`, `manifestPath`, and `requiredManifest` for each `linkedRepositories` entry.
 - Promote to strict checks after manifests are published in external repos:
-  - `node scripts/ci/validate-linked-repo-manifests.mjs --strict`
+  - `node platform/scripts/ci/validate-linked-repo-manifests.mjs --strict`
 
 ### 1.2) OpenAPI Snapshot Sync + Drift Checks
 
@@ -66,19 +66,19 @@ Canonical source stays in backend repos. This repo can keep committed snapshots 
 Sync snapshot from backend file:
 
 ```bash
-pnpm contracts:openapi:sync -- --source-path ../SecondBrain/openapi/openapi.json --out openapi/second-brain.openapi.snapshot.json
+pnpm contracts:openapi:sync -- --source-path ../SecondBrain/openapi/openapi.json --out platform/openapi/second-brain.openapi.snapshot.json
 ```
 
 Sync snapshot from backend URL:
 
 ```bash
-pnpm contracts:openapi:sync -- --source-url https://example.com/openapi.json --out openapi/second-brain.openapi.snapshot.json
+pnpm contracts:openapi:sync -- --source-url https://example.com/openapi.json --out platform/openapi/second-brain.openapi.snapshot.json
 ```
 
 Check for drift (CI):
 
 ```bash
-pnpm contracts:openapi:check -- --source-url https://example.com/openapi.json --out openapi/second-brain.openapi.snapshot.json
+pnpm contracts:openapi:check -- --source-url https://example.com/openapi.json --out platform/openapi/second-brain.openapi.snapshot.json
 ```
 
 Check all configured linked backend OpenAPI targets:
@@ -144,27 +144,27 @@ Public portal routes on the same domain are served by `packages/mcp-server`:
 
 ## IaC
 
-Terraform lives in `infra/terraform`.
+Terraform lives in `platform/infra/terraform`.
 
 - Frontends: Vercel project resources
 - Backends: AWS App Runner + ECR for FastAPI services
 - Validation in CI: `.github/workflows/iac-validate.yml`
 - App contract validation helpers:
-  - `scripts/apps/validate-app.mjs` (monorepo apps)
-  - `scripts/apps/validate-external-manifest.mjs` (polyrepo/external apps)
-  - `scripts/ci/validate-linked-repo-manifests.mjs` (bulk linked-repo validation)
-  - `scripts/ci/validate-linked-contracts.mjs` (extracted linked validation runner)
-  - `scripts/ci/validate-platform-contracts.mjs` (umbrella platform contract runner)
+  - `platform/scripts/apps/validate-app.mjs` (monorepo apps)
+  - `platform/scripts/apps/validate-external-manifest.mjs` (polyrepo/external apps)
+  - `platform/scripts/ci/validate-linked-repo-manifests.mjs` (bulk linked-repo validation)
+  - `platform/scripts/ci/validate-linked-contracts.mjs` (extracted linked validation runner)
+  - `platform/scripts/ci/validate-platform-contracts.mjs` (umbrella platform contract runner)
   - `scripts/ci/validate-dependent-apps-config.mjs` (dependent-app config validation)
-  - `scripts/contracts/sync-openapi-contract.mjs` (OpenAPI sync + drift checks)
-  - `scripts/contracts/sync-linked-openapi-snapshots.mjs` (linked backend OpenAPI checks)
-  - `scripts/contracts/validate-linked-error-envelopes.mjs` (linked error-envelope checks)
-  - `scripts/contracts/validate-error-envelope.mjs` (error model contract checks)
+  - `platform/scripts/contracts/sync-openapi-contract.mjs` (OpenAPI sync + drift checks)
+  - `platform/scripts/contracts/sync-linked-openapi-snapshots.mjs` (linked backend OpenAPI checks)
+  - `platform/scripts/contracts/validate-linked-error-envelopes.mjs` (linked error-envelope checks)
+  - `platform/scripts/contracts/validate-error-envelope.mjs` (error model contract checks)
 
 Start with:
 
 ```bash
-cd infra/terraform
+cd platform/infra/terraform
 cp environments/preview/terraform.tfvars.example terraform.tfvars
 terraform init
 terraform plan
