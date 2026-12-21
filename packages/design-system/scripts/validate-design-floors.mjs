@@ -6,92 +6,15 @@
  * readability for character: they run over the theme source, so a regression is
  * caught where it is authored rather than after it ships.
  */
-import { visionThemes } from "../dist/index.js";
+import {
+  visionThemes,
+  measureVisionContrast,
+  AA_NORMAL_TEXT,
+} from "../dist/index.js";
 
-/* ---------- colour ---------- */
+/* Contrast maths lives in src/vde-core/contrast.ts, shared with the portal's
+ * floor report, so the number that fails the build is the number people see. */
 
-/** oklch(L C H) -> linear sRGB, via Oklab. */
-function oklchToLinearSRGB(L, C, H) {
-  const h = (H * Math.PI) / 180;
-  const a = C * Math.cos(h);
-  const b = C * Math.sin(h);
-
-  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
-  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
-  const s_ = L - 0.0894841775 * a - 1.291485548 * b;
-
-  const l = l_ ** 3;
-  const m = m_ ** 3;
-  const s = s_ ** 3;
-
-  return [
-    +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-  ];
-}
-
-function hslToLinearSRGB(h, s, l) {
-  const k = (n) => (n + h / 30) % 12;
-  const aa = s * Math.min(l, 1 - l);
-  const f = (n) =>
-    l - aa * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
-  return [f(0), f(8), f(4)].map((v) =>
-    v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
-  );
-}
-
-/** Returns linear-sRGB channels, or null for values that are not a flat colour. */
-function parseColor(value) {
-  const oklch = /^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)$/i.exec(
-    value.trim(),
-  );
-  if (oklch) {
-    return oklchToLinearSRGB(
-      Number(oklch[1]),
-      Number(oklch[2]),
-      Number(oklch[3]),
-    );
-  }
-  const hsl = /^hsl\(\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%\s*\)$/i.exec(
-    value.trim(),
-  );
-  if (hsl) {
-    return hslToLinearSRGB(
-      Number(hsl[1]),
-      Number(hsl[2]) / 100,
-      Number(hsl[3]) / 100,
-    );
-  }
-  return null;
-}
-
-function luminance(linear) {
-  const [r, g, b] = linear.map((v) => Math.max(0, Math.min(1, v)));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function contrast(fg, bg) {
-  const a = luminance(fg);
-  const b = luminance(bg);
-  const [hi, lo] = a > b ? [a, b] : [b, a];
-  return (hi + 0.05) / (lo + 0.05);
-}
-
-/* ---------- checks ---------- */
-
-/** Pairs that carry body-sized text, so all of them owe WCAG AA at 4.5:1. */
-const TEXT_PAIRS = [
-  ["foreground", "background"],
-  ["mutedForeground", "background"],
-  ["surfaceForeground", "surface"],
-  ["mutedForeground", "surface"],
-  ["accentForeground", "accent"],
-  ["secondaryForeground", "secondary"],
-  ["dangerForeground", "danger"],
-];
-
-const AA_NORMAL = 4.5;
 const MIN_BODY_LINE_HEIGHT = 1.5;
 
 const failures = [];
@@ -100,22 +23,18 @@ const skipped = [];
 for (const vision of visionThemes) {
   const { id, artisticPillars: pillars } = vision;
 
-  for (const mode of ["light", "dark"]) {
-    const colors = vision.colors[mode];
-    for (const [fgKey, bgKey] of TEXT_PAIRS) {
-      const fg = parseColor(colors[fgKey]);
-      const bg = parseColor(colors[bgKey]);
-      if (!fg || !bg) {
-        // y2k_chrome carries a gradient in its `surface` slot; nothing to measure.
-        skipped.push(`${id} ${mode}: ${fgKey}/${bgKey} (non-flat colour)`);
-        continue;
-      }
-      const ratio = contrast(fg, bg);
-      if (ratio < AA_NORMAL) {
-        failures.push(
-          `${id} ${mode}: ${fgKey} on ${bgKey} is ${ratio.toFixed(2)}:1 (needs ${AA_NORMAL}:1)`,
-        );
-      }
+  for (const m of measureVisionContrast(vision)) {
+    if (m.ratio === null) {
+      // y2k_chrome carries a gradient in its `surface` slot; nothing to measure.
+      skipped.push(
+        `${id} ${m.mode}: ${m.foreground}/${m.background} (non-flat colour)`,
+      );
+      continue;
+    }
+    if (!m.passes) {
+      failures.push(
+        `${id} ${m.mode}: ${m.foreground} on ${m.background} is ${m.ratio.toFixed(2)}:1 (needs ${AA_NORMAL_TEXT}:1)`,
+      );
     }
   }
 

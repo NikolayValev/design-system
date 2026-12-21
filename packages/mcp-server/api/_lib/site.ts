@@ -32,6 +32,7 @@ const NAV_LINKS = [
   { href: "/engineers", label: "Engineers" },
   { href: "/recruiters", label: "Recruiters" },
   { href: "/catalog", label: "Catalog" },
+  { href: "/floor", label: "Floor report" },
   { href: "/docs", label: "Docs" },
 ];
 
