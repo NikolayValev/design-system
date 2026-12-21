@@ -37,6 +37,7 @@ const NAV_LINKS = [
 ];
 
 const TOOL_LINKS = [
+  { href: "/playground", label: "Playground ↗", external: true },
   { href: "/storybook", label: "Storybook ↗", external: true },
   { href: "/mcp", label: "/mcp", external: false },
 ];
