@@ -10,26 +10,23 @@ type CatalogPayload = {
   pages: ArtifactSummary[];
 };
 
+const KIND_LABELS: Record<ArtifactKind, { title: string; blurb: string }> = {
+  component: { title: 'Components', blurb: 'The building blocks. Each reads only --vde-* variables.' },
+  section: { title: 'Sections', blurb: 'Page sections composed from the components.' },
+  page: { title: 'Page templates', blurb: 'Whole pages composed from sections.' },
+};
+
 function renderArtifactPanel(kind: ArtifactKind, artifacts: ArtifactSummary[]): string {
-  const localCount = artifacts.filter(entry => entry.origin === 'local').length;
-  const remoteCount = artifacts.length - localCount;
-  const preview = artifacts.slice(0, 15);
-  const rows = preview
-    .map(
-      artifact =>
-        `<li><code>${escapeHtml(artifact.name)}</code> <span style="color:#8da8d6">(${escapeHtml(artifact.origin)})</span></li>`,
-    )
+  const label = KIND_LABELS[kind];
+  const rows = artifacts
+    .map(artifact => `<li><code>${escapeHtml(artifact.name)}</code></li>`)
     .join('');
-  const remainder = artifacts.length > preview.length ? artifacts.length - preview.length : 0;
 
   return `
     <article class="card">
-      <h3 style="margin-top: 0; text-transform: capitalize;">${kind}s (${artifacts.length})</h3>
-      <p>local: ${localCount} | remote: ${remoteCount}</p>
-      <ol style="margin: 10px 0 0; padding-left: 20px; line-height: 1.6;">
-        ${rows}
-      </ol>
-      ${remainder > 0 ? `<p style="margin-top: 12px; color: #9fb3d6;">...and ${remainder} more</p>` : ''}
+      <h3>${label.title} <span class="catalog-count">${artifacts.length}</span></h3>
+      <p>${label.blurb}</p>
+      <ul class="catalog-list">${rows}</ul>
     </article>
   `;
 }
@@ -50,18 +47,23 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     }
 
     const body = `
+      <style>
+        .catalog-count { margin-left: 6px; font-weight: 500; color: var(--text-muted); }
+        .catalog-list { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 6px; }
+        .catalog-list code { display: inline-block; padding: 4px 8px; font-size: 14px; }
+      </style>
       <section class="panel">
         <span class="pill">Catalog</span>
-        <h1 class="hero-title">Live Artifact Inventory</h1>
+        <h1 class="hero-title">Everything in the system</h1>
         <p class="hero-subtitle">
-          Generated directly from the MCP source layer. This is the same data exposed to tools through
-          <code>list_components</code>, <code>list_sections</code>, and <code>list_pages</code>.
+          ${components.length} components, ${sections.length} sections and ${pages.length} page templates.
+          This list is read live from the same source an AI agent sees through the MCP tools
+          <code>list_components</code>, <code>list_sections</code> and <code>list_pages</code>.
         </p>
       </section>
 
-      <section class="panel" style="margin-top: 16px;">
-        <p class="hero-subtitle">Generated at: <code>${escapeHtml(payload.generatedAt)}</code></p>
-        <div class="grid" style="margin-top: 14px;">
+      <section class="panel">
+        <div class="grid">
           ${renderArtifactPanel('component', components)}
           ${renderArtifactPanel('section', sections)}
           ${renderArtifactPanel('page', pages)}

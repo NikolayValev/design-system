@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { SERVER_NAME, SERVER_VERSION } from '../src/mcpServer.js';
 import { renderSitePage, sendHtml, sendJson, wantsHtml } from './_lib/site.js';
 import { PITCH, VISION_COUNT } from './_lib/facts.js';
+import { SHOWCASE_STYLES, renderShowcase } from './_lib/showcase.js';
 
 const metadata = {
   service: SERVER_NAME,
@@ -26,15 +27,16 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
   }
 
   const body = `
+    <style>${SHOWCASE_STYLES}</style>
     <section class="panel">
-      <span class="pill">Design System</span>
-      <span class="pill">v${SERVER_VERSION}</span>
-      <h1 class="hero-title">Range with a floor.</h1>
+      <span class="pill">React design system</span>
+      <h1 class="hero-title">Many brands, one codebase.</h1>
       <p class="hero-subtitle">
         ${PITCH} Every vision ships its own light and dark palette, and every one is held
         to WCAG AA contrast, a 14px interactive minimum, visible focus and reduced motion,
         checked in CI rather than by eye.
       </p>
+      ${renderShowcase()}
     </section>
 
     <section class="panel" style="margin-top:10px">

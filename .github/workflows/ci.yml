@@ -189,6 +189,19 @@ jobs:
       - name: Storybook interaction and accessibility tests
         run: pnpm --filter @apps/storybook test:stories:ci
 
+      # The portal pages at designsystem.nikolayvalev.com, at phone, tablet and
+      # desktop widths: no element may sit past the edge of the screen.
+      - name: Portal layout check
+        run: pnpm --filter @apps/storybook test:portal
+
+      - name: Upload portal screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal-screenshots
+          path: apps/storybook/test-results/portal
+          if-no-files-found: ignore
+
   storybook-visual:
     name: Storybook Visual Regression
     runs-on: ubuntu-latest

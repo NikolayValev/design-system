@@ -53,7 +53,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
 
     <section class="panel" style="margin-top:10px">
       <h2 style="margin-top:0">Highlights</h2>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+      <div class="grid">
         <article class="card">
           <h3>${VISION_COUNT} visions, each in light and dark</h3>
           <p>Each vision is a typed theme file: an OKLCH palette per mode plus type, shape, depth and motion settings. Neither mode is derived from the other. Switch at runtime with <code>useVision().setVision(id)</code>.</p>

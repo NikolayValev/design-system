@@ -28,18 +28,17 @@ function portalTokens(mode: "light" | "dark"): string {
 }
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/engineers", label: "Engineers" },
-  { href: "/recruiters", label: "Recruiters" },
+  { href: "/engineers", label: "Get started" },
+  { href: "/docs", label: "Architecture" },
   { href: "/catalog", label: "Catalog" },
   { href: "/floor", label: "Floor report" },
-  { href: "/docs", label: "Docs" },
+  { href: "/recruiters", label: "Overview" },
 ];
 
 const TOOL_LINKS = [
-  { href: "/playground", label: "Playground ↗", external: true },
-  { href: "/storybook", label: "Storybook ↗", external: true },
-  { href: "/mcp", label: "/mcp", external: false },
+  { href: "/playground", label: "Playground" },
+  { href: "/storybook", label: "Storybook" },
+  { href: "https://github.com/NikolayValev/design-system", label: "GitHub" },
 ];
 
 export function wantsHtml(req: IncomingMessage): boolean {
@@ -81,27 +80,53 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function renderSidebar(pathname: string): string {
-  const navItems = NAV_LINKS.map((link) => {
-    const isActive = pathname === link.href;
-    return `<a class="sidebar-link${isActive ? " active" : ""}" href="${link.href}">${link.label}</a>`;
+function renderNavLinks(pathname: string): string {
+  const pages = NAV_LINKS.map((link) => {
+    const current = pathname === link.href ? ' aria-current="page"' : "";
+    return `<a class="nav-link" href="${link.href}"${current}>${link.label}</a>`;
   }).join("");
+  const tools = TOOL_LINKS.map(
+    (link) => `<a class="nav-link nav-tool" href="${link.href}">${link.label}</a>`,
+  ).join("");
+  return `${pages}<span class="nav-divider" aria-hidden="true"></span>${tools}`;
+}
 
-  const toolItems = TOOL_LINKS.map((link) => {
-    const attrs = link.external ? ' target="_blank" rel="noreferrer"' : "";
-    return `<a class="sidebar-link tool"${attrs} href="${link.href}">${link.label}</a>`;
-  }).join("");
-
+/*
+ * The header used to be a sidebar that turned into one long row of pills on a
+ * phone, which scrolled sideways. On narrow screens the links now sit behind a
+ * <details> menu, so nothing on the page is wider than the screen and no
+ * script is needed.
+ */
+function renderHeader(pathname: string): string {
+  const links = renderNavLinks(pathname);
   return `
-    <aside class="sidebar">
-      <a class="sidebar-logo" href="/"><span>NV</span><span class="logo-slash">/</span><span>DS</span></a>
-      <nav class="sidebar-nav">
-        <p class="sidebar-section">Navigate</p>
-        ${navItems}
-        <p class="sidebar-section" style="margin-top:20px">Tools</p>
-        ${toolItems}
-      </nav>
-    </aside>`;
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="/" aria-label="Design System home">
+          <span class="brand-mark" aria-hidden="true">NV<span>/</span>DS</span>
+          <span class="brand-name">Design System</span>
+        </a>
+        <nav class="nav-inline" aria-label="Site">${links}</nav>
+        <details class="nav-menu">
+          <summary>Menu</summary>
+          <nav class="nav-stack" aria-label="Site">${links}</nav>
+        </details>
+      </div>
+    </header>`;
+}
+
+function renderFooter(): string {
+  return `
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>Built by <a href="https://nikolayvalev.com">Nikolay Valev</a>. MIT licensed.</p>
+        <p>
+          <a href="https://github.com/NikolayValev/design-system">GitHub</a>
+          <a href="https://www.npmjs.com/package/@nikolayvalev/design-system">npm</a>
+          <a href="/mcp">MCP endpoint</a>
+        </p>
+      </div>
+    </footer>`;
 }
 
 export function renderSitePage({
@@ -139,7 +164,6 @@ ${portalTokens("light")}
         --brand: var(--vde-color-accent);
         --brand-2: var(--vde-color-secondary-foreground);
         --line: var(--vde-color-border);
-        --sidebar-w: 200px;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -148,296 +172,339 @@ ${portalTokens("dark")}
         }
       }
 
-      * { box-sizing: border-box; }
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html { -webkit-text-size-adjust: 100%; }
 
       body {
         margin: 0;
-        /* Was a "Segoe UI" stack and a fixed radial halo behind every page. */
         font-family: var(--vde-font-body);
-        font-size: var(--vde-font-size-body);
-        line-height: var(--vde-line-height-normal);
+        font-size: 16px;
+        line-height: 1.6;
         background: var(--bg);
         color: var(--text);
         min-height: 100vh;
-      }
-
-      a { color: var(--brand); }
-
-      /* ── Shell ── */
-      .shell {
-        display: flex;
-        min-height: 100vh;
-      }
-
-      /* ── Sidebar ── */
-      .sidebar {
-        width: var(--sidebar-w);
-        flex-shrink: 0;
-        background: var(--vde-color-surface);
-        border-right: 1px solid var(--line);
         display: flex;
         flex-direction: column;
-        padding: 24px 0 32px;
+        /* Nothing on the page may be wider than the screen. Wide content
+           (code, tables) scrolls inside its own box instead. */
+        overflow-x: clip;
+      }
+
+      a { color: var(--brand); text-underline-offset: 3px; }
+      a:focus-visible, summary:focus-visible {
+        outline: 2px solid var(--vde-color-ring);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 32px);
+      }
+
+      /* ── Header ── */
+      .site-header {
         position: sticky;
         top: 0;
-        height: 100vh;
-        overflow-y: auto;
-      }
-
-      .sidebar-logo {
-        display: block;
-        padding: 0 20px 20px;
+        z-index: 20;
+        background: color-mix(in oklab, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line);
-        margin-bottom: 16px;
-        font-size: 14px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        text-decoration: none;
-        color: var(--text);
       }
 
-      .logo-slash { color: var(--brand); }
-
-      .sidebar-nav {
+      .header-row {
         display: flex;
-        flex-direction: column;
-        padding: 0 12px;
+        align-items: center;
+        gap: 24px;
+        min-height: 64px;
       }
 
-      .sidebar-section {
-        margin: 0 0 4px;
-        padding: 0 8px;
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        color: var(--vde-color-muted-foreground);
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+        flex-shrink: 0;
       }
 
-      .sidebar-link {
-        display: block;
-        padding: 7px 10px;
-        border-radius: 6px;
-        font-size: 13px;
+      .brand-mark {
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        font-size: 14px;
+      }
+
+      .brand-mark span { color: var(--brand); }
+      .brand-name { font-weight: 600; font-size: 15px; color: var(--text-muted); }
+
+      .nav-inline {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-left: auto;
+      }
+
+      .nav-link {
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 14px;
         color: var(--text-muted);
         text-decoration: none;
-        margin-bottom: 2px;
-        border-left: 2px solid transparent;
-        transition: color 0.15s, background 0.15s;
+        white-space: nowrap;
       }
 
-      .sidebar-link:hover {
-        color: var(--text);
-        background: var(--vde-color-muted);
-      }
+      .nav-link:hover { color: var(--text); background: var(--panel-alt); }
+      .nav-link[aria-current="page"] { color: var(--text); font-weight: 600; }
+      .nav-divider { width: 1px; height: 20px; background: var(--line); margin: 0 6px; }
 
-      .sidebar-link.active {
-        color: var(--text);
-        background: color-mix(in oklab, var(--vde-color-accent) 8%, transparent);
-        border-left-color: var(--brand);
+      .nav-menu { display: none; margin-left: auto; position: relative; }
+      .nav-menu summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: 14px;
         font-weight: 600;
       }
+      .nav-menu summary::-webkit-details-marker { display: none; }
 
-      .sidebar-link.tool {
-        color: var(--vde-color-muted-foreground);
-        font-size: 12px;
+      .nav-stack {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 8px);
+        width: min(260px, calc(100vw - 32px));
+        display: flex;
+        flex-direction: column;
+        padding: 8px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 16px 40px color-mix(in oklab, var(--text) 12%, transparent);
+      }
+
+      .nav-stack .nav-divider { width: auto; height: 1px; margin: 6px 4px; }
+
+      @media (max-width: 900px) {
+        .nav-inline { display: none; }
+        .nav-menu { display: block; }
       }
 
       /* ── Main ── */
       .main {
         flex: 1;
+        width: 100%;
         min-width: 0;
-        padding: 20px 24px 36px;
-        max-width: 860px;
+        padding-top: clamp(32px, 6vw, 64px);
+        padding-bottom: 72px;
       }
 
-      /* ── Content primitives ── */
+      .main > * { min-width: 0; }
+
+      /* Sections: separated by space and a hairline rather than each one boxed. */
       .panel {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 16px 20px;
+        padding: 40px 0 0;
+        margin: 40px 0 0 !important;
+        border-top: 1px solid var(--line);
+      }
+
+      .main > .panel:first-child,
+      .main > style + .panel {
+        padding-top: 0;
+        margin-top: 0 !important;
+        border-top: 0;
+      }
+
+      .pill {
+        display: inline-block;
+        margin: 0 10px 14px 0;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--brand);
       }
 
       .hero-title {
-        margin: 0 0 8px;
-        font-size: clamp(22px, 3vw, 34px);
-        line-height: 1.15;
+        margin: 0 0 16px;
+        font-family: var(--vde-font-display);
+        font-size: clamp(34px, 5.5vw, 56px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        max-width: 18ch;
       }
 
       .hero-subtitle {
         margin: 0;
         color: var(--text-muted);
-        max-width: 76ch;
-        line-height: 1.55;
-        font-size: 14px;
+        max-width: 68ch;
+        font-size: clamp(16px, 1.6vw, 18px);
+        line-height: 1.6;
       }
+
+      h2 {
+        font-family: var(--vde-font-display);
+        font-size: clamp(22px, 2.6vw, 28px);
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        margin: 0 0 16px;
+      }
+
+      h3 { font-size: 17px; line-height: 1.35; margin: 20px 0 6px; color: var(--text); }
+
+      p { overflow-wrap: break-word; }
 
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+        gap: 16px;
+        margin-top: 8px;
       }
+
+      .grid > * { min-width: 0; }
 
       .card {
+        position: relative;
         border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 12px 14px;
-        background: var(--vde-color-muted);
+        border-radius: 14px;
+        padding: 20px;
+        background: var(--panel);
+        transition: border-color 0.15s, transform 0.15s;
       }
 
-      .card h3 { margin: 0 0 5px; font-size: 14px; }
-      .card p { margin: 0; color: var(--text-muted); line-height: 1.45; font-size: 13px; }
+      .card:has(h3 a):hover { border-color: var(--brand); transform: translateY(-2px); }
 
-      .pill {
-        display: inline-block;
-        border-radius: 999px;
-        border: 1px solid var(--vde-color-border);
-        color: var(--vde-color-foreground);
-        padding: 3px 8px;
-        font-size: 11px;
-        margin: 0 6px 6px 0;
-      }
+      .card h3 { margin: 0 0 8px; }
+      .card h3 a { color: var(--text); text-decoration: none; }
+      /* The heading link covers the whole card, so the card is one target. */
+      .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+      .card p { margin: 0; color: var(--text-muted); line-height: 1.55; font-size: 15px; }
+      .card ul, .card ol { margin: 10px 0 0; padding-left: 20px; }
 
       pre, code {
-        font-family: ui-monospace, "Cascadia Code", "Consolas", monospace;
+        font-family: var(--vde-font-mono), ui-monospace, monospace;
       }
 
       pre {
-        background: var(--vde-color-muted);
+        max-width: 100%;
+        background: var(--panel-alt);
         border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 14px 16px;
+        border-radius: 10px;
+        padding: 16px 18px;
         overflow-x: auto;
-        font-size: 13px;
-        color: var(--vde-color-foreground);
-        margin: 10px 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--text);
+        margin: 12px 0;
       }
 
       code {
-        font-size: 0.88em;
-        background: color-mix(in oklab, var(--vde-color-accent) 8%, transparent);
-        color: var(--brand);
-        padding: 1px 5px;
-        border-radius: 3px;
+        font-size: 0.9em;
+        background: var(--panel-alt);
+        color: var(--text);
+        padding: 1px 6px;
+        border-radius: 5px;
+        overflow-wrap: anywhere;
       }
 
-      pre code {
-        background: none;
-        color: inherit;
-        padding: 0;
-      }
-
-      h2 { font-size: 16px; margin: 0 0 8px; }
-      h3 { font-size: 14px; margin: 14px 0 5px; color: var(--text); }
+      pre code { background: none; padding: 0; overflow-wrap: normal; }
 
       .step {
         display: flex;
-        gap: 12px;
-        margin-bottom: 14px;
+        gap: 16px;
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
       }
+
+      .step:first-of-type { border-top: 0; }
 
       .step-num {
         flex-shrink: 0;
-        width: 22px;
-        height: 22px;
+        width: 30px;
+        height: 30px;
         border-radius: 50%;
-        background: color-mix(in oklab, var(--vde-color-accent) 12%, transparent);
-        border: 1px solid var(--brand);
-        color: var(--brand);
-        font-size: 10px;
+        background: var(--brand);
+        color: var(--vde-color-accent-foreground);
+        font-size: 14px;
         font-weight: 700;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-top: 2px;
       }
 
-      .step-body { flex: 1; }
-      .step-body p { margin: 3px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.45; }
-      .step-title { font-weight: 600; font-size: 13px; }
+      /* min-width: 0 lets a long code block scroll inside the step instead of
+         pushing the whole page sideways. */
+      .step-body { flex: 1; min-width: 0; }
+      .step-body p { margin: 4px 0 0; color: var(--text-muted); font-size: 15px; line-height: 1.55; }
+      .step-title { font-weight: 600; font-size: 17px; color: var(--text) !important; margin: 2px 0 0 !important; }
+
+      .lead-muted { color: var(--text-muted); font-size: 15px; line-height: 1.55; margin: 0 0 16px; }
 
       .endpoints {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        margin-top: 6px;
+        display: grid;
+        gap: 0;
+        margin-top: 8px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
       }
 
       .endpoint {
-        font-family: ui-monospace, "Cascadia Code", monospace;
-        font-size: 11px;
-        color: var(--vde-color-muted-foreground);
-        background: var(--vde-color-muted);
-        border: 1px solid var(--line);
-        border-radius: 5px;
-        padding: 5px 10px;
+        font-family: var(--vde-font-mono), ui-monospace, monospace;
+        font-size: 14px;
+        color: var(--text);
+        background: var(--panel);
+        border-top: 1px solid var(--line);
+        padding: 12px 16px;
+        overflow-wrap: anywhere;
       }
 
-      /* ── Mobile ── */
-      @media (max-width: 768px) {
-        .shell { flex-direction: column; }
+      .endpoint:first-child { border-top: 0; }
 
-        .sidebar {
-          width: 100%;
-          height: auto;
-          position: sticky;
-          top: 0;
-          z-index: 10;
-          flex-direction: column;
-          padding: 10px 16px 8px;
-          border-right: none;
-          border-bottom: 1px solid var(--line);
-          overflow: hidden;
-        }
+      .table-wrap { max-width: 100%; overflow-x: auto; }
 
-        .sidebar-logo {
-          padding: 0 0 8px;
-          border-bottom: 1px solid var(--line);
-          margin-bottom: 6px;
-          font-size: 12px;
-        }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
 
-        .sidebar-nav {
-          flex-direction: row;
-          flex-wrap: nowrap;
-          padding: 0;
-          gap: 3px;
-          overflow-x: auto;
-          scrollbar-width: none;
-        }
+      /* ── Footer ── */
+      .site-footer { border-top: 1px solid var(--line); }
+      .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 24px;
+        padding-bottom: 32px;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+      .footer-row p { margin: 0; }
+      .footer-row a { margin-left: 16px; }
+      .footer-row p:first-child a { margin-left: 0; }
 
-        .sidebar-nav::-webkit-scrollbar { display: none; }
-
-        .sidebar-section { display: none; }
-
-        .sidebar-link {
-          padding: 4px 10px;
-          font-size: 12px;
-          border-left: none;
-          border-radius: 999px;
-          white-space: nowrap;
-          flex-shrink: 0;
-        }
-
-        .sidebar-link.active {
-          border-left: none;
-          background: color-mix(in oklab, var(--vde-color-accent) 12%, transparent);
-        }
-
-        .main { padding: 16px 16px 32px; }
-
-        pre { font-size: 12px; padding: 10px 12px; }
+      @media (prefers-reduced-motion: reduce) {
+        .card { transition: none; }
+        .card:has(h3 a):hover { transform: none; }
       }
     </style>
   </head>
   <body>
-    <div class="shell">
-      ${renderSidebar(pathname)}
-      <main class="main">
-        ${body}
-      </main>
-    </div>
+    ${renderHeader(pathname)}
+    <main class="main container">
+      ${body}
+    </main>
+    ${renderFooter()}
   </body>
 </html>`;
 }
