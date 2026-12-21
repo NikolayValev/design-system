@@ -36,6 +36,7 @@ const NAV_LINKS = [
 ];
 
 const TOOL_LINKS = [
+  { href: "/playground", label: "Playground" },
   { href: "/storybook", label: "Storybook" },
   { href: "https://github.com/NikolayValev/design-system", label: "GitHub" },
 ];

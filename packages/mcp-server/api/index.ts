@@ -12,6 +12,7 @@ const metadata = {
     mcp: '/mcp',
     healthz: '/healthz',
     storybook: '/storybook',
+    playground: '/playground',
     engineers: '/engineers',
     recruiters: '/recruiters',
     catalog: '/catalog',
@@ -52,6 +53,10 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
         <article class="card">
           <h3><a href="/storybook">Storybook ↗</a></h3>
           <p>Every component, section and page template. Switch between all ${VISION_COUNT} visions and both modes from the toolbar.</p>
+        </article>
+        <article class="card">
+          <h3><a href="/playground">Playground ↗</a></h3>
+          <p>Pick any of the ${VISION_COUNT} visions, flip light and dark, check its contrast and copy its CSS variables.</p>
         </article>
         <article class="card">
           <h3><a href="/floor">Floor report</a></h3>

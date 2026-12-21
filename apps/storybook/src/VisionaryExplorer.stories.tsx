@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import {
   Badge,
@@ -10,11 +11,46 @@ import {
   Label,
   Layout,
   NavigationOrb,
+  AA_NORMAL_TEXT,
   getThemeFamily,
+  groupThemesByFamily,
+  measureVisionContrast,
   useVision,
+  visionToCSSVariables,
   visionThemes,
+  type ThemeMode,
+  type VisionColors,
   type VisionTheme,
 } from "@nikolayvalev/design-system";
+
+const PAIR_LABELS: Partial<Record<keyof VisionColors, string>> = {
+  foreground: "Text",
+  mutedForeground: "Muted text",
+  surfaceForeground: "Text",
+  accentForeground: "Accent button text",
+  secondaryForeground: "Secondary button text",
+  dangerForeground: "Danger button text",
+};
+
+function pairLabel(
+  foreground: keyof VisionColors,
+  background: keyof VisionColors,
+): string {
+  const text = PAIR_LABELS[foreground] ?? foreground;
+  if (background === "background") return `${text} on page`;
+  if (background === "surface") return `${text} on surface`;
+  return text;
+}
+
+/** The vision's variables for one mode, as a block a consumer can paste. */
+function cssBlock(theme: VisionTheme, mode: ThemeMode): string {
+  const lines = Object.entries(visionToCSSVariables(theme, mode)).map(
+    ([property, value]) => `  ${property}: ${value};`,
+  );
+  return `/* ${theme.name}, ${mode} mode */\n:root {\n${lines.join("\n")}\n}\n`;
+}
+
+const themeGroups = groupThemesByFamily(visionThemes);
 
 interface PillarFact {
   detail: string;
@@ -57,6 +93,21 @@ function ThemeExplorer(): JSX.Element {
   const { activeVision, activeVisionId, setVision, mode, toggleMode } =
     useVision();
   const family = getThemeFamily(activeVision.family);
+  const contrast = measureVisionContrast(activeVision).filter(
+    (row) => row.mode === mode,
+  );
+  const css = cssBlock(activeVision, mode);
+  const variableCount = Object.keys(
+    visionToCSSVariables(activeVision, mode),
+  ).length;
+  const [copied, setCopied] = useState(false);
+
+  const copyCss = (): void => {
+    void navigator.clipboard?.writeText(css).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    });
+  };
   const facts = pillarFacts(activeVision);
   const swatches = [
     { label: "Background", value: activeVision.colors[mode].background },
@@ -80,6 +131,7 @@ function ThemeExplorer(): JSX.Element {
             </div>
             <button
               type="button"
+              aria-label={`Switch to ${mode === "light" ? "dark" : "light"} mode`}
               onClick={toggleMode}
               className="rounded-full border px-3 py-1.5 [font-size:var(--vde-font-size-ui)] transition-all [background:var(--vde-color-surface)] [color:var(--vde-color-surface-foreground)] [border-color:var(--vde-color-border)] hover:[color:var(--vde-color-muted-foreground)]"
             >
@@ -108,20 +160,31 @@ function ThemeExplorer(): JSX.Element {
           <p className="[font-size:var(--vde-font-size-ui)] uppercase [letter-spacing:var(--vde-letter-spacing-wide)] [color:var(--vde-color-muted-foreground)]">
             Archetype: {activeVision.archetype} · Vision ID: {activeVisionId}
           </p>
-          <nav className="flex flex-wrap gap-2 pt-2">
-            {visionThemes.map((theme) => (
-              <button
-                key={theme.id}
-                type="button"
-                onClick={() => setVision(theme.id)}
-                className={`rounded-full border px-3 py-1.5 [font-size:var(--vde-font-size-ui)] [transition-property:background-color,border-color,color] [transition-duration:var(--vde-motion-duration-fast)] focus-visible:[outline:2px_solid_var(--vde-color-ring)] focus-visible:[outline-offset:2px] ${
-                  activeVisionId === theme.id
-                    ? "[background:var(--vde-color-accent)] [color:var(--vde-color-accent-foreground)] [border-color:var(--vde-color-accent)]"
-                    : "[background:var(--vde-color-surface)] [color:var(--vde-color-muted-foreground)] [border-color:var(--vde-color-border)] hover:[color:var(--vde-color-surface-foreground)]"
-                }`}
+          <nav aria-label="Visions" className="space-y-3 pt-2">
+            {themeGroups.map((group) => (
+              <div
+                key={group.family.id}
+                className="flex flex-wrap items-center gap-2"
               >
-                {theme.name}
-              </button>
+                <p className="w-full [font-size:var(--vde-font-size-caption)] uppercase [letter-spacing:var(--vde-letter-spacing-wide)] [color:var(--vde-color-muted-foreground)] md:w-48">
+                  {group.family.name}
+                </p>
+                {group.themes.map((theme) => (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    aria-pressed={activeVisionId === theme.id}
+                    onClick={() => setVision(theme.id)}
+                    className={`rounded-full border px-3 py-1.5 [font-size:var(--vde-font-size-ui)] [transition-property:background-color,border-color,color] [transition-duration:var(--vde-motion-duration-fast)] focus-visible:[outline:2px_solid_var(--vde-color-ring)] focus-visible:[outline-offset:2px] ${
+                      activeVisionId === theme.id
+                        ? "[background:var(--vde-color-accent)] [color:var(--vde-color-accent-foreground)] [border-color:var(--vde-color-accent)]"
+                        : "[background:var(--vde-color-surface)] [color:var(--vde-color-muted-foreground)] [border-color:var(--vde-color-border)] hover:[color:var(--vde-color-surface-foreground)]"
+                    }`}
+                  >
+                    {theme.name}
+                  </button>
+                ))}
+              </div>
             ))}
           </nav>
         </header>
@@ -250,14 +313,61 @@ function ThemeExplorer(): JSX.Element {
 
           <aside className="space-y-3 rounded-2xl border p-5 [border-color:var(--vde-color-border)] [background:var(--vde-color-surface)] [color:var(--vde-color-surface-foreground)]">
             <h2 className="text-sm uppercase [letter-spacing:var(--vde-letter-spacing-wide)] [color:var(--vde-color-muted-foreground)]">
-              In one line
+              Contrast floor
             </h2>
-            <p className="text-sm leading-relaxed">{activeVision.tagline}</p>
             <p className="[font-size:var(--vde-font-size-ui)] leading-relaxed [color:var(--vde-color-muted-foreground)]">
-              Same token contract as every other vision — switch the toolbar
-              paintbrush to compare.
+              Every text pair owes {AA_NORMAL_TEXT}:1 in both modes. The build
+              fails if one drops below it.
             </p>
+            <ul className="divide-y [border-color:var(--vde-color-border)]">
+              {contrast.map((row) => (
+                <li
+                  key={`${row.foreground}-${row.background}`}
+                  className="flex items-center justify-between gap-3 py-2 text-sm [border-color:var(--vde-color-border)]"
+                >
+                  <span>{pairLabel(row.foreground, row.background)}</span>
+                  <span className="tabular-nums">
+                    {row.ratio === null ? (
+                      <span className="[color:var(--vde-color-muted-foreground)]">
+                        Gradient, not measured
+                      </span>
+                    ) : (
+                      <>
+                        {row.ratio.toFixed(2)}:1{" "}
+                        <Badge variant={row.passes ? "secondary" : "outline"}>
+                          {row.passes ? "Pass" : "Fail"}
+                        </Badge>
+                      </>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </aside>
+        </section>
+
+        <section className="space-y-3 rounded-2xl border p-5 [border-color:var(--vde-color-border)] [background:var(--vde-color-surface)] [color:var(--vde-color-surface-foreground)]">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1">
+              <h2 className="text-sm uppercase [letter-spacing:var(--vde-letter-spacing-wide)] [color:var(--vde-color-muted-foreground)]">
+                Use this vision
+              </h2>
+              <p className="[font-size:var(--vde-font-size-ui)] [color:var(--vde-color-muted-foreground)]">
+                {variableCount} CSS variables for {activeVision.name} in{" "}
+                {mode} mode, including the shadcn names.
+              </p>
+            </div>
+            <Button variant="outline" onClick={copyCss}>
+              {copied ? "Copied" : "Copy CSS"}
+            </Button>
+          </div>
+          <pre
+            tabIndex={0}
+            aria-label={`CSS variables for ${activeVision.name}`}
+            className="max-h-56 overflow-auto rounded-lg border p-4 [font-family:var(--vde-font-mono)] [font-size:var(--vde-font-size-caption)] leading-relaxed [border-color:var(--vde-color-border)] [background:var(--vde-color-background)] [color:var(--vde-color-foreground)]"
+          >
+            {css}
+          </pre>
         </section>
       </div>
     </div>
@@ -272,7 +382,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Interactive guide to the curated visions. Every field — tagline, summary, best-for, mood, family, and the derived typography/motion/material facts — is read straight from the theme model.",
+          "Pick any of the visions, flip light and dark, and see the same components, the contrast floor for that vision, and the CSS variables to copy into a project. Every field is read straight from the theme model.",
       },
     },
   },

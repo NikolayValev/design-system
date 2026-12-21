@@ -1,4 +1,5 @@
 import type { Decorator, Preview } from "@storybook/react";
+import { useGlobals } from "storybook/internal/preview-api";
 import {
   VisionProvider,
   defaultVisionRegistry,
@@ -27,6 +28,16 @@ const baseFrame =
   "min-h-screen bg-[var(--vde-color-background)] text-[var(--vde-color-foreground)] [transition-property:background-color,color] [transition-duration:var(--vde-motion-duration-normal)] [transition-timing-function:var(--vde-motion-easing-standard)] [font-family:var(--vde-font-body)]";
 
 const withVisionProvider: Decorator = (Story, context) => {
+  /*
+   * The provider is controlled by the toolbar globals, so a story that calls
+   * `setVision` or `toggleMode` has to write back to those globals. Without
+   * this, buttons inside a story (the Explorer's picker, for one) do nothing.
+   */
+  const [, updateGlobals] = useGlobals();
+  const syncVision = (nextVisionId: string): void =>
+    updateGlobals({ vision: nextVisionId });
+  const syncMode = (nextMode: "light" | "dark"): void =>
+    updateGlobals({ mode: nextMode });
   const parameters = context.parameters as typeof context.parameters &
     StorybookVisionParameters;
   const forcedVision =
@@ -51,6 +62,8 @@ const withVisionProvider: Decorator = (Story, context) => {
         registry={defaultVisionRegistry}
         visionId={visionId}
         mode={modeGlobal}
+        onVisionChange={syncVision}
+        onModeChange={syncMode}
       >
         <div className={baseFrame}>
           <Story />
@@ -74,6 +87,8 @@ const withVisionProvider: Decorator = (Story, context) => {
       registry={defaultVisionRegistry}
       visionId={visionId}
       mode={modeGlobal}
+      onVisionChange={syncVision}
+      onModeChange={syncMode}
     >
       {/*
         A decorative grid overlay used to sit behind every non-edge story. It was

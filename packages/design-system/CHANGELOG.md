@@ -1,5 +1,11 @@
 # Migration to OKLCH Color System
 
+## 3.1.0
+
+### Minor Changes
+
+- 74a68ec: Export the contrast helpers the floor check uses: `measureVisionContrast`, `contrastRatio`, `parseFlatColor`, `FLOOR_TEXT_PAIRS` and `AA_NORMAL_TEXT`. `pnpm validate` now reads its contrast numbers from them, and so does the portal's new floor report. No change to rendering.
+
 ## 3.0.1
 
 ### Patch Changes

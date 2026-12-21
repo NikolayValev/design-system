@@ -10,6 +10,11 @@
       "source": "/storybook",
       "destination": "/storybook/",
       "permanent": false
+    },
+    {
+      "source": "/playground",
+      "destination": "/storybook/?path=/story/themes-explorer--playground",
+      "permanent": false
     }
   ],
   "functions": {
