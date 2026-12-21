@@ -35,6 +35,10 @@
       "destination": "/api/catalog"
     },
     {
+      "source": "/floor",
+      "destination": "/api/floor"
+    },
+    {
       "source": "/docs",
       "destination": "/api/docs"
     },

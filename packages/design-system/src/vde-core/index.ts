@@ -2,6 +2,14 @@ export { VisionRegistry } from './registry';
 export { VisionProvider, useVision, useOptionalVision } from './context';
 export { visionToCSSVariables, applyVisionToElement } from './css';
 export { THEME_FAMILY_IDS } from './types';
+export {
+  AA_NORMAL_TEXT,
+  FLOOR_TEXT_PAIRS,
+  parseFlatColor,
+  contrastRatio,
+  measureVisionContrast,
+} from './contrast';
+export type { ContrastMeasurement } from './contrast';
 export type {
   VisionTheme,
   VisionColors,

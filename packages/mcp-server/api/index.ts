@@ -52,6 +52,10 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
           <p>Every component, section and page template. Switch between all ${VISION_COUNT} visions and both modes from the toolbar.</p>
         </article>
         <article class="card">
+          <h3><a href="/floor">Floor report</a></h3>
+          <p>The contrast of every text pair in all ${VISION_COUNT} visions, in light and dark, from the same check that gates the build.</p>
+        </article>
+        <article class="card">
           <h3><a href="/catalog">Component Catalog</a></h3>
           <p>Full inventory of components, sections, and page templates served by the MCP backend.</p>
         </article>
