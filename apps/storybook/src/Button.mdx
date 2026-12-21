@@ -1,0 +1,51 @@
+import { Meta, Canvas, Controls } from "@storybook/blocks";
+import * as ButtonStories from "./Button.stories";
+import { DocTable } from "./docs/DocTable";
+
+<Meta of={ButtonStories} />
+
+# Button
+
+**Status: Ready.**
+
+A button starts an action on the current page: save, send, delete, open a dialog. Every colour, radius, border and shadow comes from the active vision, so the same button looks native in all 13 visions without a branch inside it.
+
+<Canvas of={ButtonStories.Playground} />
+
+<Controls of={ButtonStories.Playground} />
+
+## When to use it
+
+- For an action that happens here: submitting a form, confirming, opening something.
+- Use `default` for the one main action in a view, `secondary` or `outline` for the others, `ghost` inside dense toolbars, and `destructive` when the action deletes or can't be undone.
+
+## When not to use it
+
+- To go to another page. Use a link, so it opens in a new tab and reads as navigation to screen readers.
+- For more than one `default` button side by side. If everything is primary, nothing is.
+
+## Variants and sizes
+
+<Canvas of={ButtonStories.Gallery} />
+
+## Keyboard
+
+<DocTable
+  headers={["Key", "What it does"]}
+  rows={[
+    ["Tab", "Moves focus to the button. A 2px ring in the vision's ring colour shows where focus is."],
+    ["Enter or Space", "Activates the button."],
+  ]}
+/>
+
+## Accessibility
+
+- It renders a real `<button>`, and defaults to `type="button"`, so a button inside a form doesn't submit it by accident.
+- `loading` sets `aria-busy`, shows a spinner and disables the button. The label stays visible, so it keeps its accessible name.
+- `disabled` removes the button from the tab order. If people need to find out why an action isn't available, keep it enabled and explain on press instead.
+- Label text never drops below 14px in any vision, because the CSS emitter clamps the type scale.
+- An icon-only button needs an `aria-label`. The component can't add one for you.
+
+## Known issues
+
+- There's no `asChild` or link variant yet, so a link styled as a button has to copy the classes.

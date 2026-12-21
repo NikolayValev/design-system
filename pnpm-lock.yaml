@@ -51,6 +51,9 @@ importers:
       '@storybook/addon-interactions':
         specifier: ^8.6.16
         version: 8.6.16(storybook@8.6.16(prettier@3.8.1))
+      '@storybook/blocks':
+        specifier: ^8.6.16
+        version: 8.6.16(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@8.6.16(prettier@3.8.1))
       '@storybook/react':
         specifier: ^8.6.16
         version: 8.6.16(@storybook/test@8.6.16(storybook@8.6.16(prettier@3.8.1)))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@8.6.16(prettier@3.8.1))(typescript@5.9.3)
@@ -3421,6 +3424,7 @@ packages:
   glob@13.0.4:
     resolution: {integrity: sha512-KACie1EOs9BIOMtenFaxwmYODWA3/fTfGSUnLhMJpXRntu1g+uL/Xvub5f8SCTppvo9q62Qy4LeOoUiaL54G5A==}
     engines: {node: 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}

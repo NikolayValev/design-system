@@ -5,7 +5,7 @@ import { ArrowUpRight, Sparkles, Trash2, Check } from "lucide-react";
 const meta = {
   title: "Components/Button",
   component: Button,
-  tags: ["autodocs"],
+  // The docs page is src/Button.mdx, which replaces autodocs for this component.
   parameters: {
     storyCaption:
       "Token-driven primitive. Hover, focus, and shadow physics shift across visions — switch the toolbar to feel each archetype.",

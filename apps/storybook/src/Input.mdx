@@ -1,0 +1,51 @@
+import { Meta, Canvas, Controls } from "@storybook/blocks";
+import * as InputStories from "./Input.stories";
+import { DocTable } from "./docs/DocTable";
+
+<Meta of={InputStories} />
+
+# Input
+
+**Status: Ready.**
+
+A single-line text field. It takes every native `<input>` attribute and reads its border, background, text and focus colours from the active vision.
+
+<Canvas of={InputStories.Default} />
+
+<Controls of={InputStories.Default} />
+
+## When to use it
+
+- For short free text: a name, an email address, a search term, a number.
+
+## When not to use it
+
+- For more than one line. Use `Textarea`.
+- When there's a fixed set of answers. Use checkboxes, or a select once it exists.
+
+## States
+
+<Canvas of={InputStories.Disabled} />
+
+<Canvas of={InputStories.FormContexts} />
+
+## Keyboard
+
+<DocTable
+  headers={["Key", "What it does"]}
+  rows={[
+    ["Tab", "Moves focus to the field. A 2px ring and a ring-coloured border show focus."],
+    ["Typing, arrows, Home, End", "Native text-field behaviour. Nothing is overridden."],
+  ]}
+/>
+
+## Accessibility
+
+- Always pair it with a `Label` whose `htmlFor` matches the input's `id`. A placeholder isn't a label: it disappears as soon as someone types.
+- Set `aria-invalid="true"` to show an error. The border and focus ring switch to the vision's danger colour.
+- Placeholder text uses the vision's muted foreground, which is checked for AA contrast on the page background in every vision.
+
+## Known issues
+
+- The input doesn't connect a hint or an error message for you. Until the planned `Field` wrapper exists, give the message an `id` and point the input's `aria-describedby` at it.
+- An error is shown by colour alone unless you also show the message text.

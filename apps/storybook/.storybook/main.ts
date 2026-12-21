@@ -8,7 +8,7 @@ const designSystemEntry = resolve(storybookDir, '../../../packages/design-system
 const designSystemRoot = resolve(storybookDir, '../../../packages/design-system');
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.stories.@(ts|tsx|mdx)'],
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
   addons: ['@storybook/addon-essentials', '@storybook/addon-interactions', '@storybook/addon-a11y'],
   framework: {
     name: '@storybook/react-vite',

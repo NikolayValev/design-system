@@ -28,6 +28,7 @@
     "@storybook/addon-a11y": "^8.6.16",
     "@storybook/addon-essentials": "^8.6.16",
     "@storybook/addon-interactions": "^8.6.16",
+    "@storybook/blocks": "^8.6.16",
     "@storybook/react": "^8.6.16",
     "@storybook/react-vite": "^8.6.16",
     "@storybook/test": "^8.6.16",
