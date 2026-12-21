@@ -103,6 +103,8 @@ function ReferenceScreen(): JSX.Element {
           </p>
         </section>
 
+        {/* Card titles are h3, so the sections under the page's h1 need an h2. */}
+        <h2 className="sr-only">Your reading this year</h2>
         <ul className="grid grid-cols-3 gap-3 md:gap-4">
           {stats.map((stat) => (
             <li
