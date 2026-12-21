@@ -1,0 +1,35 @@
+import { Meta, Canvas } from "@storybook/blocks";
+import * as CardStories from "./Card.stories";
+
+<Meta of={CardStories} />
+
+# Card
+
+**Status: Ready.**
+
+A raised surface that groups related content. It comes with `CardHeader`, `CardTitle` and `CardContent`. The surface colour, radius, border, shadow and any texture all come from the active vision, so a card can be flat and square in one vision and soft and floating in another.
+
+<Canvas of={CardStories.Default} />
+
+## When to use it
+
+- To group a few related pieces of content that someone scans as one unit: a summary, a settings group, a result.
+
+## When not to use it
+
+- As the only way to show structure. Nesting cards inside cards makes the hierarchy harder to read, not easier.
+- To make an entire block clickable. Put a real link or button inside the card instead.
+
+## Patterns
+
+<Canvas of={CardStories.Patterns} />
+
+## Accessibility
+
+- A card is a plain `<div>` with no role, so it adds nothing for screen readers. The headings and content inside carry the meaning.
+- Decorative layers such as grain or glow are hidden from assistive technology.
+- `CardContent` caps line length at the readable measure (68 characters), so a full-width card doesn't produce very long lines.
+
+## Known issues
+
+- `CardTitle` always renders an `<h3>`. In a page whose heading levels don't fit that, pass your own heading inside `CardHeader` for now.

@@ -16,7 +16,7 @@ import {
 const meta = {
   title: "Components/Card",
   component: Card,
-  tags: ["autodocs"],
+  // The docs page is src/Card.mdx, which replaces autodocs for this component.
   parameters: {
     storyCaption:
       "Surface primitive — token-driven background, border, and shadow inherit from the active vision. Compose with CardHeader, CardTitle, CardContent.",

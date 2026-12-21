@@ -12,7 +12,7 @@ import { Search, Mail, Lock, AtSign, AlertCircle } from "lucide-react";
 const meta = {
   title: "Components/Input",
   component: Input,
-  tags: ["autodocs"],
+  // The docs page is src/Input.mdx, which replaces autodocs for this component.
   parameters: {
     storyCaption:
       "Form primitive — surface, border, focus ring, and motion all derive from the active vision.",
