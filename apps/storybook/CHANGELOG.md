@@ -1,5 +1,12 @@
 # @apps/storybook
 
+## 0.1.8
+
+### Patch Changes
+
+- Updated dependencies [74a68ec]
+  - @nikolayvalev/design-system@3.1.0
+
 ## 0.1.7
 
 ### Patch Changes

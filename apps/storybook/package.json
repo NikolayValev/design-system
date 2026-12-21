@@ -1,6 +1,6 @@
 {
   "name": "@apps/storybook",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": true,
   "description": "Storybook workspace for @nikolayvalev/design-system",
   "type": "module",
