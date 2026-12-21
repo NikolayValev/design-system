@@ -72,12 +72,14 @@ function renderVision(vision: VisionTheme): string {
   return `
     <section class="panel" style="margin-top:10px" aria-labelledby="floor-${escapeHtml(vision.id)}">
       <h2 id="floor-${escapeHtml(vision.id)}" style="margin-top:0">${escapeHtml(vision.name)} <code>${escapeHtml(vision.id)}</code></h2>
+      <div class="table-wrap">
       <table class="floor-table">
         <thead>
           <tr><th scope="col">Pair</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
         </thead>
         <tbody>${rows}</tbody>
       </table>
+      </div>
     </section>`;
 }
 
@@ -119,7 +121,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
 
   const body = `
     <style>
-      .floor-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .floor-table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 15px; }
       .floor-table th, .floor-table td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--vde-color-border); vertical-align: middle; }
       .floor-table thead th { border-top: 0; color: var(--text-muted); font-weight: 500; }
       .floor-table tbody th { font-weight: 400; }

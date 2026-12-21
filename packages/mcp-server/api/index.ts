@@ -26,8 +26,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
 
   const body = `
     <section class="panel">
-      <span class="pill">Design System</span>
-      <span class="pill">v${SERVER_VERSION}</span>
+      <span class="pill">React design system</span>
       <h1 class="hero-title">Range with a floor.</h1>
       <p class="hero-subtitle">
         ${PITCH} Every vision ships its own light and dark palette, and every one is held

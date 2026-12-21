@@ -39,7 +39,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
 
     <section class="panel" style="margin-top:10px">
       <h2 style="margin-top:0">Why OKLCH</h2>
-      <p style="color:var(--muted);font-size:13px;margin:0 0 12px;line-height:1.55">
+      <p class="lead-muted">
         Every color token in this system uses the OKLCH color space instead of HSL or hex.
       </p>
       <div class="grid">
@@ -86,7 +86,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
 
     <section class="panel" style="margin-top:10px">
       <h2 style="margin-top:0">${VISION_COUNT} visions — the identity layer</h2>
-      <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 8px">
+      <p class="lead-muted">
         VDE themes define <em>what the UI feels like</em> — typography personality, surface physics, motion curves, ornamental elements.
         Applied via <code>&lt;VisionProvider defaultVisionId="museum"&gt;</code>; every child component reads from the active vision via <code>useVision()</code>.
         Swapping the theme swaps the entire design language at runtime — no recompile.
@@ -103,7 +103,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
 
     <section class="panel" style="margin-top:10px">
       <h2 style="margin-top:0">MCP tooling — ${MCP_TOOL_COUNT} tools, ${MCP_RESOURCE_COUNT} resources</h2>
-      <p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 14px">
+      <p class="lead-muted">
         AI agents (Claude, Cursor, Windsurf) call these tools directly. No copy-paste, no context switching.
         Connect at <code>https://designsystem.nikolayvalev.com/mcp</code> (streamable HTTP).
       </p>
@@ -156,7 +156,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
       </div>
 
       <h3>Client configuration</h3>
-      <p style="color:var(--muted);font-size:13px;margin:4px 0 8px">Add to your Claude Desktop, Cursor, or Windsurf MCP config:</p>
+      <p class="lead-muted">Add to your Claude Desktop, Cursor, or Windsurf MCP config:</p>
       <pre><code>{
   "mcpServers": {
     "design-system": {
@@ -166,7 +166,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
 }</code></pre>
 
       <h3>Local / stdio mode</h3>
-      <p style="color:var(--muted);font-size:13px;margin:4px 0 8px">The MCP server isn't published to npm. Run it from a clone of the repo:</p>
+      <p class="lead-muted">The MCP server isn't published to npm. Run it from a clone of the repo:</p>
       <pre><code>pnpm --filter @nikolayvalev/design-system-mcp build
 DESIGN_SYSTEM_SRC_DIR=/path/to/packages/design-system/src \\
   node packages/mcp-server/dist/index.js --transport stdio</code></pre>

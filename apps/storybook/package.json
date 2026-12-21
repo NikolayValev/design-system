@@ -14,7 +14,8 @@
     "test:visual": "pnpm --filter @nikolayvalev/design-system build && playwright test",
     "test:visual:update": "pnpm --filter @nikolayvalev/design-system build && playwright test --update-snapshots",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src .storybook"
+    "lint": "eslint src .storybook",
+    "test:portal": "playwright test --config playwright.portal.config.ts"
   },
   "dependencies": {
     "@nikolayvalev/design-system": "workspace:*",
