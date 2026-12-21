@@ -6,7 +6,7 @@
  *   pnpm --filter @nikolayvalev/design-system-mcp serve:portal   (port 4321)
  */
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -28,6 +28,13 @@ const port = Number(process.env.PORT ?? 4321);
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url ?? '/', 'http://localhost');
+  // Static images for the home page's device showcase, as Vercel serves them.
+  const asset = /^\/showcase\/[a-z0-9_-]+\.jpg$/.test(pathname) ? join(root, pathname) : null;
+  if (asset && existsSync(asset)) {
+    res.setHeader('content-type', 'image/jpeg');
+    res.end(readFileSync(asset));
+    return;
+  }
   const destination = routes.get(pathname);
   if (!destination) {
     res.statusCode = 404;

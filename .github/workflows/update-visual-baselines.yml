@@ -4,6 +4,11 @@ name: Update Visual Baselines
 # (re)generate Storybook visual-regression baselines inside the same Playwright
 # image the CI visual job uses, then commit them back. After it runs, the
 # "Storybook Visual Regression" job in CI matches byte-for-byte.
+#
+# It also renders the portal's device showcase: the Showcase/Reference screen
+# story in every vision at laptop and phone size, committed as JPEGs to
+# packages/mcp-server/showcase. Both come from the same stories in the same
+# image, so they are regenerated together.
 on:
   workflow_dispatch:
 
@@ -32,15 +37,18 @@ jobs:
       - name: Regenerate visual baselines
         run: pnpm --filter @apps/storybook test:visual:update
 
+      - name: Render showcase images
+        run: pnpm --filter @apps/storybook showcase:images
+
       - name: Commit and push updated baselines
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add apps/storybook/tests/visual
+          git add apps/storybook/tests/visual packages/mcp-server/showcase
           if git diff --staged --quiet; then
-            echo "No baseline changes to commit."
+            echo "No baseline or showcase changes to commit."
           else
-            git commit -m "chore(storybook): regenerate visual baselines in Playwright container"
+            git commit -m "chore(storybook): regenerate visual baselines and showcase images in Playwright container"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

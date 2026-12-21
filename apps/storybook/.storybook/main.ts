@@ -18,6 +18,15 @@ const config: StorybookConfig = {
     autodocs: 'tag',
   },
   async viteFinal(config) {
+    /*
+     * Exact match only, so `@nikolayvalev/design-system` resolves to source
+     * while subpaths such as `/styles/fonts/all.css` still resolve through the
+     * package's exports to the built files.
+     */
+    const designSystemAlias = {
+      find: /^@nikolayvalev\/design-system$/,
+      replacement: designSystemEntry,
+    };
     const existingAlias = config.resolve?.alias;
     const nextAlias = Array.isArray(existingAlias)
       ? [
@@ -25,17 +34,17 @@ const config: StorybookConfig = {
             if (typeof alias !== 'object' || !('find' in alias)) {
               return true;
             }
-            return alias.find !== '@nikolayvalev/design-system';
+            return String(alias.find) !== String(designSystemAlias.find);
           }),
-          {
-            find: '@nikolayvalev/design-system',
-            replacement: designSystemEntry,
-          },
+          designSystemAlias,
         ]
-      : {
-          ...(existingAlias ?? {}),
-          '@nikolayvalev/design-system': designSystemEntry,
-        };
+      : [
+          ...Object.entries(existingAlias ?? {}).map(([find, replacement]) => ({
+            find,
+            replacement: String(replacement),
+          })),
+          designSystemAlias,
+        ];
 
     const fsAllow = config.server?.fs?.allow ?? [];
     const optimizeDepsExclude = config.optimizeDeps?.exclude ?? [];
