@@ -86,9 +86,16 @@ jobs:
         # Vercel installs packages/mcp-server on its own, where `workspace:` is
         # EUNSUPPORTEDPROTOCOL. The published version can lag this commit, so
         # pack the package just built above and point the dependency at it.
+        #
+        # The tarball is renamed with the commit SHA. Vercel restores
+        # node_modules from the previous deployment's build cache, and npm
+        # treats a file: dependency at the same path and version as already
+        # installed ("up to date"), so with a fixed name the portal kept
+        # running the old package and /floor failed on exports added since.
         run: |
           mkdir -p packages/mcp-server/vendor
           (cd packages/design-system && pnpm pack --pack-destination ../mcp-server/vendor)
+          (cd packages/mcp-server/vendor && for f in *.tgz; do mv "$f" "${f%.tgz}-${GITHUB_SHA::7}.tgz"; done)
           node -e "
             const fs = require('fs');
             const file = 'packages/mcp-server/package.json';
