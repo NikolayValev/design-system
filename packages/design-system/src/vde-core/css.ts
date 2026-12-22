@@ -96,6 +96,10 @@ const baseAtmosphericVariables: Record<string, string> = {
   "--vde-gallery-paper-overlay-opacity": "0",
   "--vde-gallery-offset-shadow": "var(--vde-shadow-ambient)",
   "--vde-gallery-backdrop-blur": "0px",
+  // GalleryStage's background when `material="adaptive"` (the default): glass
+  // unless a vision asks for a solid stage.
+  "--vde-gallery-adaptive-background":
+    "color-mix(in oklab, var(--vde-color-surface) 78%, transparent)",
   "--vde-gallery-torn-clip-path": "none",
   "--vde-gallery-tape-opacity": "0",
   "--vde-media-passpartout-shadow": "var(--vde-shadow-ambient)",
@@ -112,10 +116,16 @@ const baseAtmosphericVariables: Record<string, string> = {
   "--vde-component-tilt": "0deg",
   "--vde-nav-orb-bounce-duration": "var(--vde-motion-duration-normal)",
   "--vde-nav-orb-bounce-easing": "var(--vde-motion-easing-emphatic)",
+  "--vde-nav-orb-open-scale": "1.06",
+  // Which AtmosphereProvider layer shows when `mode="auto"`: 1 shows, 0 hides.
+  "--vde-atmosphere-archive-layer": "1",
+  "--vde-atmosphere-nexus-layer": "0",
 };
 
 const atmosphericOverridesByVision: Record<string, Record<string, string>> = {
   museum: {
+    "--vde-gallery-adaptive-background": "var(--vde-gallery-material-background)",
+    "--vde-nav-orb-open-scale": "1",
     "--vde-editorial-massive-size": "clamp(4.6rem, 11vw, 10.5rem)",
     "--vde-editorial-margin-block": "clamp(2.5rem, 8vw, 7rem)",
     "--vde-editorial-margin-inline": "clamp(1rem, 10vw, 9rem)",
@@ -131,6 +141,8 @@ const atmosphericOverridesByVision: Record<string, Record<string, string>> = {
     "--vde-nav-orb-bounce-easing": "linear",
   },
   brutalist: {
+    "--vde-gallery-adaptive-background": "var(--vde-gallery-material-background)",
+    "--vde-nav-orb-open-scale": "1",
     "--vde-editorial-massive-size": "clamp(5rem, 12vw, 11rem)",
     "--vde-editorial-color": "var(--vde-color-background)",
     "--vde-editorial-background": "var(--vde-color-foreground)",
@@ -151,6 +163,8 @@ const atmosphericOverridesByVision: Record<string, Record<string, string>> = {
     "--vde-nav-orb-bounce-easing": "linear",
   },
   immersive: {
+    "--vde-atmosphere-archive-layer": "0",
+    "--vde-atmosphere-nexus-layer": "1",
     "--vde-editorial-massive-size": "clamp(4.2rem, 10vw, 9.4rem)",
     "--vde-editorial-glow":
       "0 0 32px rgba(157, 95, 255, 0.5), 0 0 18px rgba(87, 200, 255, 0.3)",
@@ -169,11 +183,17 @@ const atmosphericOverridesByVision: Record<string, Record<string, string>> = {
     "--vde-nav-orb-bounce-easing": "cubic-bezier(0.22, 1, 0.36, 1)",
   },
   swiss_international: {
+    "--vde-gallery-adaptive-background": "var(--vde-gallery-material-background)",
+    "--vde-nav-orb-bounce-duration": "0ms",
+    "--vde-nav-orb-bounce-easing": "linear",
+    "--vde-nav-orb-open-scale": "1",
     "--vde-gallery-offset-shadow": "none",
     "--vde-atmosphere-archive-opacity": "0.32",
     "--vde-atmosphere-noise-opacity": "0.01",
   },
   solarpunk: {
+    "--vde-atmosphere-archive-layer": "0",
+    "--vde-atmosphere-nexus-layer": "1",
     "--vde-gallery-material-background":
       "color-mix(in oklab, var(--vde-color-surface) 82%, transparent)",
     "--vde-atmosphere-nexus-opacity": "0.88",
@@ -183,6 +203,8 @@ const atmosphericOverridesByVision: Record<string, Record<string, string>> = {
       "vde-atmosphere-drift 28s ease-in-out infinite alternate",
   },
   y2k_chrome: {
+    "--vde-atmosphere-archive-layer": "0",
+    "--vde-atmosphere-nexus-layer": "1",
     "--vde-editorial-glow":
       "0 0 24px rgba(255, 79, 206, 0.52), 0 0 20px rgba(94, 241, 255, 0.45)",
     "--vde-editorial-tracking": "var(--vde-letter-spacing-wide)",
@@ -196,6 +218,8 @@ const atmosphericOverridesByVision: Record<string, Record<string, string>> = {
       "radial-gradient(circle at 15% 10%, rgba(255, 90, 210, 0.32), transparent 44%), radial-gradient(circle at 84% 14%, rgba(98, 246, 255, 0.3), transparent 45%), radial-gradient(circle at 52% 95%, rgba(255, 255, 255, 0.16), transparent 58%)",
   },
   clay_soft: {
+    "--vde-atmosphere-archive-layer": "0",
+    "--vde-atmosphere-nexus-layer": "1",
     "--vde-gallery-material-background": "var(--vde-color-surface)",
     "--vde-atmosphere-nexus-opacity": "0.74",
     "--vde-atmosphere-mesh-gradient":

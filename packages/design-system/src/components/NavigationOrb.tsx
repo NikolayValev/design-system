@@ -1,5 +1,4 @@
 import React from "react";
-import { useVision } from "../vde-core";
 
 export interface NavigationOrbItem {
   href?: string;
@@ -14,10 +13,6 @@ export interface NavigationOrbProps extends React.HTMLAttributes<HTMLDivElement>
   items: NavigationOrbItem[];
   label?: string;
   onNavigate?: (item: NavigationOrbItem) => void;
-}
-
-interface OrbPhysics {
-  variant: "museum" | "brutalist" | "orbital";
 }
 
 const POSITION_CLASSES = new Set([
@@ -45,23 +40,15 @@ function hasPositionClass(className: string): boolean {
     });
 }
 
-function resolvePhysics(visionId: string): OrbPhysics {
-  if (visionId === "museum") {
-    return {
-      variant: "museum",
-    };
-  }
-
-  if (visionId === "brutalist" || visionId === "swiss_international") {
-    return {
-      variant: "brutalist",
-    };
-  }
-
-  return {
-    variant: "orbital",
-  };
-}
+/*
+ * The orb's motion used to branch on the vision's id: museum moved slowly and
+ * linearly, brutalist and swiss snapped, the rest bounced. All of it now comes
+ * from tokens: `--vde-nav-orb-bounce-duration` and `--vde-nav-orb-bounce-easing`
+ * for the movement and `--vde-nav-orb-open-scale` for how much the trigger grows
+ * when open. Reduced motion collapses the duration in global.css.
+ */
+const ORB_MOTION_CLASSES =
+  "[transition-duration:var(--vde-nav-orb-bounce-duration)] [transition-timing-function:var(--vde-nav-orb-bounce-easing)]";
 
 const ITEM_TRANSLATE_OPEN_CLASSES = [
   "group-data-[open=true]/orb:[transform:translateY(-56px)_scale(1)]",
@@ -109,10 +96,8 @@ export const NavigationOrb = React.forwardRef<
     },
     ref,
   ) => {
-    const { activeVision } = useVision();
     const [isOpen, setIsOpen] = React.useState(defaultOpen);
     const triggerRef = React.useRef<HTMLButtonElement>(null);
-    const physics = resolvePhysics(activeVision.id);
     const hasCustomPosition = hasPositionClass(className);
     const positionClasses = hasCustomPosition
       ? ""
@@ -160,20 +145,6 @@ export const NavigationOrb = React.forwardRef<
       className,
     ].join(" ");
 
-    const itemMotionClasses =
-      physics.variant === "museum"
-        ? "[transition-duration:var(--vde-motion-duration-slow)] [transition-timing-function:linear]"
-        : physics.variant === "brutalist"
-          ? "[transition-duration:0ms] [transition-timing-function:linear]"
-          : "[transition-duration:var(--vde-nav-orb-bounce-duration)] [transition-timing-function:var(--vde-nav-orb-bounce-easing)]";
-
-    const buttonMotionClasses =
-      physics.variant === "museum"
-        ? "[transition-duration:var(--vde-motion-duration-slow)] [transition-timing-function:linear]"
-        : physics.variant === "brutalist"
-          ? "[transition-duration:0ms] [transition-timing-function:linear]"
-          : "[transition-duration:var(--vde-nav-orb-bounce-duration)] [transition-timing-function:var(--vde-nav-orb-bounce-easing)]";
-
     return (
       <nav
         ref={ref}
@@ -220,7 +191,7 @@ export const NavigationOrb = React.forwardRef<
               "[opacity:0]",
               "group-data-[open=true]/orb:[opacity:1]",
               "[transition-property:transform,opacity]",
-              itemMotionClasses,
+              ORB_MOTION_CLASSES,
               "[transition-delay:0ms]",
               classForIndex(ITEM_DELAY_OPEN_CLASSES, index),
               "whitespace-nowrap",
@@ -264,13 +235,8 @@ export const NavigationOrb = React.forwardRef<
             "focus-visible:[outline-offset:2px]",
             "[font-family:var(--vde-font-display)] [border-color:var(--vde-color-border)] [background:var(--vde-color-accent)] [color:var(--vde-color-accent-foreground)] [box-shadow:var(--vde-shadow-hard)]",
             "[transition-property:transform]",
-            buttonMotionClasses,
-            physics.variant === "orbital"
-              ? "group-data-[open=true]/orb:[transform:scale(1.06)]"
-              : "",
-            physics.variant !== "orbital"
-              ? "group-data-[open=true]/orb:[transform:scale(1)]"
-              : "",
+            ORB_MOTION_CLASSES,
+            "group-data-[open=true]/orb:[transform:scale(var(--vde-nav-orb-open-scale))]",
           ].join(" ")}
           onClick={() => setIsOpen((current) => !current)}
           type="button"
@@ -280,7 +246,7 @@ export const NavigationOrb = React.forwardRef<
               "[transform:rotate(0deg)]",
               "group-data-[open=true]/orb:[transform:rotate(45deg)]",
               "[transition-property:transform]",
-              buttonMotionClasses,
+              ORB_MOTION_CLASSES,
             ].join(" ")}
           >
             +

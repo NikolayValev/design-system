@@ -1,5 +1,4 @@
 import React from "react";
-import { useVision } from "../vde-core";
 import { AestheticOrnaments } from "./AestheticOrnaments";
 
 export interface GalleryStageProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -7,38 +6,32 @@ export interface GalleryStageProps extends React.HTMLAttributes<HTMLDivElement> 
   material?: "adaptive" | "paper" | "slab" | "glass";
 }
 
-function resolveMaterial(
-  visionId: string,
-  material: NonNullable<GalleryStageProps["material"]>,
-): "paper" | "slab" | "glass" {
-  if (material !== "adaptive") {
-    return material;
-  }
-
-  if (visionId === "museum") {
-    return "paper";
-  }
-
-  if (visionId === "brutalist" || visionId === "swiss_international") {
-    return "slab";
-  }
-
-  return "glass";
-}
+/*
+ * `adaptive` used to pick a material by checking the vision's id (museum got
+ * paper, brutalist and swiss got a slab, the rest glass). That choice now lives
+ * in the `--vde-gallery-adaptive-background` token, so the component reads the
+ * same variable in every vision and a new vision chooses its stage in its tokens.
+ */
+const backgroundClasses: Record<
+  NonNullable<GalleryStageProps["material"]>,
+  string
+> = {
+  adaptive: "[background:var(--vde-gallery-adaptive-background)]",
+  glass:
+    "[background:var(--vde-gallery-glass-background,_color-mix(in_oklab,_var(--vde-color-surface)_78%,_transparent))]",
+  paper:
+    "[background:var(--vde-gallery-material-background,_var(--vde-color-surface))]",
+  slab: "[background:var(--vde-gallery-material-background,_var(--vde-color-surface))]",
+};
 
 export const GalleryStage = React.forwardRef<HTMLDivElement, GalleryStageProps>(
   ({ className = "", children, material = "adaptive", ...props }, ref) => {
-    const { activeVision } = useVision();
-    const resolvedMaterial = resolveMaterial(activeVision.id, material);
-
     const classes = [
       "relative",
       "isolate",
       "overflow-hidden",
       "border",
-      resolvedMaterial === "glass"
-        ? "[background:var(--vde-gallery-glass-background,_color-mix(in_oklab,_var(--vde-color-surface)_78%,_transparent))]"
-        : "[background:var(--vde-gallery-material-background,_var(--vde-color-surface))]",
+      backgroundClasses[material],
       "[border-color:var(--vde-color-border)]",
       "[border-width:var(--vde-border-width)]",
       "[border-radius:var(--vde-radius-surface)]",
@@ -62,6 +55,7 @@ export const GalleryStage = React.forwardRef<HTMLDivElement, GalleryStageProps>(
         ref={ref}
         className={classes}
         data-vde-component="gallery-stage"
+        data-material={material}
         {...props}
       >
         <AestheticOrnaments />

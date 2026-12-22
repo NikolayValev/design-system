@@ -98,6 +98,7 @@
   --vde-gallery-paper-overlay-opacity: 0;
   --vde-gallery-offset-shadow: var(--vde-shadow-ambient);
   --vde-gallery-backdrop-blur: 0px;
+  --vde-gallery-adaptive-background: color-mix(in oklab, var(--vde-color-surface) 78%, transparent);
   --vde-media-passpartout-shadow: var(--vde-shadow-ambient);
   --vde-media-contrast-filter: none;
   --vde-media-light-leak: inset 0 0 0 rgba(0, 0, 0, 0);
@@ -121,6 +122,9 @@
   --vde-component-tilt: -1deg;
   --vde-nav-orb-bounce-duration: var(--vde-motion-duration-normal);
   --vde-nav-orb-bounce-easing: var(--vde-motion-easing-emphatic);
+  --vde-nav-orb-open-scale: 1.06;
+  --vde-atmosphere-archive-layer: 1;
+  --vde-atmosphere-nexus-layer: 0;
   --vde-gallery-torn-clip-path: none;
   --vde-gallery-tape-opacity: 0;
   --vde-media-scanline-opacity: 0;
