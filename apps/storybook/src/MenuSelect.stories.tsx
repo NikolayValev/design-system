@@ -134,12 +134,19 @@ type Story = StoryObj<typeof meta>;
  * covered. `aria-hidden-focus` is off for them: an open menu or select hides
  * the page from assistive technology while focus stays in the list, which is
  * the intended behavior, but axe still sees focusable buttons in the hidden
- * page and flags them.
+ * page and flags them. `region` is off too: a story is a fragment, not a
+ * page, so it has no landmarks for the portal content to sit in. Landmarks
+ * are the host page's job.
  */
 const overlayA11y = {
   a11y: {
     context: "body",
-    config: { rules: [{ id: "aria-hidden-focus", enabled: false }] },
+    config: {
+      rules: [
+        { id: "aria-hidden-focus", enabled: false },
+        { id: "region", enabled: false },
+      ],
+    },
   },
 };
 
