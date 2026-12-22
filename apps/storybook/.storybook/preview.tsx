@@ -190,6 +190,7 @@ const preview: Preview = {
             "Card",
             "Dialog and Popover",
             "Menu and Select",
+            "Tooltip and Toast",
             "Layout",
           ],
           "Showcase",
