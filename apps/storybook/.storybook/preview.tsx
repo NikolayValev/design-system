@@ -186,6 +186,7 @@ const preview: Preview = {
             "Textarea",
             "Checkbox",
             "Form Controls",
+            "Form Fields",
             "Badge",
             "Card",
             "Layout",
