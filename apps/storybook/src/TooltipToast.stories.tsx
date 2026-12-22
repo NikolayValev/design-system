@@ -56,7 +56,7 @@ function ListHeader({ tooltipOpen }: { tooltipOpen?: boolean }): JSX.Element {
               {shareIcon}
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Share with your book club</TooltipContent>
+          <TooltipContent side="bottom">Share with your book club</TooltipContent>
         </Tooltip>
         <Button
           variant="destructive"
