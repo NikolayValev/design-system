@@ -101,5 +101,9 @@
     "wcag",
     "tailwindcss"
   ],
-  "homepage": "https://designsystem.nikolayvalev.com"
+  "homepage": "https://designsystem.nikolayvalev.com",
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1",
+    "@radix-ui/react-popover": "^1"
+  }
 }

@@ -189,6 +189,7 @@ const preview: Preview = {
             "Form Fields",
             "Badge",
             "Card",
+            "Dialog and Popover",
             "Layout",
             "Tabs and Accordion",
           ],
