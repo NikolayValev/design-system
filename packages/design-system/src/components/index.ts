@@ -23,6 +23,36 @@ export type { LabelProps } from './Label';
 export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 
+export {
+  Dialog,
+  DialogTrigger,
+  DialogClose,
+  DialogContent,
+  DialogHeader,
+  DialogFooter,
+  DialogTitle,
+  DialogDescription,
+} from './Dialog';
+export type {
+  DialogProps,
+  DialogTriggerProps,
+  DialogCloseProps,
+  DialogContentProps,
+  DialogHeaderProps,
+  DialogFooterProps,
+  DialogTitleProps,
+  DialogDescriptionProps,
+} from './Dialog';
+
+export { Popover, PopoverTrigger, PopoverAnchor, PopoverClose, PopoverContent } from './Popover';
+export type {
+  PopoverProps,
+  PopoverTriggerProps,
+  PopoverAnchorProps,
+  PopoverCloseProps,
+  PopoverContentProps,
+} from './Popover';
+
 export { Layout } from './Layout';
 export type { LayoutProps } from './Layout';
 
