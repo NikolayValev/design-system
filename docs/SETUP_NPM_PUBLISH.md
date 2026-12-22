@@ -1,11 +1,15 @@
 # NPM Publish Setup
 
-Two packages are published to npm under `@nikolayvalev`:
+One package is published to npm under `@nikolayvalev`:
 
 | Package                       | npm                                           |
 | ----------------------------- | --------------------------------------------- |
 | `@nikolayvalev/design-system` | Components, CLI, VDE visions + per-vision CSS |
-| `@nikolayvalev/command-panel` | Generative-UI chat engine                     |
+
+`@nikolayvalev/command-panel` is marked `private` and no longer published; 1.0.0 is its last
+version on npm. It never had a trusted publisher, so every Release that reached it failed with
+`E404 Not Found`. To publish it again, remove `private`, publish nothing by hand (1.0.0 already
+exists), and do the one-time setup below for it.
 
 The MCP server (`@nikolayvalev/design-system-mcp`) is **not** published to npm — it is marked `private` and ships as a hosted Vercel endpoint, so Changesets skips it.
 
