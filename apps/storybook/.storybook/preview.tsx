@@ -189,6 +189,7 @@ const preview: Preview = {
             "Badge",
             "Card",
             "Dialog and Popover",
+            "Menu and Select",
             "Layout",
           ],
           "Showcase",
