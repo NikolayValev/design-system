@@ -39,7 +39,11 @@ pnpm add @nikolayvalev/command-panel @nikolayvalev/design-system
 - **For the free GitHub Models path** (recommended below) also add the OpenAI-compatible
   provider: `pnpm add @ai-sdk/openai`.
 
-> **Published:** `@nikolayvalev/command-panel@1.0.0`, peer `@nikolayvalev/design-system@^2.1.0`.
+> **No longer published.** The package is private to this workspace, so Release skips it.
+> `@nikolayvalev/command-panel@1.0.0` (peer `@nikolayvalev/design-system@^2.1.0`) is the last
+> version on npm; newer versions are only available from this repo. To publish it again, drop
+> `"private": true` from `package.json` and set up its npm trusted publisher (see
+> `docs/SETUP_NPM_PUBLISH.md`).
 
 The generation layer lives behind a separate `/server` entry so the AI SDK and your
 API key never end up in a client bundle:

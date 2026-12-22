@@ -4,8 +4,8 @@ TurboRepo + pnpm workspaces. The design system is the main product: it publishes
 `@nikolayvalev/design-system` and hosts Storybook and the MCP portal. Two labeled
 folders sit beside it:
 
-- `labs/` — experiments built on the system (the command panel, which also
-  publishes `@nikolayvalev/command-panel`).
+- `labs/` — experiments built on the system (the command panel,
+  `@nikolayvalev/command-panel`, now private: 1.0.0 is its last npm release).
 - `platform/` — shared tooling for other repos: `@repo/auth`, `@repo/state`,
   `@repo/utils`, the contracts other repositories are validated against,
   Terraform, and the scripts and docs for all of it.

@@ -4,7 +4,7 @@ Experiments built on top of the design system. They live here so they can use th
 
 | Folder                                               | What it is                                                                                                                    |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| [`command-panel`](./command-panel/README.md)         | `@nikolayvalev/command-panel`, a chat-driven panel that generates dashboards from design system components. Published to npm. |
+| [`command-panel`](./command-panel/README.md)         | `@nikolayvalev/command-panel`, a chat-driven panel that generates dashboards from design system components. Workspace-only now; 1.0.0 is the last npm release. |
 | [`command-panel-app`](./command-panel-app/README.md) | A small Vite app that hosts the command panel, used as its reference and test bed.                                            |
 
 The command panel also uses `@repo/state` from [`platform/state`](../platform/state).
