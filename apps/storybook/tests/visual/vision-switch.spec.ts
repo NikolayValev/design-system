@@ -18,7 +18,8 @@ interface ProbeResult {
   itemTransitionDuration: string;
   marginTop: string;
   textShadow: string;
-  topLevelSpanCount: number;
+  archiveLayerVisible: boolean;
+  nexusLayerVisible: boolean;
 }
 
 function storyUrl(storyId: string, vision: string): string {
@@ -35,6 +36,9 @@ async function probe(
     if (!root) {
       throw new Error(`Probe target not found: ${probeSelector}`);
     }
+
+    const isVisibleLayer = (layer: Element | null): boolean =>
+      layer !== null && Number(window.getComputedStyle(layer).opacity) > 0;
 
     const rootStyle = window.getComputedStyle(root);
     const mediaContent = root.firstElementChild
@@ -74,7 +78,18 @@ async function probe(
         firstOrbItemStyle?.transitionDuration.split(",")[0]?.trim() ?? "",
       marginTop: rootStyle.marginTop,
       textShadow: rootStyle.textShadow,
-      topLevelSpanCount: root.querySelectorAll(":scope > span").length,
+      // Both atmosphere layers render now; tokens set each one's opacity to 0
+      // or more, so check what is visible rather than what is in the DOM.
+      archiveLayerVisible: isVisibleLayer(
+        root.querySelector(
+          ':scope > span[class*="vde-atmosphere-archive-opacity"]',
+        ),
+      ),
+      nexusLayerVisible: isVisibleLayer(
+        root.querySelector(
+          ':scope > span[class*="vde-atmosphere-nexus-opacity"]',
+        ),
+      ),
     };
   }, selector);
 }
@@ -185,11 +200,9 @@ test.describe("vision switch consistency", () => {
 
       expect(result.appliedVision).toBe(vision);
 
-      if (vision === "immersive") {
-        expect(result.topLevelSpanCount).toBe(1);
-      } else {
-        expect(result.topLevelSpanCount).toBe(2);
-      }
+      const nexus = vision === "immersive";
+      expect(result.nexusLayerVisible).toBe(nexus);
+      expect(result.archiveLayerVisible).toBe(!nexus);
     }
   });
 

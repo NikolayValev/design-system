@@ -1,5 +1,4 @@
 import React from "react";
-import { useVision } from "../vde-core";
 
 export interface AtmosphereProviderProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode;
@@ -12,48 +11,50 @@ const archiveOpacityClass: Record<
   NonNullable<AtmosphereProviderProps["intensity"]>,
   string
 > = {
-  soft: "[opacity:calc(var(--vde-atmosphere-archive-opacity,_0.16)_*_0.6)]",
-  normal: "[opacity:calc(var(--vde-atmosphere-archive-opacity,_0.16)_*_1)]",
-  strong: "[opacity:calc(var(--vde-atmosphere-archive-opacity,_0.16)_*_1.45)]",
+  soft: "[opacity:calc(var(--vde-atmosphere-archive-layer,_1)_*_var(--vde-atmosphere-archive-opacity,_0.16)_*_0.6)]",
+  normal:
+    "[opacity:calc(var(--vde-atmosphere-archive-layer,_1)_*_var(--vde-atmosphere-archive-opacity,_0.16)_*_1)]",
+  strong:
+    "[opacity:calc(var(--vde-atmosphere-archive-layer,_1)_*_var(--vde-atmosphere-archive-opacity,_0.16)_*_1.45)]",
 };
 
 const noiseOpacityClass: Record<
   NonNullable<AtmosphereProviderProps["intensity"]>,
   string
 > = {
-  soft: "[opacity:calc(var(--vde-atmosphere-noise-opacity,_0.08)_*_0.6)]",
-  normal: "[opacity:calc(var(--vde-atmosphere-noise-opacity,_0.08)_*_1)]",
-  strong: "[opacity:calc(var(--vde-atmosphere-noise-opacity,_0.08)_*_1.45)]",
+  soft: "[opacity:calc(var(--vde-atmosphere-archive-layer,_1)_*_var(--vde-atmosphere-noise-opacity,_0.08)_*_0.6)]",
+  normal:
+    "[opacity:calc(var(--vde-atmosphere-archive-layer,_1)_*_var(--vde-atmosphere-noise-opacity,_0.08)_*_1)]",
+  strong:
+    "[opacity:calc(var(--vde-atmosphere-archive-layer,_1)_*_var(--vde-atmosphere-noise-opacity,_0.08)_*_1.45)]",
 };
 
 const nexusOpacityClass: Record<
   NonNullable<AtmosphereProviderProps["intensity"]>,
   string
 > = {
-  soft: "[opacity:calc(var(--vde-atmosphere-nexus-opacity,_0.85)_*_0.6)]",
-  normal: "[opacity:calc(var(--vde-atmosphere-nexus-opacity,_0.85)_*_1)]",
-  strong: "[opacity:calc(var(--vde-atmosphere-nexus-opacity,_0.85)_*_1.45)]",
+  soft: "[opacity:calc(var(--vde-atmosphere-nexus-layer,_0)_*_var(--vde-atmosphere-nexus-opacity,_0.85)_*_0.6)]",
+  normal:
+    "[opacity:calc(var(--vde-atmosphere-nexus-layer,_0)_*_var(--vde-atmosphere-nexus-opacity,_0.85)_*_1)]",
+  strong:
+    "[opacity:calc(var(--vde-atmosphere-nexus-layer,_0)_*_var(--vde-atmosphere-nexus-opacity,_0.85)_*_1.45)]",
 };
 
 const NOISE_FILTER_ID = "vde-atmosphere-noise-filter";
 
-function resolveMode(
-  visionId: string,
-  mode: NonNullable<AtmosphereProviderProps["mode"]>,
-): "archive" | "nexus" | "none" {
-  if (mode !== "auto") {
-    return mode;
-  }
-
-  const nexusVisions = new Set([
-    "immersive",
-    "solarpunk",
-    "y2k_chrome",
-    "clay_soft",
-  ]);
-
-  return nexusVisions.has(visionId) ? "nexus" : "archive";
-}
+/*
+ * `mode="auto"` used to pick the archive or nexus layer by checking the
+ * vision's id against a hardcoded list. Both layers now render, and the
+ * `--vde-atmosphere-archive-layer` and `--vde-atmosphere-nexus-layer` tokens
+ * (1 or 0) decide which one shows, so a new vision picks its atmosphere in its
+ * tokens. An explicit `mode` overrides the two tokens on this element.
+ */
+const modeClasses = [
+  "data-[atmosphere-mode=archive]:[--vde-atmosphere-archive-layer:1]",
+  "data-[atmosphere-mode=archive]:[--vde-atmosphere-nexus-layer:0]",
+  "data-[atmosphere-mode=nexus]:[--vde-atmosphere-archive-layer:0]",
+  "data-[atmosphere-mode=nexus]:[--vde-atmosphere-nexus-layer:1]",
+].join(" ");
 
 export const AtmosphereProvider = React.forwardRef<
   HTMLDivElement,
@@ -70,8 +71,6 @@ export const AtmosphereProvider = React.forwardRef<
     },
     ref,
   ) => {
-    const { activeVision } = useVision();
-    const atmosphereMode = resolveMode(activeVision.id, mode);
     const layerPositionClass = fixedBackground
       ? "fixed inset-0"
       : "absolute inset-0";
@@ -82,6 +81,7 @@ export const AtmosphereProvider = React.forwardRef<
       "overflow-hidden",
       "bg-[var(--vde-color-background)]",
       "text-[var(--vde-color-foreground)]",
+      modeClasses,
       className,
     ].join(" ");
 
@@ -90,6 +90,7 @@ export const AtmosphereProvider = React.forwardRef<
         ref={ref}
         className={classes}
         data-vde-component="atmosphere-provider"
+        data-atmosphere-mode={mode}
         {...props}
       >
         <svg
@@ -108,7 +109,7 @@ export const AtmosphereProvider = React.forwardRef<
           </filter>
         </svg>
 
-        {atmosphereMode === "archive" ? (
+        {mode !== "none" ? (
           <>
             <span
               aria-hidden="true"
@@ -121,7 +122,7 @@ export const AtmosphereProvider = React.forwardRef<
           </>
         ) : null}
 
-        {atmosphereMode === "nexus" ? (
+        {mode !== "none" ? (
           <span
             aria-hidden="true"
             className={`${layerPositionClass} pointer-events-none [background:var(--vde-atmosphere-mesh-gradient,_none)] [animation:var(--vde-atmosphere-motion,_none)] ${nexusOpacityClass[intensity]}`}
