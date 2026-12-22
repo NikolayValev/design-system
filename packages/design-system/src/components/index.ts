@@ -26,6 +26,19 @@ export type { BadgeProps } from './Badge';
 export { Layout } from './Layout';
 export type { LayoutProps } from './Layout';
 
+export { Tabs, TabsList, TabsTrigger, TabsContent } from './Tabs';
+export type { TabsProps, TabsListProps, TabsTriggerProps, TabsContentProps } from './Tabs';
+
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './Accordion';
+export type {
+  AccordionProps,
+  AccordionSingleProps,
+  AccordionMultipleProps,
+  AccordionItemProps,
+  AccordionTriggerProps,
+  AccordionContentProps,
+} from './Accordion';
+
 // ---------------------------------------------------------------------------
 // Expressive / showcase components — atmospheric, theme-driven set used to
 // demonstrate the system's range. Separated from the core primitives above.
