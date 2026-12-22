@@ -109,9 +109,29 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const DialogOpen: Story = { args: { dialogOpen: true } };
+/**
+ * The open stories check the whole document, so the overlay in its portal is
+ * covered. `aria-hidden-focus` is off for them: a modal overlay hides the
+ * page from assistive technology while focus is trapped inside it, which is
+ * the intended behavior, but axe still sees focusable buttons in the hidden
+ * page and flags them.
+ */
+const overlayA11y = {
+  a11y: {
+    context: "body",
+    config: { rules: [{ id: "aria-hidden-focus", enabled: false }] },
+  },
+};
 
-export const PopoverOpen: Story = { args: { popoverOpen: true } };
+export const DialogOpen: Story = {
+  args: { dialogOpen: true },
+  parameters: overlayA11y,
+};
+
+export const PopoverOpen: Story = {
+  args: { popoverOpen: true },
+  parameters: overlayA11y,
+};
 
 export const DialogKeyboard: Story = {
   tags: ["skip-visual"],
