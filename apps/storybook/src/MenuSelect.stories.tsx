@@ -129,9 +129,29 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const MenuOpen: Story = { args: { menuOpen: true } };
+/**
+ * The open stories check the whole document, so the list in its portal is
+ * covered. `aria-hidden-focus` is off for them: an open menu or select hides
+ * the page from assistive technology while focus stays in the list, which is
+ * the intended behavior, but axe still sees focusable buttons in the hidden
+ * page and flags them.
+ */
+const overlayA11y = {
+  a11y: {
+    context: "body",
+    config: { rules: [{ id: "aria-hidden-focus", enabled: false }] },
+  },
+};
 
-export const SelectOpen: Story = { args: { selectOpen: true } };
+export const MenuOpen: Story = {
+  args: { menuOpen: true },
+  parameters: overlayA11y,
+};
+
+export const SelectOpen: Story = {
+  args: { selectOpen: true },
+  parameters: overlayA11y,
+};
 
 export const MenuKeyboard: Story = {
   tags: ["skip-visual"],
