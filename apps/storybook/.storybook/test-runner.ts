@@ -20,6 +20,10 @@ const disableMotionStyles = `
  * This runs the same engine as an assertion. A story can opt out through
  * `parameters.a11y.disable`, and individual rules through `parameters.a11y.config`,
  * but the default is now "checked" rather than "looked at if someone clicks".
+ *
+ * The check covers `#storybook-root` by default. Overlays (Dialog, Popover,
+ * menus) render in a portal outside it, so their open stories set
+ * `parameters.a11y.context` to "body" to have the overlay itself checked.
  */
 const config: TestRunnerConfig = {
   async preVisit(page) {
@@ -48,7 +52,7 @@ const config: TestRunnerConfig = {
     const maxAttempts = 20;
     for (let attempt = 1; ; attempt += 1) {
       try {
-        await checkA11y(page, "#storybook-root", {
+        await checkA11y(page, a11y?.context ?? "#storybook-root", {
           detailedReport: true,
           detailedReportOptions: { html: true },
         });
