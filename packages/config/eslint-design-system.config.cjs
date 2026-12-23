@@ -21,9 +21,10 @@ module.exports = [
     /*
      * The token sources are where raw values are supposed to live. A theme file
      * that could not write `oklch(...)` or `rgba(...)` would have nothing to say,
-     * and the CSS emitter is the thing that turns those into tokens.
+     * and the CSS emitter is the thing that turns those into tokens. The vision
+     * template is a theme file waiting to be copied.
      */
-    files: ['**/src/vde-themes/**', '**/src/vde-core/css.ts', '**/src/styles/**', '**/scripts/**'],
+    files: ['**/src/vde-themes/**', '**/src/vde-core/css.ts', '**/src/styles/**', '**/scripts/**', '**/templates/**'],
     rules: {
       'design-system/no-raw-design-values': 'off',
     },

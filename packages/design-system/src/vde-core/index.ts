@@ -27,3 +27,5 @@ export type {
   ShadowLightEngine,
   MotionSignature,
 } from './types';
+export { checkVisionFloors, MIN_BODY_LINE_HEIGHT } from './floors';
+export type { FloorReport, FloorRule, FloorViolation } from './floors';

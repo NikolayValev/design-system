@@ -56,6 +56,10 @@ Components are installed as source into your repo, shadcn-style, through the hos
 npx @nikolayvalev/design-system@latest init
 ```
 
+## Make your own vision
+
+Start from the [vision template](https://github.com/NikolayValev/design-system/blob/main/packages/design-system/templates/vision.template.ts) and check it with `checkVisionFloors`, which says which pair or value misses a floor and by how much. The [guide](https://github.com/NikolayValev/design-system/blob/main/docs/MAKE_YOUR_OWN_VISION.md) covers each token group.
+
 ## Visions
 
 | Family                 | Visions                                   |

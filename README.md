@@ -321,6 +321,10 @@ const byFamily = groupThemesByFamily(visionThemes);
 
 ## Extending Per Project
 
+### Make your own vision
+
+Copy the [vision template](packages/design-system/templates/vision.template.ts), change its values, and check it with `checkVisionFloors(myTheme)`, which says which pair or value misses the floor and by how much. The [make-your-own-vision guide](docs/MAKE_YOUR_OWN_VISION.md) walks through each group of tokens and how to register the result.
+
 ### Override CSS variables
 
 After importing the per-vision CSS, override individual tokens in your own stylesheet:
