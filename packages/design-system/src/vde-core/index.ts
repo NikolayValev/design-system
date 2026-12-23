@@ -10,8 +10,6 @@ export {
   measureVisionContrast,
 } from './contrast';
 export type { ContrastMeasurement } from './contrast';
-export { checkVisionFloors, MIN_BODY_LINE_HEIGHT } from './floors';
-export type { FloorReport, FloorRule, FloorViolation } from './floors';
 export type {
   VisionTheme,
   VisionColors,
@@ -27,3 +25,5 @@ export type {
   ShadowLightEngine,
   MotionSignature,
 } from './types';
+export { checkVisionFloors, MIN_BODY_LINE_HEIGHT } from './floors';
+export type { FloorReport, FloorRule, FloorViolation } from './floors';
