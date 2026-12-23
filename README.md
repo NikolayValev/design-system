@@ -102,6 +102,16 @@ import { Card } from "@/design-system/components/Card";
 </Card>;
 ```
 
+### Or install with the shadcn CLI
+
+Every component is also an item in a [shadcn registry](https://designsystem.nikolayvalev.com/r/registry.json), built from the same bundles the MCP server serves, so both install the same files under `src/design-system/`:
+
+```bash
+npx shadcn@latest add https://designsystem.nikolayvalev.com/r/dialog.json
+```
+
+Item names are the component names in kebab case (`dropdown-menu`, `radio-group`). Each item lists `@nikolayvalev/design-system` as a dependency, for the vision CSS.
+
 ### Optional CLI scaffold
 
 ```bash

@@ -101,6 +101,11 @@ import '@nikolayvalev/design-system/styles/fonts/quiet_workshop.css';</code></pr
             or install a full section template with <code>get_section_bundle(["HeroSection"])</code>.
             ${MCP_TOOL_COUNT} tools total — see <a href="/docs">/docs</a> for the full reference.
           </p>
+          <p style="margin-top:6px">
+            Or install the same files with the shadcn CLI. Every component is an item in the
+            <a href="/r/registry.json">registry</a>:
+          </p>
+          <pre><code>npx shadcn@latest add https://designsystem.nikolayvalev.com/r/dialog.json</code></pre>
         </div>
       </div>
 
