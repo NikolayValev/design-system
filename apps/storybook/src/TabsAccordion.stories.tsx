@@ -99,6 +99,7 @@ function BookPage({
 
 const meta = {
   title: "Components/Tabs and Accordion",
+  tags: ["ready"],
   component: BookPage,
   parameters: { layout: "padded" },
 } satisfies Meta<typeof BookPage>;

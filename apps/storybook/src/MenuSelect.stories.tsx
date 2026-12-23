@@ -122,6 +122,7 @@ function ListToolbar({
 
 const meta = {
   title: "Components/Menu and Select",
+  tags: ["ready"],
   component: ListToolbar,
   parameters: { layout: "padded" },
 } satisfies Meta<typeof ListToolbar>;

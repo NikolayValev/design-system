@@ -13,6 +13,7 @@
     "test:visual": "pnpm --filter @apps/storybook test:visual",
     "test:visual:update": "pnpm --filter @apps/storybook test:visual:update",
     "test:design": "pnpm test:stories && pnpm test:vision && pnpm test:visual",
+    "validate:story-status": "node scripts/ci/check-story-status.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "storybook": "pnpm --filter @apps/storybook dev",

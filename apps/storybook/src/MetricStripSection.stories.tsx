@@ -4,7 +4,7 @@ import { MetricStripSection } from '@nikolayvalev/design-system';
 const meta = {
   title: 'Showcase/Sections/MetricStripSection',
   component: MetricStripSection,
-  tags: ['autodocs', 'skip-visual'],
+  tags: ['autodocs', 'skip-visual', 'experimental'],
   parameters: {
     docs: { description: { component: 'KPI metric strip designed for launch and product pages. Accepts label/value pairs and adapts to the active vision typography.' } },
   },

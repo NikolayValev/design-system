@@ -4,6 +4,7 @@ import { ArrowUpRight, Sparkles, Trash2, Check } from "lucide-react";
 
 const meta = {
   title: "Components/Button",
+  tags: ["ready"],
   component: Button,
   // The docs page is src/Button.mdx, which replaces autodocs for this component.
   parameters: {

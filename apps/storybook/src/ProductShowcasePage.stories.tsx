@@ -4,7 +4,7 @@ import { ProductShowcasePage } from '@nikolayvalev/design-system';
 const meta = {
   title: 'Showcase/Pages/ProductShowcasePage',
   component: ProductShowcasePage,
-  tags: ['autodocs', 'skip-visual'],
+  tags: ['autodocs', 'skip-visual', 'experimental'],
   parameters: {
     vdeFrame: 'edge',
     docs: { description: { component: 'Product showcase page template with media frame, feature list, and CTA section. All layout and color respond to the active VDE theme.' } },

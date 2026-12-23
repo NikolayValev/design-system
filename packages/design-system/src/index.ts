@@ -5,3 +5,4 @@ export * from './pages';
 export * from './intent';
 export * from './vde-core';
 export * from './vde-themes';
+export * from './status';

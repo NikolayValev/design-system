@@ -4,7 +4,7 @@ import { HeroSection } from '@nikolayvalev/design-system';
 const meta = {
   title: 'Showcase/Sections/HeroSection',
   component: HeroSection,
-  tags: ['autodocs', 'skip-visual'],
+  tags: ['autodocs', 'skip-visual', 'experimental'],
   parameters: {
     docs: { description: { component: 'Composable hero section. Accepts heading, subtitle, and action buttons. All colors and typography derive from the active VDE theme.' } },
   },

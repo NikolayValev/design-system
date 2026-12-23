@@ -14,7 +14,7 @@ const data = [
 const meta = {
   title: "Charts/AreaChart",
   component: AreaChart,
-  tags: ["autodocs"],
+  tags: ["autodocs", "experimental"],
   parameters: {
     storyCaption:
       "Dependency-free SVG area chart. Fill + line read --chart-1..5 and track the active vision.",

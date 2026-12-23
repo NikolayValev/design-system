@@ -158,6 +158,12 @@ jobs:
       - name: Unit tests
         run: pnpm -r --if-present test
 
+      # Each component story's status tag (ready, experimental, deprecated) has
+      # to match componentStatus in the package, so the Storybook sidebar and the
+      # exported status never disagree.
+      - name: Validate Storybook status tags match componentStatus
+        run: pnpm validate:story-status
+
       # Exports plus the design floors: WCAG AA contrast across all 13 visions in
       # both modes, the body line-height and interactive type floors, the radius
       # scale, edge redundancy, and overshoot on the standard easing.

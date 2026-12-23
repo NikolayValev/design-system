@@ -91,6 +91,7 @@ function Page({ tooltipOpen }: { tooltipOpen?: boolean }): JSX.Element {
 
 const meta = {
   title: "Components/Tooltip and Toast",
+  tags: ["ready"],
   component: Page,
   parameters: { layout: "padded" },
 } satisfies Meta<typeof Page>;

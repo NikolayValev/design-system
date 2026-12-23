@@ -256,36 +256,34 @@ No hardcoded colors. Styles adapt to the active vision.
 
 ## Components
 
-Core primitives and atmospheric components. Extensible through composition.
+Every component has a status, exported as `componentStatus` and shown in the Storybook sidebar:
+
+- **Ready:** tested, keyboard and screen-reader checked, token-only, and its API only changes in a major version.
+- **Experimental:** usable, but its API or look may change in a minor version.
+- **Deprecated:** still works and is removed in the next major. Its entry says what to use instead.
+
+Ready:
 
 - `Button` - Variants: default, secondary, destructive, outline, ghost; sizes; `loading` state
 - `Card` - Semantic container with CardHeader, CardTitle, CardContent
-- `Input`, `Textarea`, `Checkbox`, `Label` - Form primitives
+- `Input`, `Textarea`, `Checkbox`, `RadioGroup`, `Switch`, `Label`, `Field` - Form controls, with `Field` wiring label, hint and error
+- `Dialog`, `Popover`, `DropdownMenu`, `Select`, `Tooltip`, `Toast` - Overlays built on Radix Primitives
+- `Tabs`, `Accordion` - Disclosure
 - `Badge` - Compact status label
 - `Layout` - Token-driven section shell
-- `EditorialHeader` - Vision-aware display heading with `massive` size and writing mode support
-- `GalleryStage` - Material-shifting container with archetype ornaments
-- `MediaFrame` - Vision-aware image/video wrapper with atmospheric effects
-- `AtmosphereProvider` - Global archive/noise or nexus/mesh background utility
-- `NavigationOrb` - Floating navigation with vision-specific motion physics
-- `SectionShell` - Shared scaffold for building reusable sections
-- `FeatureTile` - Tokenized feature block for marketing/product grids
-- `StatChip` - Compact metric primitive for KPI strips
 
-Section templates:
+Experimental:
 
-- `HeroSection`
-- `FeatureGridSection`
-- `MetricStripSection`
+- Charts (each requires a `title` for its accessible name): `AreaChart`, `BarChart`, `LineChart`, `Donut`
+- Showcase components: `EditorialHeader`, `GalleryStage`, `MediaFrame`, `AtmosphereProvider`, `NavigationOrb`, `AestheticOrnaments`, `SectionShell`, `FeatureTile`, `StatChip`
+- Section templates: `HeroSection`, `FeatureGridSection`, `MetricStripSection`
+- Page templates: `MarketingLandingPage`, `ProductShowcasePage`
 
-Page templates:
+```ts
+import { getComponentStatus } from "@nikolayvalev/design-system";
 
-- `MarketingLandingPage`
-- `ProductShowcasePage`
-
-Charts (each requires a `title` for its accessible name):
-
-- `AreaChart`, `BarChart`, `LineChart`, `Donut`
+getComponentStatus("Dialog"); // { status: "ready", group: "core" }
+```
 
 All components read from CSS variables and update through `VisionProvider`/`useVision`.
 

@@ -4,7 +4,7 @@ import { NavigationOrb } from '@nikolayvalev/design-system';
 const meta = {
   title: 'Showcase/NavigationOrb',
   component: NavigationOrb,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'experimental'],
   parameters: {
     docs: { description: { component: 'Floating navigation component with vision-specific motion physics. Supports both inline and floating (fixed) positioning modes.' } },
   },

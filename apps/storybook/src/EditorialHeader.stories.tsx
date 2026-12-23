@@ -4,7 +4,7 @@ import { EditorialHeader } from '@nikolayvalev/design-system';
 const meta = {
   title: 'Showcase/EditorialHeader',
   component: EditorialHeader,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'experimental'],
   parameters: {
     docs: { description: { component: 'Vision-aware display heading with massive size variant and optional vertical writing mode. Font stack switches with the active VDE theme.' } },
   },

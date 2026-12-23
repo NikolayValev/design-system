@@ -216,6 +216,8 @@ function ReferenceScreen(): JSX.Element {
 
 const meta = {
   title: "Showcase/Reference screen",
+  // A composed screen, not a component, so it carries no status of its own.
+  tags: ["example"],
   component: ReferenceScreen,
   parameters: {
     vdeFrame: "edge",

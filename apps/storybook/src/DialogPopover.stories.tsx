@@ -102,6 +102,7 @@ function ListPage({
 
 const meta = {
   title: "Components/Dialog and Popover",
+  tags: ["ready"],
   component: ListPage,
   parameters: { layout: "padded" },
 } satisfies Meta<typeof ListPage>;

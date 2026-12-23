@@ -11,6 +11,7 @@ import { Search, Mail, Lock, AtSign, AlertCircle } from "lucide-react";
 
 const meta = {
   title: "Components/Input",
+  tags: ["ready"],
   component: Input,
   // The docs page is src/Input.mdx, which replaces autodocs for this component.
   parameters: {

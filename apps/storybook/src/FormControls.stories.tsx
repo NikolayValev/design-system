@@ -61,6 +61,7 @@ function FormControlsShowcase(): JSX.Element {
 
 const meta = {
   title: "Components/Form Controls",
+  tags: ["ready"],
   component: FormControlsShowcase,
   parameters: {
     storyCaption:

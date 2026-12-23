@@ -12,7 +12,7 @@ const data = [
 const meta = {
   title: "Charts/BarChart",
   component: BarChart,
-  tags: ["autodocs"],
+  tags: ["autodocs", "experimental"],
   parameters: {
     storyCaption:
       "Dependency-free SVG bar chart. Bars read --chart-1..5 and track the active vision.",
