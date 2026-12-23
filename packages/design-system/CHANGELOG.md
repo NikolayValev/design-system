@@ -1,5 +1,24 @@
 # Migration to OKLCH Color System
 
+## 3.2.0
+
+### Minor Changes
+
+- f386a11: Add `componentStatus` and `getComponentStatus(name)`: every component is marked ready, experimental or deprecated. Core primitives and overlays are ready; charts, showcase components and section and page templates are experimental.
+- 857a6cf: Add `Dialog` and `Popover`, built on Radix Primitives and styled with `--vde-*` tokens. Dialog traps focus, closes on Escape or an overlay click, hides the page behind it from assistive technology and returns focus to its trigger. Popover is a non-modal panel anchored to its trigger. Both take a `container` for visions scoped with `targetElement`. Adds `@radix-ui/react-dialog` and `@radix-ui/react-popover` as dependencies.
+- c34c897: Export every vision as Design Tokens Community Group JSON (format 2025.10), one file per vision and mode, at `@nikolayvalev/design-system/tokens/<vision>.<mode>.tokens.json`, and add `visionToDTCG(vision, mode)` to build the same documents in code. Colours keep their OKLCH values with a hex fallback; typography, radii, border width, shadows and motion use their DTCG types.
+- b40a893: GalleryStage, NavigationOrb and AtmosphereProvider no longer check the active vision's id. Their per-vision behavior now comes from four new tokens: `--vde-gallery-adaptive-background`, `--vde-nav-orb-open-scale`, `--vde-atmosphere-archive-layer` and `--vde-atmosphere-nexus-layer`, set in each vision. Rendering is unchanged for the built-in visions, and a custom vision can now choose these behaviors in its tokens.
+- ca9aa0f: Add `Field`, `RadioGroup`/`Radio` and `Switch`. `Field` wires a label, hint and error message to one control through `aria-describedby` and sets `aria-invalid` on error. `RadioGroup` is a fieldset of native radios with a shared generated name. `Switch` is a button with `role="switch"` and `aria-checked`.
+- 65227d9: Add `DropdownMenu` (items, checkbox and radio items, labels, separators, shortcut hints) and `Select` (a select-only combobox with groups, a placeholder and form submission), built on Radix Primitives and sharing one set of token-driven list styles. Adds `@radix-ui/react-dropdown-menu` and `@radix-ui/react-select` as dependencies.
+- d7753e0: Add `Tabs` (`TabsList`, `TabsTrigger`, `TabsContent`) and `Accordion` (`AccordionItem`, `AccordionTrigger`, `AccordionContent`), hand-built to the WAI-ARIA tabs and accordion patterns: arrow-key, Home and End navigation, automatic or manual tab activation, horizontal or vertical tabs, single or multiple accordions with a configurable heading level.
+- 10fa1a4: Add `Tooltip` and `Toast`, built on Radix Primitives and styled with `--vde-*` tokens, plus `Toaster` and `useToast` for showing toasts from anywhere with one call. Adds `@radix-ui/react-tooltip` and `@radix-ui/react-toast` as dependencies.
+- 690ee35: Add `checkVisionFloors(vision)`, which runs the same floor checks as `pnpm validate` on any vision and says which pair or value fails and by how much, plus a vision template and a make-your-own-vision guide.
+
+### Patch Changes
+
+- d07ebcd: Mark every intent-recipe export `@deprecated` in its own JSDoc, so editors flag each call and say what to use instead. They still work and are removed in v4; MIGRATION.md has the mapping.
+- d0ab137: Build one module per source file so bundlers can tree-shake the package. Importing only `Button` now adds about 1 kB gzipped instead of about 66 kB, because Radix, the charts and the visions are no longer pulled in with it. No API changes.
+
 ## 3.1.0
 
 ### Minor Changes
