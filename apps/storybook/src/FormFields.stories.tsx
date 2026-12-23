@@ -76,6 +76,7 @@ function AccountSettings({ withErrors = false }: { withErrors?: boolean }): JSX.
 
 const meta = {
   title: "Components/Form Fields",
+  tags: ["ready"],
   component: AccountSettings,
   parameters: {
     storyCaption:

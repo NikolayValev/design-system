@@ -27,6 +27,7 @@
     "contracts:linked-error-envelope:check:strict": "node platform/scripts/contracts/validate-linked-error-envelopes.mjs --strict",
     "contracts:error:validate": "node platform/scripts/contracts/validate-error-envelope.mjs",
     "validate:mcp-bundles": "pnpm --filter @nikolayvalev/design-system-mcp run validate:bundles",
+    "validate:story-status": "node scripts/ci/check-story-status.mjs",
     "validate:dependent-apps-config": "node scripts/ci/validate-dependent-apps-config.mjs",
     "report:linked-contract-readiness": "node platform/scripts/ci/report-linked-contract-readiness.mjs",
     "report:linked-contract-readiness:write": "node platform/scripts/ci/report-linked-contract-readiness.mjs --out platform/docs/linked-contract-readiness.md",

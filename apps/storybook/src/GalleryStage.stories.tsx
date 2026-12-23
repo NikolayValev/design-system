@@ -4,7 +4,7 @@ import { GalleryStage } from '@nikolayvalev/design-system';
 const meta = {
   title: 'Showcase/GalleryStage',
   component: GalleryStage,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'experimental'],
   parameters: {
     docs: { description: { component: 'Material-shifting container with four surface presets (adaptive, paper, slab, glass) and archetype ornaments from the active vision.' } },
   },

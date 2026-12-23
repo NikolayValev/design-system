@@ -4,7 +4,7 @@ import { Badge } from '@nikolayvalev/design-system';
 const meta = {
   title: 'Components/Badge',
   component: Badge,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'ready'],
   parameters: {
     storyCaption: 'Compact status/label chip. Four token-driven variants that track the active vision.',
     docs: {

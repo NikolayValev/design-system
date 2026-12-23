@@ -23,7 +23,7 @@ const sampleImage = `data:image/svg+xml;utf8,${encodeURIComponent(
 const meta = {
   title: "Showcase/MediaFrame",
   component: MediaFrame,
-  tags: ["autodocs"],
+  tags: ["autodocs", "experimental"],
   parameters: {
     docs: {
       description: {

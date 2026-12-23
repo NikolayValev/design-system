@@ -4,7 +4,7 @@ import { Button, Card, CardContent, CardHeader, CardTitle, Layout } from '@nikol
 const meta = {
   title: 'Components/Layout',
   component: Layout,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'ready'],
   parameters: {
     storyCaption: 'Token-driven section shell. Provides consistent max-width, padding, and heading slot across all layout contexts.',
     docs: { description: { component: 'Shared scaffold for building reusable sections. Accepts a heading prop and children.' } },

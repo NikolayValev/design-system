@@ -164,6 +164,12 @@ jobs:
       - name: Validate design-system exports and design floors
         run: pnpm --filter @nikolayvalev/design-system validate
 
+      # Each component story's status tag (ready, experimental, deprecated) has
+      # to match componentStatus in the package, so the Storybook sidebar and the
+      # exported status never disagree.
+      - name: Validate Storybook status tags match componentStatus
+        run: pnpm validate:story-status
+
       # Agents install component source through the hosted MCP server, so a bundle
       # that references a file the deploy does not mirror is code that will not
       # build in a consumer's repo. This assembles every bundle against the same

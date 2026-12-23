@@ -12,7 +12,7 @@ const data = [
 const meta = {
   title: "Charts/Donut",
   component: Donut,
-  tags: ["autodocs"],
+  tags: ["autodocs", "experimental"],
   parameters: {
     storyCaption:
       "Dependency-free SVG donut. Slices cycle --chart-1..5 and track the active vision.",

@@ -4,7 +4,7 @@ import { AtmosphereProvider } from '@nikolayvalev/design-system';
 const meta = {
   title: 'Showcase/AtmosphereProvider',
   component: AtmosphereProvider,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'experimental'],
   parameters: {
     docs: { description: { component: 'Global background utility. Renders archive (grain/noise) or nexus (mesh) atmospheric effects behind all page content.' } },
   },

@@ -13,7 +13,7 @@ const data = [
 const meta = {
   title: "Charts/LineChart",
   component: LineChart,
-  tags: ["autodocs"],
+  tags: ["autodocs", "experimental"],
   parameters: {
     storyCaption:
       "Dependency-free SVG line chart. Series color reads --chart-1..5 and tracks the active vision.",

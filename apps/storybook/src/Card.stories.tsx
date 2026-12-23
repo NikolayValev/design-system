@@ -15,6 +15,7 @@ import {
 
 const meta = {
   title: "Components/Card",
+  tags: ["ready"],
   component: Card,
   // The docs page is src/Card.mdx, which replaces autodocs for this component.
   parameters: {

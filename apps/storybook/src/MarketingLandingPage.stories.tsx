@@ -4,7 +4,7 @@ import { MarketingLandingPage } from '@nikolayvalev/design-system';
 const meta = {
   title: 'Showcase/Pages/MarketingLandingPage',
   component: MarketingLandingPage,
-  tags: ['autodocs', 'skip-visual'],
+  tags: ['autodocs', 'skip-visual', 'experimental'],
   parameters: {
     vdeFrame: 'edge',
     docs: { description: { component: 'Full marketing landing page template composed from HeroSection, FeatureGridSection, and MetricStripSection. Install as source via MCP.' } },
