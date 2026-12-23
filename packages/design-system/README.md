@@ -66,9 +66,14 @@ npx @nikolayvalev/design-system@latest init
 | Atmospheric & Luminous | `immersive`, `synthwave`, `noir`          |
 | Expressive & Statement | `solarpunk`, `y2k_chrome`                 |
 
+## Design tokens
+
+Each vision ships as [DTCG](https://www.designtokens.org/tr/2025.10/format/) token files, one per mode, under `@nikolayvalev/design-system/tokens/<vision>.<mode>.tokens.json`, for Tokens Studio, Style Dictionary or Terrazzo. `visionToDTCG(vision, mode)` builds the same JSON in code.
+
 ## Links
 
 - [Storybook](https://designsystem.nikolayvalev.com/storybook)
+- [Design tokens](https://designsystem.nikolayvalev.com/tokens)
 - [Docs and MCP reference](https://designsystem.nikolayvalev.com/docs)
 - [Source, DESIGN.md and the full README](https://github.com/NikolayValev/design-system)
 - [Migration guide](https://github.com/NikolayValev/design-system/blob/main/packages/design-system/MIGRATION.md)

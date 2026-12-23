@@ -7,7 +7,7 @@ import { expect, test } from '@playwright/test';
  * overflow-x: clip would hide that from a scrollWidth check, so this looks at
  * every element's right edge instead.
  */
-const PAGES = ['/', '/engineers', '/docs', '/catalog', '/floor', '/recruiters'];
+const PAGES = ['/', '/engineers', '/docs', '/catalog', '/floor', '/tokens', '/recruiters'];
 const WIDTHS = [375, 768, 1280];
 
 for (const width of WIDTHS) {

@@ -168,6 +168,16 @@ packages/design-system/src/
 
 Colors, spacing, typography, radii defined as semantic tokens using **OKLCH color space** for perceptual uniformity. Expressed as `--vde-*` CSS variables with shadcn-compatible aliases (`--primary`, `--background`, etc.).
 
+### DTCG token export
+
+Every vision is also exported in the [Design Tokens Community Group format](https://www.designtokens.org/tr/2025.10/format/) (2025.10), one file per vision and mode, for Tokens Studio, Style Dictionary, Terrazzo or Figma. All 26 files share the same token names, so a tool switches vision or mode by swapping the file. Colours keep their OKLCH values and carry a hex fallback.
+
+- Download them from [designsystem.nikolayvalev.com/tokens](https://designsystem.nikolayvalev.com/tokens).
+- Or take them from the package: `@nikolayvalev/design-system/tokens/zen.light.tokens.json`.
+- Or build them yourself: `visionToDTCG(vision, "dark")`.
+
+A test parses every file with Terrazzo's validator, so a token that doesn't match its DTCG type fails the build.
+
 ### Vision Themes
 
 13 curated visions across five families. Import the vision's tokens and its faces, then wrap the tree in `VisionProvider`:
@@ -341,6 +351,10 @@ import {
   defaultVisionRegistry,
   groupThemesByFamily,
 } from "@nikolayvalev/design-system";
+
+// DTCG token export
+import { visionToDTCG } from "@nikolayvalev/design-system";
+import tokens from "@nikolayvalev/design-system/tokens/zen.light.tokens.json" with { type: "json" };
 
 // Styles — import exactly one per-vision CSS file per app
 import "@nikolayvalev/design-system/styles/editorial.css";

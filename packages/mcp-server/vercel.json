@@ -44,6 +44,14 @@
       "destination": "/api/floor"
     },
     {
+      "source": "/tokens",
+      "destination": "/api/tokens"
+    },
+    {
+      "source": "/tokens/:file",
+      "destination": "/api/tokens?file=:file"
+    },
+    {
       "source": "/docs",
       "destination": "/api/docs"
     },
