@@ -164,6 +164,12 @@ jobs:
       - name: Validate design-system exports and design floors
         run: pnpm --filter @nikolayvalev/design-system validate
 
+      # What an app pays to import the package: each entry is bundled from dist/
+      # the way an app's bundler would (minified, tree-shaken, React external)
+      # and compared, gzipped, with packages/design-system/size-budget.json.
+      - name: Check bundle size budgets
+        run: pnpm --filter @nikolayvalev/design-system size
+
       # Agents install component source through the hosted MCP server, so a bundle
       # that references a file the deploy does not mirror is code that will not
       # build in a consumer's repo. This assembles every bundle against the same
