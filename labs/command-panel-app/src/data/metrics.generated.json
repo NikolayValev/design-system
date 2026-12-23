@@ -1,17 +1,45 @@
 {
-  "generatedAt": "2026-09-16T22:19:32.827Z",
-  "components": 17,
+  "generatedAt": "2026-12-23T00:24:14.042Z",
+  "components": 28,
   "sections": 3,
   "pages": 2,
-  "stories": 24,
+  "stories": 30,
   "bundle": [
     {
-      "file": "chunk-VTNWYI33.js",
-      "bytes": 70588
+      "file": "shared chunks",
+      "bytes": 191982
+    },
+    {
+      "file": "components/",
+      "bytes": 8801
     },
     {
       "file": "index.js",
-      "bytes": 69496
+      "bytes": 7101
+    },
+    {
+      "file": "vde-themes/",
+      "bytes": 5449
+    },
+    {
+      "file": "pages/",
+      "bytes": 1710
+    },
+    {
+      "file": "vde-core/",
+      "bytes": 1462
+    },
+    {
+      "file": "intent/",
+      "bytes": 1093
+    },
+    {
+      "file": "charts/",
+      "bytes": 975
+    },
+    {
+      "file": "sections/",
+      "bytes": 917
     }
   ]
 }

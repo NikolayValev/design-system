@@ -157,6 +157,21 @@ DESIGN_SYSTEM_SRC_DIR=/path/to/packages/design-system/src \
 - `@nikolayvalev/design-system`: the single runtime dependency — vision themes, per-vision CSS, `VisionProvider`, and component source templates.
 - Components: installed as source files via MCP `get_component_bundle` and committed per consuming repo.
 
+### Bundle size
+
+The package builds one module per source file and marks only its CSS as having side effects, so an app's bundler drops whatever it doesn't import. CI bundles each entry below the way an app would (minified, tree-shaken, React left out) and fails if one grows past its budget in [`size-budget.json`](packages/design-system/size-budget.json):
+
+| Import                                             | gzipped |
+| -------------------------------------------------- | ------- |
+| `Button`                                           | 1.0 kB  |
+| `VisionProvider` and the registry (all 13 visions) | 12.0 kB |
+| `Dialog` (with Radix)                              | 18.1 kB |
+| `Field`, `Input` and `Select`                      | 35.7 kB |
+| Everything                                         | 79.0 kB |
+| One vision's CSS                                   | 4.2 kB  |
+
+Run `pnpm --filter @nikolayvalev/design-system size` to measure, and `size:update` to reset the budgets when growth is deliberate.
+
 ## Architecture
 
 ```

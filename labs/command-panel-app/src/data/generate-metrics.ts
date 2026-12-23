@@ -35,8 +35,18 @@ export async function generateMetrics(repoRoot: string): Promise<Metrics> {
   });
 
   const bundleFiles = await fg([`${DS}/dist/**/*.js`], { cwd: repoRoot, ignore: ['**/cli/**'] });
-  const bundle = bundleFiles
-    .map((file) => ({ file: path.basename(file), bytes: statSync(path.join(repoRoot, file)).size }))
+  // dist/ keeps one module per source file, so sizes are summed by folder
+  // (components/, charts/, ...) with the shared chunks as one entry.
+  const totals = new Map<string, number>();
+  for (const file of bundleFiles) {
+    const rel = path.relative(`${DS}/dist`, file);
+    const [first] = rel.split('/');
+    const label = rel.includes('/') ? `${first}/` : first.startsWith('chunk-') ? 'shared chunks' : first;
+    totals.set(label, (totals.get(label) ?? 0) + statSync(path.join(repoRoot, file)).size);
+  }
+  const bundle = [...totals]
+    .map(([file, bytes]) => ({ file, bytes }))
+    .filter((b) => b.bytes > 0)
     .sort((a, b) => b.bytes - a.bytes);
 
   return {
