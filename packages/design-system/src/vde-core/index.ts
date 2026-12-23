@@ -10,6 +10,8 @@ export {
   measureVisionContrast,
 } from './contrast';
 export type { ContrastMeasurement } from './contrast';
+export { visionToDTCG, DTCG_FORMAT_VERSION } from './dtcg';
+export type { DTCGToken, DTCGGroup } from './dtcg';
 export type {
   VisionTheme,
   VisionColors,
