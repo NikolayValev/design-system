@@ -66,6 +66,8 @@ npx @nikolayvalev/design-system@latest init
 | Atmospheric & Luminous | `immersive`, `synthwave`, `noir`          |
 | Expressive & Statement | `solarpunk`, `y2k_chrome`                 |
 
+To make your own, start from the [vision template](https://github.com/NikolayValev/design-system/blob/main/packages/design-system/templates/vision.template.ts) and check it with `checkVisionFloors`. The [guide](https://github.com/NikolayValev/design-system/blob/main/docs/MAKE_YOUR_OWN_VISION.md) covers each token group.
+
 ## Links
 
 - [Storybook](https://designsystem.nikolayvalev.com/storybook)
