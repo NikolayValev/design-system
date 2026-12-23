@@ -1,9 +1,13 @@
+/** @deprecated Since v3; removed in v4. See docs/V4_INTENT_REMOVAL.md. Use a vision id from `getVisionThemeIds()`. */
 export type DesignMode = 'lab' | 'pop' | 'zen' | 'museum' | 'brutal' | 'immersive';
 
+/** @deprecated Since v3; removed in v4. See docs/V4_INTENT_REMOVAL.md. Use a vision theme. */
 export type DesignGoal = 'competence' | 'joy' | 'peace' | 'permanence' | 'rebellion' | 'immersion';
 
+/** @deprecated Since v3; removed in v4. See docs/V4_INTENT_REMOVAL.md. Use a vision theme. */
 export type DesignFeeling = 'precision' | 'euphoria' | 'serenity' | 'reverence' | 'defiance' | 'transcendence';
 
+/** @deprecated Since v3; removed in v4. See docs/V4_INTENT_REMOVAL.md. Each purpose maps to a component. */
 export type DesignPurpose =
   | 'theme-wrapper'
   | 'nav-container'
@@ -20,12 +24,14 @@ export type DesignPurpose =
   | 'layout-container'
   | 'feature-container';
 
+/** @deprecated Since v3; removed in v4. See docs/V4_INTENT_REMOVAL.md. Use a vision theme. */
 export interface DesignIntent {
   goal: DesignGoal;
   feeling: DesignFeeling;
   purpose: DesignPurpose;
 }
 
+/** @deprecated Since v3; removed in v4. See docs/V4_INTENT_REMOVAL.md. Use `VisionTheme`. */
 export interface DesignVariant {
   mode: DesignMode;
   label: string;

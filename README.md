@@ -257,7 +257,7 @@ Built on Tailwind CSS v4 with:
 
 ### Intent recipes (deprecated)
 
-`getDesignStyle` and `getDesignStyleByIntent` are deprecated since v3 and will be removed in v4. They predate the token layer, don't respond to the active vision or mode, and don't meet the focus floor. Use the vision themes and `--vde-*` tokens instead.
+`getDesignStyle` and `getDesignStyleByIntent` are deprecated since v3 and will be removed in v4. They predate the token layer, don't respond to the active vision or mode, and don't meet the focus floor. Use the vision themes and `--vde-*` tokens instead. The [removal plan](docs/V4_INTENT_REMOVAL.md) maps each intent mode to a vision and each purpose style to a component.
 
 ### Semantic Tailwind Classes
 
