@@ -25,6 +25,7 @@
  */
 import type { DesignMode, DesignPurpose, DesignVariant } from "./types";
 
+/** @deprecated Since v3; removed in v4. See docs/V4_INTENT_REMOVAL.md. There is no replacement; each purpose maps to a component. */
 export const designPurposeOrder: DesignPurpose[] = [
   "theme-wrapper",
   "nav-container",
@@ -42,6 +43,7 @@ export const designPurposeOrder: DesignPurpose[] = [
   "feature-container",
 ];
 
+/** @deprecated Since v3; removed in v4. See docs/V4_INTENT_REMOVAL.md. Use `visionThemes`. */
 export const designVariants: Record<DesignMode, DesignVariant> = {
   lab: {
     mode: "lab",

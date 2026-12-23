@@ -43,6 +43,16 @@ The legacy token-profile system is gone. Removed exports / entry points:
 - Override tokens by pinning CSS variables (`--vde-color-*` / the shadcn aliases) instead of building a custom profile.
 - CLI: use `--vision <id>` / `--list-visions` instead of `--profile` / `--vision-map`.
 
+### Intent recipes removed (v4)
+
+`src/intent/` goes in 4.0.0: `getDesignStyle`, `getDesignStyleByIntent`, `getDesignStylesForMode`, `getDesignVariant`, `resolveDesignMode`, `listDesignPurposes`, `listDesignVariants`, `designVariants`, `designPurposeOrder` and the `Design*` types. They have been deprecated since v3. The plan, with the reasons, is in [docs/V4_INTENT_REMOVAL.md](../../docs/V4_INTENT_REMOVAL.md).
+
+**Migrate:**
+
+- Pick the vision for your intent mode: `lab` to `terminal`, `pop` to `y2k_chrome`, `zen` to `zen`, `museum` to `museum`, `brutal` to `brutalist`, `immersive` to `immersive`. Wrap the app in `VisionProvider` with it.
+- Replace each purpose style with the component that does the job: `button-*` with `Button`, `input-field` with `Input` in a `Field`, `label` with `Label`, `status-indicator` with `Badge`, `card` and `surface` with `Card`, `nav-container` and `active-tab` with `Tabs`, `layout-container` and `feature-container` with `Layout` or `SectionShell` and `FeatureTile`.
+- For `input-range`, use a native `<input type="range">` with `accent-[var(--vde-color-accent)]`.
+
 ---
 
 ## Template for Future Releases
