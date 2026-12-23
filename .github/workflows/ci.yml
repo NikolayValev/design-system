@@ -158,17 +158,17 @@ jobs:
       - name: Unit tests
         run: pnpm -r --if-present test
 
-      # Exports plus the design floors: WCAG AA contrast across all 13 visions in
-      # both modes, the body line-height and interactive type floors, the radius
-      # scale, edge redundancy, and overshoot on the standard easing.
-      - name: Validate design-system exports and design floors
-        run: pnpm --filter @nikolayvalev/design-system validate
-
       # Each component story's status tag (ready, experimental, deprecated) has
       # to match componentStatus in the package, so the Storybook sidebar and the
       # exported status never disagree.
       - name: Validate Storybook status tags match componentStatus
         run: pnpm validate:story-status
+
+      # Exports plus the design floors: WCAG AA contrast across all 13 visions in
+      # both modes, the body line-height and interactive type floors, the radius
+      # scale, edge redundancy, and overshoot on the standard easing.
+      - name: Validate design-system exports and design floors
+        run: pnpm --filter @nikolayvalev/design-system validate
 
       # Agents install component source through the hosted MCP server, so a bundle
       # that references a file the deploy does not mirror is code that will not
