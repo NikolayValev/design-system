@@ -19,7 +19,8 @@
     "build": "tsup",
     "start": "node dist/index.js --transport stdio",
     "start:http": "node dist/index.js --transport http",
-    "serve:portal": "tsx scripts/serve-portal.ts"
+    "serve:portal": "tsx scripts/serve-portal.ts",
+    "validate:registry": "tsx ../../scripts/ci/validate-shadcn-registry.mjs"
   },
   "license": "MIT",
   "keywords": [

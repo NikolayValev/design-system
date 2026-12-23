@@ -56,6 +56,10 @@
       "destination": "/api/storybook"
     },
     {
+      "source": "/r/:name",
+      "destination": "/api/registry?name=:name"
+    },
+    {
       "source": "/mcp",
       "destination": "/api/mcp"
     },

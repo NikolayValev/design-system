@@ -171,6 +171,11 @@ jobs:
       - name: Validate MCP install bundles are self-contained
         run: pnpm validate:mcp-bundles
 
+      # The shadcn registry at /r/ is built from those bundles; this checks the
+      # registry layer: an item per component, names, targets, and imports.
+      - name: Validate the shadcn registry
+        run: pnpm validate:registry
+
       # Advisory. The source currently reports exactly one anti-pattern —
       # clay_soft's emphatic spring — and that is a documented divergence, not a
       # backlog item (see the Motion section of DESIGN.md). The remaining notes

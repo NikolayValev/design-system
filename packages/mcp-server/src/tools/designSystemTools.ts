@@ -434,7 +434,7 @@ async function getLocalArtifactList(kind: ArtifactKind): Promise<ArtifactSummary
   const cwd = DESIGN_SYSTEM_ARTIFACT_DIR[kind];
 
   try {
-    const files = await fg(['**/*.tsx'], { cwd });
+    const files = (await fg(['**/*.tsx'], { cwd })).filter(isArtifactFile);
     const list = await Promise.all(
       files.map(async file => {
         const normalizedFile = toPosixPath(file);
@@ -566,7 +566,7 @@ function parseContentsEntries(kind: ArtifactKind, entries: unknown[]): RemoteInd
   return entries
     .filter(isRecord)
     .map(entry => entry as GithubContentsEntry)
-    .filter(entry => entry.type === 'file' && isNonEmptyString(entry.name) && entry.name.endsWith('.tsx'))
+    .filter(entry => entry.type === 'file' && isNonEmptyString(entry.name) && isArtifactFile(entry.name))
     .map(entry => {
       const repoPath = normalizeRepoPath(entry.path ?? `${artifactRoot}/${entry.name}`);
       return {
@@ -585,7 +585,7 @@ function parseTreeEntries(kind: ArtifactKind, entries: GitTreeEntry[]): RemoteIn
   return entries
     .filter(entry => entry.type === 'blob' && isNonEmptyString(entry.path))
     .map(entry => normalizeRepoPath(entry.path as string))
-    .filter(repoPath => repoPath.startsWith(rootPrefix) && repoPath.endsWith('.tsx'))
+    .filter(repoPath => repoPath.startsWith(rootPrefix) && isArtifactFile(repoPath))
     .map(repoPath => {
       const file = repoPath.slice(rootPrefix.length);
       return {
@@ -815,12 +815,17 @@ async function fetchRemoteSource(url: string): Promise<string | null> {
 }
 
 function extractJsDocFromContent(content: string): string {
-  const match = content.match(/\/\*\*([\s\S]*?)\*\//);
-  if (!match) {
-    return '';
-  }
+  const docs = [...content.matchAll(/\/\*\*([\s\S]*?)\*\//g)].map(match =>
+    match[1].replace(/\s*\* ?/g, ' ').trim(),
+  );
+  // A file's first doc comment is often on a prop. The component's own comment
+  // opens with its name and a dash ("Dialog — a modal window…"), so prefer that.
+  return docs.find(doc => /^[A-Z][A-Za-z]+ [—–-] /.test(doc)) ?? docs[0] ?? '';
+}
 
-  return match[1].replace(/\s*\* ?/g, ' ').trim();
+/** Component, section and page files, without their tests or stories. */
+function isArtifactFile(file: string): boolean {
+  return file.endsWith('.tsx') && !/\.(test|spec|stories)\.tsx$/.test(file);
 }
 
 async function extractJsDoc(filePath: string): Promise<string> {
