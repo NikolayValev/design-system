@@ -1,6 +1,6 @@
 {
   "name": "@nikolayvalev/command-panel",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "description": "Portable chat-driven generative-UI command panel engine for the Nikolay Valev design system.",
   "type": "module",

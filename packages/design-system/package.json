@@ -1,6 +1,6 @@
 {
   "name": "@nikolayvalev/design-system",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "React component library with 13 OKLCH visual themes, each in light and dark, and an accessibility floor no theme can break.",
   "type": "module",
   "bin": {
