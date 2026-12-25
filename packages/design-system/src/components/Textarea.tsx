@@ -11,6 +11,8 @@ const textareaClasses = [
   "px-3",
   "py-2",
   "text-sm",
+  // iOS Safari zooms the page when a focused field is under 16px.
+  "[@media(pointer:coarse)]:[font-size:var(--vde-font-size-body)]",
   "resize-y",
   "[border-width:var(--vde-border-width)]",
   "[border-radius:var(--vde-radius-control)]",

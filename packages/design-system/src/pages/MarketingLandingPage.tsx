@@ -70,7 +70,7 @@ export const MarketingLandingPage = React.forwardRef<
     ref,
   ) => {
     const classes = [
-      "min-h-screen [background:var(--vde-color-background)] [color:var(--vde-color-foreground)]",
+      "min-h-svh [background:var(--vde-color-background)] [color:var(--vde-color-foreground)]",
       className,
     ].join(" ");
 
