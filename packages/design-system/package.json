@@ -1,7 +1,7 @@
 {
   "name": "@nikolayvalev/design-system",
   "version": "3.2.1",
-  "description": "React component library with 13 OKLCH visual themes, each in light and dark, and an accessibility floor no theme can break.",
+  "description": "Many brands, one codebase: a React component library with 13 visual identities, each in light and dark.",
   "type": "module",
   "bin": {
     "design-system": "./dist/cli/init.js"
@@ -97,6 +97,12 @@
   "keywords": [
     "design-system",
     "react",
+    "components",
+    "ui",
+    "shadcn",
+    "shadcn-ui",
+    "themes",
+    "mcp",
     "typescript",
     "tailwind",
     "design-tokens",

@@ -1,0 +1,33 @@
+name: Propose a vision
+description: Suggest a new visual identity for the library
+title: "Vision: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A vision is one theme file. See [Make your own vision](https://github.com/NikolayValev/design-system/blob/main/docs/MAKE_YOUR_OWN_VISION.md) for how it works.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What does it look and feel like, and what kind of product is it for?
+    validations:
+      required: true
+  - type: textarea
+    id: different
+    attributes:
+      label: What sets it apart
+      description: Which existing vision is closest, and what does yours do differently?
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links or images that show the direction.
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Building it
+      options:
+        - label: I'd like to build this one myself

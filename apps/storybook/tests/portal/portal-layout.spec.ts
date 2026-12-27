@@ -48,3 +48,30 @@ for (const width of WIDTHS) {
     });
   }
 }
+
+/*
+ * Link preview bots often send a bare Accept header. They need the HTML page,
+ * with its title and image, and scripts that ask for JSON still need JSON.
+ */
+for (const path of PAGES) {
+  test(`${path} gives a link preview to a client with no preference`, async ({ request, baseURL }) => {
+    const response = await request.get(path, { headers: { accept: '*/*' } });
+    expect(response.headers()['content-type']).toContain('text/html');
+    const html = await response.text();
+    const meta = (name: string) =>
+      html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1] ?? '';
+    expect(meta('og:title')).not.toBe('');
+    expect(meta('og:description')).not.toBe('');
+    expect(meta('twitter:card')).toBe('summary_large_image');
+
+    const image = await request.get(`${baseURL}${new URL(meta('og:image')).pathname}`);
+    expect(image.headers()['content-type']).toBe('image/jpeg');
+  });
+
+  test(`${path} returns JSON when asked`, async ({ request }) => {
+    for (const [url, accept] of [[`${path}?format=json`, 'text/html'], [path, 'application/json']]) {
+      const response = await request.get(url, { headers: { accept } });
+      expect(response.headers()['content-type']).toContain('application/json');
+    }
+  });
+}

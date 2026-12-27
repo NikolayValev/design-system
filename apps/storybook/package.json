@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src .storybook",
     "test:portal": "playwright test --config playwright.portal.config.ts",
-    "showcase:images": "playwright test --config playwright.showcase.config.ts"
+    "showcase:images": "playwright test --config playwright.showcase.config.ts",
+    "readme:media": "node scripts/readme-media.mjs"
   },
   "dependencies": {
     "@nikolayvalev/design-system": "workspace:*",

@@ -82,7 +82,7 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
   sendHtml(
     res,
     renderSitePage({
-      title: 'Design System',
+      title: 'Many brands, one codebase — React design system by Nikolay Valev',
       description: PITCH,
       pathname: '/',
       body,

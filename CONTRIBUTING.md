@@ -2,6 +2,15 @@
 
 Thank you for considering contributing to this design system!
 
+## Good first contribution: a new vision
+
+A vision is one theme file, so you can add one without touching a component.
+
+1. Open a [vision proposal](https://github.com/NikolayValev/design-system/issues/new?template=new-vision.yml) so we can agree on the idea first.
+2. Follow [Make your own vision](docs/MAKE_YOUR_OWN_VISION.md). Section 5 covers adding it to this repo.
+3. Run `pnpm build`, then `pnpm --filter @nikolayvalev/design-system validate`. It names any color pair or value that misses a floor.
+4. Open a pull request with a screenshot in light and dark. A maintainer regenerates the visual baselines.
+
 ## Versioning Policy
 
 This package follows **strict semantic versioning** with visual-first breaking change detection:

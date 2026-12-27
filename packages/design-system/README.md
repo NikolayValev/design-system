@@ -1,6 +1,10 @@
 # @nikolayvalev/design-system
 
-**One component library, 13 visual identities, and an accessibility floor no theme can break.**
+**Many brands, one codebase.** A React component library with 13 complete visual identities, each in light and dark.
+
+[![One reading app screen switching through all 13 visions](https://raw.githubusercontent.com/NikolayValev/design-system/main/docs/media/visions.gif)](https://designsystem.nikolayvalev.com/playground)
+
+[Try the playground](https://designsystem.nikolayvalev.com/playground)
 
 The core carries no look of its own. The identity lives in 13 named _visions_, each with a hand-tuned light and dark palette in OKLCH, its own type, shape, depth and motion, and self-hosted fonts. Components read `--vde-*` CSS variables and never branch on the active vision, so the same markup renders correctly in all of them.
 

@@ -19,6 +19,9 @@ const disableMotionStyles = `
 `;
 
 test('visual regression for every story', async ({ page, request, baseURL }) => {
+  // One test covers every story, so the default 30s runs out on a slow runner.
+  test.setTimeout(180_000);
+
   const indexResponse = await request.get(`${baseURL}/index.json`);
   expect(indexResponse.ok()).toBeTruthy();
 
