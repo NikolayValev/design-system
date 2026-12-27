@@ -20,7 +20,7 @@ function entries(): Entry[] {
   const ordered = [FIRST, ...ids.filter(id => id !== FIRST)];
   return ordered.map(id => {
     const vision = getVisionThemeById(id);
-    return { id, name: vision?.name ?? id, tagline: vision?.tagline ?? '' };
+    return { id, name: (vision?.name ?? id).replace(/_/g, ' '), tagline: vision?.tagline ?? '' };
   });
 }
 

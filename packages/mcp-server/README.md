@@ -2,6 +2,20 @@
 
 MCP server for design-system discovery and governance across repositories.
 
+## Connect To The Hosted Server
+
+Nothing to install. Point your MCP client at the public endpoint:
+
+```json
+{
+  "mcpServers": {
+    "design-system": {
+      "url": "https://designsystem.nikolayvalev.com/mcp"
+    }
+  }
+}
+```
+
 ## What It Exposes
 
 Tools:
@@ -18,6 +32,8 @@ Tools:
 - `get_component_bundle` - return shadcn-style install payload (requested components + transitive source files + external deps)
 - `get_section_bundle` - return install payload for sections
 - `get_page_bundle` - return install payload for pages
+- `list_themes` - list every vision
+- `get_theme` - fetch one vision by `id`
 - `get_contribution_guide` - fetch `CONTRIBUTION_GUIDE.md`
 
 `list_components` returns component entries with an `origin` field (`local` or `remote`).
@@ -39,6 +55,7 @@ Resources:
 - `design-system://components`
 - `design-system://sections`
 - `design-system://pages`
+- `design-system://themes`
 - `design-system://contribution-guide`
 
 ## Run
@@ -46,32 +63,32 @@ Resources:
 From this repo:
 
 ```bash
-pnpm --filter @repo/mcp-server build
-pnpm --filter @repo/mcp-server start
+pnpm --filter @nikolayvalev/design-system-mcp build
+pnpm --filter @nikolayvalev/design-system-mcp start
 ```
 
 HTTP mode:
 
 ```bash
-pnpm --filter @repo/mcp-server start:http
+pnpm --filter @nikolayvalev/design-system-mcp start:http
 ```
 
 Optional HTTP port override:
 
 ```bash
-PORT=4100 pnpm --filter @repo/mcp-server start:http
+PORT=4100 pnpm --filter @nikolayvalev/design-system-mcp start:http
 ```
 
 PowerShell:
 
 ```powershell
 $env:PORT = "4100"
-pnpm --filter @repo/mcp-server start:http
+pnpm --filter @nikolayvalev/design-system-mcp start:http
 ```
 
 ## Use From Other Repos
 
-### Option 1: MCP stdio client config (recommended)
+### Option 1: MCP stdio client config
 
 Point your MCP client to this built server entrypoint:
 
@@ -81,7 +98,7 @@ Point your MCP client to this built server entrypoint:
     "design-system": {
       "command": "node",
       "args": [
-        "C:/Users/Nikolay/Code/design-system/packages/mcp-server/dist/index.js",
+        "/path/to/design-system/packages/mcp-server/dist/index.js",
         "--transport",
         "stdio"
       ]
@@ -100,6 +117,8 @@ Run the server once in this repo, then connect from other repos/clients to:
 ## Deploy To Vercel
 
 This package is Vercel-ready via [vercel.json](./vercel.json) and `api/*` serverless handlers.
+
+The pages return HTML by default. Add `?format=json`, or send `Accept: application/json`, for JSON.
 
 Set Vercel project root directory to:
 

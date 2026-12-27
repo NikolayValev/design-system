@@ -17,6 +17,9 @@ import {
  */
 const PORTAL_VISION = "quiet_workshop";
 
+/** Link previews need absolute URLs, and the domain is fixed (docs/PUBLIC_PORTAL.md). */
+const SITE_ORIGIN = "https://designsystem.nikolayvalev.com";
+
 function portalTokens(mode: "light" | "dark"): string {
   const vision = getVisionThemeById(PORTAL_VISION);
   if (!vision) {
@@ -42,14 +45,20 @@ const TOOL_LINKS = [
   { href: "https://github.com/NikolayValev/design-system", label: "GitHub" },
 ];
 
+/*
+ * HTML unless the caller asks for JSON. Link preview bots and crawlers often
+ * send a wildcard Accept header, or none; they used to get JSON, so a
+ * shared link had no title or image.
+ */
 export function wantsHtml(req: IncomingMessage): boolean {
   const accept = String(req.headers.accept ?? "").toLowerCase();
   const url = new URL(req.url ?? "/", "http://localhost");
   const format = url.searchParams.get("format");
   if (format === "json") return false;
-  return (
-    accept.includes("text/html") || accept.includes("application/xhtml+xml")
-  );
+  if (accept.includes("text/html") || accept.includes("application/xhtml+xml")) {
+    return true;
+  }
+  return !accept.includes("application/json");
 }
 
 export function sendJson(
@@ -58,6 +67,7 @@ export function sendJson(
   statusCode = 200,
 ): void {
   res.statusCode = statusCode;
+  res.setHeader("vary", "Accept");
   res.setHeader("content-type", "application/json; charset=utf-8");
   res.end(JSON.stringify(payload));
 }
@@ -68,6 +78,7 @@ export function sendHtml(
   statusCode = 200,
 ): void {
   res.statusCode = statusCode;
+  res.setHeader("vary", "Accept");
   res.setHeader("content-type", "text/html; charset=utf-8");
   res.end(html);
 }
@@ -143,6 +154,7 @@ export function renderSitePage({
 }): string {
   const pageTitle = escapeHtml(title);
   const pageDescription = escapeHtml(description);
+  const pageUrl = escapeHtml(new URL(pathname, SITE_ORIGIN).href);
 
   return `<!doctype html>
 <html lang="en">
@@ -151,6 +163,17 @@ export function renderSitePage({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${pageTitle}</title>
     <meta name="description" content="${pageDescription}" />
+    <link rel="canonical" href="${pageUrl}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Design System by Nikolay Valev" />
+    <meta property="og:title" content="${pageTitle}" />
+    <meta property="og:description" content="${pageDescription}" />
+    <meta property="og:url" content="${pageUrl}" />
+    <meta property="og:image" content="${SITE_ORIGIN}/showcase/social-card.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="One app screen cut into bands, each band in a different vision" />
+    <meta name="twitter:card" content="summary_large_image" />
     <style>
       :root {
 ${portalTokens("light")}

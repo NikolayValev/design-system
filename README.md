@@ -1,45 +1,37 @@
 # Design System
 
-**One component library, 13 visual identities, and an accessibility floor no theme can break.**
+**Many brands, one codebase.** A React component library with 13 complete visual identities. Switch the identity and the type, shape, depth, motion and color all change. Your markup doesn't.
 
-A React design system by [Nikolay Valev](https://github.com/NikolayValev). The core carries no look of its own; the identity lives in 13 named _visions_, each with a hand-tuned light **and** dark palette in OKLCH. The same component markup renders correctly in every vision, and every vision is held to the same floor (WCAG AA contrast, a 14px interactive minimum, visible focus, reduced motion), enforced in the CSS emitter and checked in CI. A hosted MCP server lets AI agents browse and install the components as source.
+[![npm](https://img.shields.io/npm/v/@nikolayvalev/design-system)](https://www.npmjs.com/package/@nikolayvalev/design-system)
+[![CI](https://github.com/NikolayValev/design-system/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NikolayValev/design-system/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[![One reading app screen switching through all 13 visions](docs/media/visions.gif)](https://designsystem.nikolayvalev.com/playground)
+
+**[Try the playground](https://designsystem.nikolayvalev.com/playground)** · [Live site](https://designsystem.nikolayvalev.com/) · [Storybook](https://designsystem.nikolayvalev.com/storybook) · [Get started](https://designsystem.nikolayvalev.com/engineers) · [Make your own vision](docs/MAKE_YOUR_OWN_VISION.md)
+
+Add a component with the shadcn CLI:
+
+```bash
+npx shadcn@latest add https://designsystem.nikolayvalev.com/r/dialog.json
+```
+
+Or connect an AI agent to the hosted MCP server at `https://designsystem.nikolayvalev.com/mcp` and ask it to install one. [Quick Start](#quick-start) has the full setup.
+
+## 13 visions, each in light and dark
+
+A _vision_ is one theme object. Components read its CSS variables and never check which vision is active, so every screen below comes from the same code.
+
+[![All 13 visions, each shown half in light mode and half in dark](docs/media/visions-grid.jpg)](docs/visions/README.md)
+
+**Want to add one?** Copy the [template](packages/design-system/templates/vision.template.ts), change the values, and run the same checks the built-in visions go through. The [guide](docs/MAKE_YOUR_OWN_VISION.md) covers each step, and you can [propose a vision](https://github.com/NikolayValev/design-system/issues/new?template=new-vision.yml) to ship it with the package.
 
 ## Highlights
 
-- **Token-driven theming** in the perceptually-uniform OKLCH color space — colors, an 8-point spacing scale, a seven-step type scale with enforced floors, and a three-step radius scale, all expressed as semantic `--vde-*` CSS variables with shadcn-compatible aliases.
-- **13 curated visions across 5 families**, each shipping a native light and dark palette, self-hosted fonts, and switchable at runtime.
-- **AI-native distribution** — a hosted Model Context Protocol (MCP) server lets agents like Claude, Cursor, and Windsurf browse, fetch, and install components.
-- **Composable React components** that read entirely from CSS variables, so the same markup re-skins instantly across visions.
-- **Monorepo engineering** — TurboRepo + pnpm workspaces, Storybook with visual regression tests, semantic-versioned releases, and Terraform IaC.
-
-### The floor
-
-Every vision, without exception, and enforced rather than recommended:
-
-- WCAG AA contrast on seven foreground/background pairs, in both modes, checked by `pnpm validate`.
-- Body line-height at or above 1.5; interactive text at or above 14px, clamped in the token emitter so a theme cannot opt out.
-- A visible `focus-visible` ring on every control, asserted by axe in the Storybook test runner.
-- `prefers-reduced-motion` honoured — no vision expresses itself through motion a user cannot stop.
-- Accessible names on graphics; charts require a `title`.
-
-Range is the point of the system; the floor is what makes range safe. See
-[DESIGN.md](DESIGN.md) for the contract and the rules, and
-[docs/visions/](docs/visions/) for each vision's full record — palettes in both
-modes, type, shape, depth and motion, generated from the theme source so they
-cannot drift from it.
-
-## Live Demo
-
-The full platform is browsable online:
-
-- **Home** — `https://designsystem.nikolayvalev.com/`
-- **For engineers** — `https://designsystem.nikolayvalev.com/engineers`
-- **For recruiters** — `https://designsystem.nikolayvalev.com/recruiters`
-- **Component catalog** — `https://designsystem.nikolayvalev.com/catalog`
-- **Docs** — `https://designsystem.nikolayvalev.com/docs`
-- **Storybook** — `https://designsystem.nikolayvalev.com/storybook`
-- **Playground** — `https://designsystem.nikolayvalev.com/playground` (pick a vision, flip the mode, copy its CSS)
-- **Floor report** — `https://designsystem.nikolayvalev.com/floor`
+- **Themes that go past color.** Each vision sets its own type, shape, depth, texture and motion, with self-hosted fonts. Apps can switch at runtime.
+- **Built for AI agents.** A hosted MCP server lets Claude, Cursor and Windsurf browse components and install the source.
+- **Fits a shadcn project.** Components install as source you own, and the tokens include shadcn-compatible aliases.
+- **Checked in CI.** Token contrast, type size, bundle size, accessibility and visual regressions are all tested before a release.
 
 ## Packages
 
@@ -171,6 +163,23 @@ The package builds one module per source file and marks only its CSS as having s
 | One vision's CSS                                   | 4.2 kB  |
 
 Run `pnpm --filter @nikolayvalev/design-system size` to measure, and `size:update` to reset the budgets when growth is deliberate.
+
+## The floor
+
+Every vision, without exception, and enforced rather than recommended:
+
+- WCAG AA contrast on seven foreground/background pairs, in both modes, checked by `pnpm validate`.
+- Body line-height at or above 1.5; interactive text at or above 14px, clamped in the token emitter so a theme cannot opt out.
+- A visible `focus-visible` ring on every control, asserted by axe in the Storybook test runner.
+- `prefers-reduced-motion` honoured — no vision expresses itself through motion a user cannot stop.
+- Accessible names on graphics; charts require a `title`.
+
+Range is the point of the system; the floor is what makes range safe. The
+[floor report](https://designsystem.nikolayvalev.com/floor) lists every measured pair. See
+[DESIGN.md](DESIGN.md) for the contract and the rules, and
+[docs/visions/](docs/visions/) for each vision's full record — palettes in both
+modes, type, shape, depth and motion, generated from the theme source so they
+cannot drift from it.
 
 ## Architecture
 
@@ -385,7 +394,7 @@ import tokens from "@nikolayvalev/design-system/tokens/zen.light.tokens.json" wi
 
 // Styles — import exactly one per-vision CSS file per app
 import "@nikolayvalev/design-system/styles/editorial.css";
-// or: museum | swiss_international | zen | clay_soft | terminal | brutalist
+// or: quiet_workshop | museum | swiss_international | zen | clay_soft | terminal | brutalist
 //     immersive | synthwave | noir | solarpunk | y2k_chrome
 
 // Components - source-installed in your app/repo via MCP get_component_bundle

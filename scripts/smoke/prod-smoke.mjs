@@ -32,9 +32,8 @@ const STRICT = envText('PROD_SMOKE_STRICT', 'true').toLowerCase() !== 'false';
 const TIMEOUT_MS = envNumber('PROD_SMOKE_TIMEOUT_MS', 15_000);
 const RETRIES = envNumber('PROD_SMOKE_RETRIES', 2);
 
-// The portal handlers content-negotiate via `wantsHtml()` (api/_lib/site.ts):
-// without an HTML Accept header they return JSON. A check asserting text/html
-// must therefore ask for it, or it fails against a perfectly healthy portal.
+// The portal handlers content-negotiate via `wantsHtml()` (api/_lib/site.ts) and
+// default to HTML. These checks still ask for it, the way a browser does.
 const HTML_ACCEPT = 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8';
 
 const checks = [
