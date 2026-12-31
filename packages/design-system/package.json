@@ -1,7 +1,7 @@
 {
   "name": "@nikolayvalev/design-system",
   "version": "3.2.1",
-  "description": "Many brands, one codebase: a React component library with 13 visual identities, each in light and dark.",
+  "description": "Many brands, one codebase: a React component library with 14 visual identities, each in light and dark.",
   "type": "module",
   "bin": {
     "design-system": "./dist/cli/init.js"

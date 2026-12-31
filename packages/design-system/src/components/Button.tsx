@@ -25,12 +25,11 @@ const baseClasses = [
   "[font-family:var(--vde-font-body)]",
   "[letter-spacing:var(--vde-letter-spacing-normal)]",
   "[line-height:var(--vde-line-height-ui)]",
-  "transition-[background-color,border-color,color,box-shadow,transform,filter]",
+  "transition-[background-color,border-color,color,box-shadow,transform,translate,filter]",
   "[transition-duration:var(--vde-motion-duration-fast)]",
   "[transition-timing-function:var(--vde-motion-easing-standard)]",
   "focus-visible:[outline:2px_solid_var(--vde-color-ring)]",
   "focus-visible:[outline-offset:2px]",
-  "active:translate-y-px",
   // On touch, an invisible layer makes the tap area at least 44px in each direction.
   "[@media(pointer:coarse)]:after:absolute",
   "[@media(pointer:coarse)]:after:left-1/2",
@@ -45,32 +44,52 @@ const baseClasses = [
   "disabled:cursor-not-allowed",
 ];
 
+/*
+ * How a filled button is drawn and how it moves. Every value is a token, and
+ * the defaults are a borderless fill that drops 1px when pressed. A vision that
+ * wants an outlined button on a hard shadow, pressed down onto it, sets the
+ * tokens (see `workbench` in vde-core/css.ts).
+ */
+const movementClasses = [
+  "hover:[translate:var(--vde-control-hover-translate)]",
+  "active:[translate:var(--vde-control-press-translate)]",
+];
+
+const filledClasses = [
+  "[border-color:var(--vde-control-edge)]",
+  "[box-shadow:var(--vde-control-shadow)]",
+  "hover:[box-shadow:var(--vde-control-shadow-hover)]",
+  "active:[box-shadow:var(--vde-control-shadow-press)]",
+  ...movementClasses,
+];
+
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   default: [
     "bg-[var(--vde-color-accent)]",
     "text-[var(--vde-color-accent-foreground)]",
-    "border-transparent",
-    "[box-shadow:var(--vde-shadow-ambient)]",
+    ...filledClasses,
     "hover:[background:color-mix(in_oklab,var(--vde-color-accent)_88%,var(--vde-color-foreground))]",
   ].join(" "),
   secondary: [
     "bg-[var(--vde-color-secondary)]",
     "text-[var(--vde-color-secondary-foreground)]",
-    "border-transparent",
-    "[box-shadow:var(--vde-shadow-ambient)]",
+    ...filledClasses,
     "hover:[background:color-mix(in_oklab,var(--vde-color-secondary)_88%,var(--vde-color-foreground))]",
   ].join(" "),
   destructive: [
     "bg-[var(--vde-color-danger)]",
     "text-[var(--vde-color-danger-foreground)]",
-    "border-transparent",
-    "[box-shadow:var(--vde-shadow-ambient)]",
+    ...filledClasses,
     "hover:[background:color-mix(in_oklab,var(--vde-color-danger)_88%,var(--vde-color-foreground))]",
   ].join(" "),
   outline: [
-    "bg-transparent",
+    "[background:var(--vde-control-outline-background)]",
     "text-[var(--vde-color-foreground)]",
     "[border-color:var(--vde-color-border)]",
+    "[box-shadow:var(--vde-control-outline-shadow)]",
+    "hover:[box-shadow:var(--vde-control-outline-shadow-hover)]",
+    "active:[box-shadow:none]",
+    ...movementClasses,
     "hover:[background:var(--vde-color-muted)]",
   ].join(" "),
   ghost: [
@@ -78,6 +97,7 @@ const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
     "text-[var(--vde-color-foreground)]",
     "border-transparent",
     "hover:[background:var(--vde-color-muted)]",
+    "active:translate-y-px",
   ].join(" "),
 };
 

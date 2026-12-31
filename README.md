@@ -1,12 +1,12 @@
 # Design System
 
-**Many brands, one codebase.** A React component library with 13 complete visual identities. Switch the identity and the type, shape, depth, motion and color all change. Your markup doesn't.
+**Many brands, one codebase.** A React component library with 14 complete visual identities. Switch the identity and the type, shape, depth, motion and color all change. Your markup doesn't.
 
 [![npm](https://img.shields.io/npm/v/@nikolayvalev/design-system)](https://www.npmjs.com/package/@nikolayvalev/design-system)
 [![CI](https://github.com/NikolayValev/design-system/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NikolayValev/design-system/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[![One reading app screen switching through all 13 visions](docs/media/visions.gif)](https://designsystem.nikolayvalev.com/playground)
+[![One reading app screen switching through all 14 visions](docs/media/visions.gif)](https://designsystem.nikolayvalev.com/playground)
 
 **[Try the playground](https://designsystem.nikolayvalev.com/playground)** · [Live site](https://designsystem.nikolayvalev.com/) · [Storybook](https://designsystem.nikolayvalev.com/storybook) · [Get started](https://designsystem.nikolayvalev.com/engineers) · [Make your own vision](docs/MAKE_YOUR_OWN_VISION.md)
 
@@ -18,11 +18,11 @@ npx shadcn@latest add https://designsystem.nikolayvalev.com/r/dialog.json
 
 Or connect an AI agent to the hosted MCP server at `https://designsystem.nikolayvalev.com/mcp` and ask it to install one. [Quick Start](#quick-start) has the full setup.
 
-## 13 visions, each in light and dark
+## 14 visions, each in light and dark
 
 A _vision_ is one theme object. Components read its CSS variables and never check which vision is active, so every screen below comes from the same code.
 
-[![All 13 visions, each shown half in light mode and half in dark](docs/media/visions-grid.jpg)](docs/visions/README.md)
+[![All 14 visions, each shown half in light mode and half in dark](docs/media/visions-grid.jpg)](docs/visions/README.md)
 
 **Want to add one?** Copy the [template](packages/design-system/templates/vision.template.ts), change the values, and run the same checks the built-in visions go through. The [guide](docs/MAKE_YOUR_OWN_VISION.md) covers each step, and you can [propose a vision](https://github.com/NikolayValev/design-system/issues/new?template=new-vision.yml) to ship it with the package.
 
@@ -110,7 +110,7 @@ Item names are the component names in kebab case (`dropdown-menu`, `radio-group`
 npx @nikolayvalev/design-system@latest init
 ```
 
-The CLI offers an arrow-key selector (`themes`, `components`, `pages`) in TTY terminals; selecting `themes` opens a vision picker with color swatches and vibe descriptions for all 13 visions. You can also run it non-interactively:
+The CLI offers an arrow-key selector (`themes`, `components`, `pages`) in TTY terminals; selecting `themes` opens a vision picker with color swatches and vibe descriptions for all 14 visions. You can also run it non-interactively:
 
 ```bash
 npx @nikolayvalev/design-system@latest init --modules themes,components --vision editorial
@@ -155,12 +155,12 @@ The package builds one module per source file and marks only its CSS as having s
 
 | Import                                             | gzipped |
 | -------------------------------------------------- | ------- |
-| `Button`                                           | 1.0 kB  |
-| `VisionProvider` and the registry (all 13 visions) | 12.0 kB |
+| `Button`                                           | 1.2 kB  |
+| `VisionProvider` and the registry (all 14 visions) | 12.8 kB |
 | `Dialog` (with Radix)                              | 18.1 kB |
 | `Field`, `Input` and `Select`                      | 35.7 kB |
-| Everything                                         | 79.0 kB |
-| One vision's CSS                                   | 4.2 kB  |
+| Everything                                         | 86.6 kB |
+| One vision's CSS                                   | 4.5 kB  |
 
 Run `pnpm --filter @nikolayvalev/design-system size` to measure, and `size:update` to reset the budgets when growth is deliberate.
 
@@ -186,7 +186,7 @@ cannot drift from it.
 ```
 packages/design-system/src/
 |-- vde-core/            # The contract: VisionTheme types, schema, CSS emitter, VisionProvider
-|-- vde-themes/          # The values: one file per vision (13 visions across 5 families)
+|-- vde-themes/          # The values: one file per vision (14 visions across 5 families)
 |-- components/          # Token-driven primitives and atmosphere components
 |-- charts/              # AreaChart, BarChart, LineChart, Donut
 |-- sections/            # Section templates
@@ -204,7 +204,7 @@ Colors, spacing, typography, radii defined as semantic tokens using **OKLCH colo
 
 ### DTCG token export
 
-Every vision is also exported in the [Design Tokens Community Group format](https://www.designtokens.org/tr/2025.10/format/) (2025.10), one file per vision and mode, for Tokens Studio, Style Dictionary, Terrazzo or Figma. All 26 files share the same token names, so a tool switches vision or mode by swapping the file. Colours keep their OKLCH values and carry a hex fallback.
+Every vision is also exported in the [Design Tokens Community Group format](https://www.designtokens.org/tr/2025.10/format/) (2025.10), one file per vision and mode, for Tokens Studio, Style Dictionary, Terrazzo or Figma. All 28 files share the same token names, so a tool switches vision or mode by swapping the file. Colours keep their OKLCH values and carry a hex fallback.
 
 - Download them from [designsystem.nikolayvalev.com/tokens](https://designsystem.nikolayvalev.com/tokens).
 - Or take them from the package: `@nikolayvalev/design-system/tokens/zen.light.tokens.json`.
@@ -214,7 +214,7 @@ A test parses every file with Terrazzo's validator, so a token that doesn't matc
 
 ### Vision Themes
 
-13 curated visions across five families. Import the vision's tokens and its faces, then wrap the tree in `VisionProvider`:
+14 curated visions across five families. Import the vision's tokens and its faces, then wrap the tree in `VisionProvider`:
 
 ```tsx
 import "@nikolayvalev/design-system/styles/synthwave.css";
@@ -313,11 +313,11 @@ All components read from CSS variables and update through `VisionProvider`/`useV
 
 ## Vision Registry
 
-The registry ships **13 curated visions** across five families — each with a full record in [docs/visions/](docs/visions/):
+The registry ships **14 curated visions** across five families — each with a full record in [docs/visions/](docs/visions/):
 
 - **Editorial & Print** — `editorial`, `quiet_workshop`, `museum`
 - **Minimal & Structured** — `swiss_international`, `zen`, `clay_soft`
-- **Technical & Utility** — `terminal`, `brutalist`
+- **Technical & Utility** — `terminal`, `brutalist`, `workbench`
 - **Atmospheric & Luminous** — `immersive`, `synthwave`, `noir`
 - **Expressive & Statement** — `solarpunk`, `y2k_chrome`
 
@@ -394,7 +394,7 @@ import tokens from "@nikolayvalev/design-system/tokens/zen.light.tokens.json" wi
 
 // Styles — import exactly one per-vision CSS file per app
 import "@nikolayvalev/design-system/styles/editorial.css";
-// or: quiet_workshop | museum | swiss_international | zen | clay_soft | terminal | brutalist
+// or: quiet_workshop | museum | swiss_international | zen | clay_soft | terminal | brutalist | workbench
 //     immersive | synthwave | noir | solarpunk | y2k_chrome
 
 // Components - source-installed in your app/repo via MCP get_component_bundle

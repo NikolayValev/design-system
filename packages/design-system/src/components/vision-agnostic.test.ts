@@ -47,7 +47,12 @@ describe("the tokens that replaced those branches", () => {
   });
 
   it("keep each vision's old behavior", () => {
-    const solidStage = ["museum", "brutalist", "swiss_international"];
+    const solidStage = [
+      "museum",
+      "brutalist",
+      "swiss_international",
+      "workbench",
+    ];
     const nexus = ["immersive", "solarpunk", "y2k_chrome", "clay_soft"];
 
     for (const [id, vars] of Object.entries(byId)) {
@@ -72,5 +77,49 @@ describe("the tokens that replaced those branches", () => {
     );
     expect(byId.brutalist["--vde-nav-orb-bounce-duration"]).toBe("0ms");
     expect(byId.museum["--vde-nav-orb-bounce-easing"]).toBe("linear");
+  });
+});
+
+/*
+ * The control, heading and label tokens replaced classes the components had
+ * hard-coded. Every vision that existed before them must resolve to exactly
+ * those old values, since a visual change to an existing component is breaking.
+ */
+describe("the control, heading and label tokens", () => {
+  const unchanged = {
+    "--vde-control-edge": "transparent",
+    "--vde-control-shadow": "var(--vde-shadow-ambient)",
+    "--vde-control-shadow-hover": "var(--vde-control-shadow)",
+    "--vde-control-shadow-press": "var(--vde-control-shadow)",
+    "--vde-control-outline-background": "transparent",
+    "--vde-control-outline-shadow": "none",
+    "--vde-control-outline-shadow-hover": "var(--vde-control-outline-shadow)",
+    "--vde-control-hover-translate": "none",
+    "--vde-control-press-translate": "0 1px",
+    "--vde-control-marker": "var(--vde-color-accent)",
+    "--vde-control-marker-size": "0.125rem",
+    "--vde-switch-track": "var(--vde-color-border)",
+    "--vde-switch-thumb": "var(--vde-color-background)",
+    "--vde-switch-thumb-checked": "var(--vde-color-background)",
+    "--vde-switch-thumb-shadow": "var(--vde-shadow-ambient)",
+    "--vde-link-card-shadow": "var(--vde-shadow-ambient)",
+    "--vde-heading-transform": "none",
+    "--vde-heading-synthesis": "weight",
+    "--vde-label-transform": "none",
+  };
+
+  it.each(
+    visionThemes
+      .filter((vision) => vision.id !== "workbench")
+      .map((vision) => [vision.id, vision] as const),
+  )("leave %s as it was", (_id, vision) => {
+    expect(visionToCSSVariables(vision)).toMatchObject(unchanged);
+  });
+
+  it("have the same defaults in global.css, for a page with no vision", async () => {
+    const css = await readFile(path.join(here, "../styles/global.css"), "utf8");
+    for (const [name, value] of Object.entries(unchanged)) {
+      expect(css).toContain(`${name}: ${value};`);
+    }
   });
 });

@@ -33,8 +33,8 @@ const SECONDS_PER_VISION = 1.3;
 // The animation alternates light and dark, and puts unlike visions side by side.
 const DARK = new Set(['synthwave', 'noir', 'terminal', 'immersive', 'museum']);
 const ORDER = [
-  'quiet_workshop', 'synthwave', 'brutalist', 'solarpunk', 'noir', 'clay_soft', 'terminal',
-  'editorial', 'immersive', 'y2k_chrome', 'museum', 'swiss_international', 'zen',
+  'quiet_workshop', 'synthwave', 'workbench', 'noir', 'clay_soft', 'terminal', 'solarpunk',
+  'brutalist', 'immersive', 'editorial', 'y2k_chrome', 'swiss_international', 'museum', 'zen',
 ];
 // The link preview cuts one screen into these bands.
 const BANDS = [

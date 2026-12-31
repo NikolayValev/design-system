@@ -7,7 +7,7 @@ library without touching a component.
 
 The system lets a vision look like almost anything. What it doesn't let a
 vision do is trade away legibility. Those limits are the floors, and the same
-check that guards the 13 built-in visions will check yours.
+check that guards the 14 built-in visions will check yours.
 
 ## 1. Start from the template
 

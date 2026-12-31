@@ -1,12 +1,12 @@
 # @nikolayvalev/design-system
 
-**Many brands, one codebase.** A React component library with 13 complete visual identities, each in light and dark.
+**Many brands, one codebase.** A React component library with 14 complete visual identities, each in light and dark.
 
-[![One reading app screen switching through all 13 visions](https://raw.githubusercontent.com/NikolayValev/design-system/main/docs/media/visions.gif)](https://designsystem.nikolayvalev.com/playground)
+[![One reading app screen switching through all 14 visions](https://raw.githubusercontent.com/NikolayValev/design-system/main/docs/media/visions.gif)](https://designsystem.nikolayvalev.com/playground)
 
 [Try the playground](https://designsystem.nikolayvalev.com/playground)
 
-The core carries no look of its own. The identity lives in 13 named _visions_, each with a hand-tuned light and dark palette in OKLCH, its own type, shape, depth and motion, and self-hosted fonts. Components read `--vde-*` CSS variables and never branch on the active vision, so the same markup renders correctly in all of them.
+The core carries no look of its own. The identity lives in 14 named _visions_, each with a hand-tuned light and dark palette in OKLCH, its own type, shape, depth and motion, and self-hosted fonts. Components read `--vde-*` CSS variables and never branch on the active vision, so the same markup renders correctly in all of them.
 
 Every vision is held to the same floor:
 
@@ -70,7 +70,7 @@ Start from the [vision template](https://github.com/NikolayValev/design-system/b
 | ---------------------- | ----------------------------------------- |
 | Editorial & Print      | `editorial`, `quiet_workshop`, `museum`   |
 | Minimal & Structured   | `swiss_international`, `zen`, `clay_soft` |
-| Technical & Utility    | `terminal`, `brutalist`                   |
+| Technical & Utility    | `terminal`, `brutalist`, `workbench`      |
 | Atmospheric & Luminous | `immersive`, `synthwave`, `noir`          |
 | Expressive & Statement | `solarpunk`, `y2k_chrome`                 |
 

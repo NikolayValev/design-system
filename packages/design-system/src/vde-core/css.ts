@@ -120,6 +120,30 @@ const baseAtmosphericVariables: Record<string, string> = {
   // Which AtmosphereProvider layer shows when `mode="auto"`: 1 shows, 0 hides.
   "--vde-atmosphere-archive-layer": "1",
   "--vde-atmosphere-nexus-layer": "0",
+  /*
+   * How controls, headings and labels are drawn. The defaults are what the
+   * components did before these were tokens, so a vision only sets the ones it
+   * wants to change.
+   */
+  "--vde-control-edge": "transparent",
+  "--vde-control-shadow": "var(--vde-shadow-ambient)",
+  "--vde-control-shadow-hover": "var(--vde-control-shadow)",
+  "--vde-control-shadow-press": "var(--vde-control-shadow)",
+  "--vde-control-outline-background": "transparent",
+  "--vde-control-outline-shadow": "none",
+  "--vde-control-outline-shadow-hover": "var(--vde-control-outline-shadow)",
+  "--vde-control-hover-translate": "none",
+  "--vde-control-press-translate": "0 1px",
+  "--vde-control-marker": "var(--vde-color-accent)",
+  "--vde-control-marker-size": "0.125rem",
+  "--vde-switch-track": "var(--vde-color-border)",
+  "--vde-switch-thumb": "var(--vde-color-background)",
+  "--vde-switch-thumb-checked": "var(--vde-color-background)",
+  "--vde-switch-thumb-shadow": "var(--vde-shadow-ambient)",
+  "--vde-link-card-shadow": "var(--vde-shadow-ambient)",
+  "--vde-heading-transform": "none",
+  "--vde-heading-synthesis": "weight",
+  "--vde-label-transform": "none",
 };
 
 const atmosphericOverridesByVision: Record<string, Record<string, string>> = {
@@ -190,6 +214,40 @@ const atmosphericOverridesByVision: Record<string, Record<string, string>> = {
     "--vde-gallery-offset-shadow": "none",
     "--vde-atmosphere-archive-opacity": "0.32",
     "--vde-atmosphere-noise-opacity": "0.01",
+  },
+  workbench: {
+    // Outlined blocks on a hard ink shadow. A button lifts 1px on hover and
+    // presses down onto its shadow; nothing else moves.
+    "--vde-control-edge": "var(--vde-color-border)",
+    "--vde-control-shadow": "3px 3px 0 0 var(--vde-color-border)",
+    "--vde-control-shadow-hover": "4px 4px 0 0 var(--vde-color-border)",
+    "--vde-control-shadow-press": "none",
+    "--vde-control-outline-background": "var(--vde-color-surface)",
+    "--vde-control-outline-shadow": "3px 3px 0 0 var(--vde-color-border)",
+    "--vde-control-outline-shadow-hover": "4px 4px 0 0 var(--vde-color-border)",
+    "--vde-control-hover-translate": "-1px -1px",
+    "--vde-control-press-translate": "3px 3px",
+    // Yellow on paper is under 3:1, so marks that have to be seen are ink.
+    // The selected tab's is thick enough to stand off the rule under the tabs.
+    "--vde-control-marker": "var(--vde-color-foreground)",
+    "--vde-control-marker-size": "0.375rem",
+    "--vde-switch-track": "var(--vde-color-surface)",
+    "--vde-switch-thumb": "var(--vde-color-foreground)",
+    "--vde-switch-thumb-checked": "var(--vde-color-accent-foreground)",
+    "--vde-switch-thumb-shadow": "none",
+    "--vde-link-card-shadow": "none",
+    // Archivo Black has one weight, so a semibold heading must not fake another.
+    "--vde-heading-synthesis": "none",
+    "--vde-heading-transform": "uppercase",
+    "--vde-label-transform": "uppercase",
+    "--vde-editorial-massive-size": "clamp(2rem, 7.5vw, 5.5rem)",
+    "--vde-editorial-text-transform": "uppercase",
+    "--vde-editorial-weight": "400",
+    "--vde-gallery-adaptive-background": "var(--vde-gallery-material-background)",
+    "--vde-nav-orb-open-scale": "1",
+    "--vde-atmosphere-archive-opacity": "0",
+    "--vde-atmosphere-noise-opacity": "0",
+    "--vde-atmosphere-nexus-opacity": "0",
   },
   solarpunk: {
     "--vde-atmosphere-archive-layer": "0",

@@ -195,6 +195,7 @@ export const DialogTitle = React.forwardRef<
       "m-0",
       "font-semibold",
       "[font-family:var(--vde-font-display)]",
+      "[font-synthesis-weight:var(--vde-heading-synthesis)]",
       "[font-size:var(--vde-font-size-title)]",
       "[line-height:var(--vde-line-height-tight)]",
       "[letter-spacing:var(--vde-letter-spacing-tight)]",

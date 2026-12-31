@@ -170,7 +170,7 @@ function emToken(value: string): DTCGToken {
   );
 }
 
-/** Splits a CSS colour (rgba or hsl with alpha) into a DTCG sRGB colour value. */
+/** Splits a CSS colour (oklch, or rgba or hsl with alpha) into a DTCG colour value. */
 function cssColorValue(value: string): Record<string, unknown> | null {
   const rgba =
     /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(
@@ -197,6 +197,9 @@ function cssColorValue(value: string): Record<string, unknown> | null {
       alpha: hsl[4] === undefined ? 1 : Number(hsl[4]),
     };
   }
+  if (/^oklch\(/.test(value)) {
+    return colorToken(value).$value as Record<string, unknown>;
+  }
   return null;
 }
 
@@ -206,7 +209,7 @@ function shadowToken(value: string): DTCGToken | null {
   const parsed = layers.map((layer) => {
     const inset = /^inset\s+/.test(layer);
     const body = layer.replace(/^inset\s+/, "");
-    const colorStart = body.search(/(rgba?|hsl)\(/);
+    const colorStart = body.search(/(rgba?|hsl|oklch)\(/);
     if (colorStart === -1) return null;
     const color = cssColorValue(body.slice(colorStart).trim());
     const lengths = body
@@ -260,6 +263,20 @@ function gradientToken(value: string): DTCGToken | null {
   };
 }
 
+/**
+ * A shadow may take its colour from the palette, such as
+ * `var(--vde-color-border)`, so that it changes with the mode. DTCG files have
+ * no CSS variables, so the reference becomes that mode's colour.
+ */
+function resolveColorVariables(css: string, colors: VisionColors): string {
+  return css.replace(/var\(--vde-color-([a-z0-9-]+)\)/g, (match, name) => {
+    const key = (Object.keys(COLOR_NAMES) as Array<keyof VisionColors>).find(
+      (slot) => COLOR_NAMES[slot] === name,
+    );
+    return key ? colors[key] : match;
+  });
+}
+
 function colorGroup(colors: VisionColors): DTCGGroup {
   const group: DTCGGroup = {};
   for (const key of Object.keys(COLOR_NAMES) as Array<keyof VisionColors>) {
@@ -292,7 +309,7 @@ export function visionToDTCG(
     ["hard", light.hardOffset],
     ["neon", light.neonGlow],
   ] as const) {
-    const token = shadowToken(css);
+    const token = shadowToken(resolveColorVariables(css, vision.colors[mode]));
     if (token) shadow[name] = token;
   }
 

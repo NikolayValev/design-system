@@ -194,6 +194,10 @@ const preview: Preview = {
             "Tooltip and Toast",
             "Layout",
             "Tabs and Accordion",
+            "Link Card and List",
+            "Filter Group",
+            "Image Gallery",
+            "Fact List",
           ],
           "Showcase",
           [
@@ -202,6 +206,7 @@ const preview: Preview = {
             "MediaFrame",
             "GalleryStage",
             "AtmosphereProvider",
+            "Reading lists",
             "Sections",
             "Pages",
           ],
