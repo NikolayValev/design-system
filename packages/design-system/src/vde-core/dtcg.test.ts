@@ -97,6 +97,19 @@ describe("visionToDTCG", () => {
     expect((surface.$value as unknown[]).length).toBe(5);
   });
 
+  it("gives a shadow drawn in a palette colour that mode's colour", () => {
+    const theme = visionThemes.find((vision) => vision.id === "workbench")!;
+    for (const mode of ["light", "dark"] as const) {
+      const doc = visionToDTCG(theme, mode);
+      const shadow = token(doc, "shadow.ambient").$value as {
+        color: unknown;
+        offsetX: { value: number };
+      };
+      expect(shadow.color).toEqual(token(doc, "color.border").$value);
+      expect(shadow.offsetX.value).toBe(5);
+    }
+  });
+
   it("reads shadows, easing and durations into their DTCG types", () => {
     const brutalist = visionThemes.find((vision) => vision.id === "brutalist")!;
     const doc = visionToDTCG(brutalist, "light");

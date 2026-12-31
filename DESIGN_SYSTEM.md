@@ -39,7 +39,7 @@ These are not review conventions. Each one fails a build:
 | `design-system/no-raw-design-values`               | Raw hex, raw `rgba()`, off-scale sizes, `text-xs` (12px, below the interactive floor)                                                                                                      |
 | `design-system/no-inline-styles`                   | `style={{ ... }}` outside the narrow, justified exemptions                                                                                                                                 |
 | `design-system/no-local-component`, `no-local-css` | Forking a core component, or a local stylesheet where a token exists                                                                                                                       |
-| `pnpm validate`                                    | WCAG AA contrast on seven pairs across all 13 visions in both modes, body line-height, crushed tracking, the radius scale, border-plus-shadow redundancy, overshoot on the standard easing |
+| `pnpm validate`                                    | WCAG AA contrast on seven pairs across all 14 visions in both modes, body line-height, crushed tracking, the radius scale, border-plus-shadow redundancy, overshoot on the standard easing |
 | `pnpm test:stories`                                | axe, per story                                                                                                                                                                             |
 | `pnpm validate:mcp-bundles`                        | An install bundle that references a file the deploy does not ship                                                                                                                          |
 | `pnpm test:visual`                                 | Unintended visual change                                                                                                                                                                   |
@@ -49,7 +49,7 @@ idiom and is explicitly allowed. A raw value is not.
 
 Two things are advisory rather than blocking, deliberately: the impeccable
 detector (it reports one documented divergence and colour notes inherent to a
-13-vision catalog) and `pnpm format:check` (the repo predates it).
+14-vision catalog) and `pnpm format:check` (the repo predates it).
 
 ---
 

@@ -206,7 +206,7 @@ two steps wire it up:
 
 2. **Load a vision's tokens.** Import one vision stylesheet for the `--vde-*` / `--chart-*`
    custom properties (available visions: `editorial`, `noir`, `swiss_international`, `zen`,
-   `brutalist`, `clay_soft`, `immersive`, `museum`, `solarpunk`, `synthwave`, `terminal`,
+   `brutalist`, `clay_soft`, `immersive`, `museum`, `solarpunk`, `synthwave`, `terminal`, `workbench`,
    `y2k_chrome`):
 
    ```ts

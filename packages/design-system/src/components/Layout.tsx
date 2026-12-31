@@ -33,7 +33,7 @@ export const Layout = React.forwardRef<HTMLDivElement, LayoutProps>(
         <AestheticOrnaments />
         <div className="relative z-10">
           {heading ? (
-            <h2 className="[margin-bottom:var(--vde-space-md)] [font-family:var(--vde-font-display)] [line-height:var(--vde-line-height-tight)] [letter-spacing:var(--vde-letter-spacing-tight)] [font-size:var(--vde-font-size-title)]">
+            <h2 className="[margin-bottom:var(--vde-space-md)] [font-family:var(--vde-font-display)] [text-transform:var(--vde-heading-transform)] [font-synthesis-weight:var(--vde-heading-synthesis)] [line-height:var(--vde-line-height-tight)] [letter-spacing:var(--vde-letter-spacing-tight)] [font-size:var(--vde-font-size-title)]">
               {heading}
             </h2>
           ) : null}

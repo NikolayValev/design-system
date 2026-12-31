@@ -70,6 +70,7 @@ export const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
       "font-semibold",
       "[font-size:var(--vde-font-size-title)]",
       "[font-family:var(--vde-font-display)]",
+      "[font-synthesis-weight:var(--vde-heading-synthesis)]",
       "[line-height:var(--vde-line-height-tight)]",
       "[letter-spacing:var(--vde-letter-spacing-tight)]",
       className,

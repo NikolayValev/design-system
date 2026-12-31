@@ -234,7 +234,7 @@ const triggerClasses = [
 const indicatorClasses = [
   "pointer-events-none",
   "absolute",
-  "[background:var(--vde-color-accent)]",
+  "[background:var(--vde-control-marker)]",
   "[border-radius:var(--vde-radius-pill)]",
 ].join(" ");
 
@@ -298,8 +298,8 @@ export const TabsTrigger = React.forwardRef<
             className={[
               indicatorClasses,
               orientation === "vertical"
-                ? "-right-[calc(0.5rem+var(--vde-border-width))] top-1 bottom-1 w-0.5"
-                : "-bottom-[var(--vde-border-width)] left-2 right-2 h-0.5",
+                ? "-right-[calc(0.5rem+var(--vde-border-width))] top-1 bottom-1 w-[var(--vde-control-marker-size)]"
+                : "-bottom-[var(--vde-border-width)] left-2 right-2 h-[var(--vde-control-marker-size)]",
             ].join(" ")}
           />
         ) : null}

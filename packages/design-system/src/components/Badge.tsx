@@ -28,13 +28,13 @@ const baseClasses = [
 
 const variantClasses: Record<NonNullable<BadgeProps["variant"]>, string> = {
   default:
-    "bg-[var(--vde-color-accent)] text-[var(--vde-color-accent-foreground)] border-transparent",
+    "bg-[var(--vde-color-accent)] text-[var(--vde-color-accent-foreground)] [border-color:var(--vde-control-edge)]",
   secondary:
-    "bg-[var(--vde-color-secondary)] text-[var(--vde-color-secondary-foreground)] border-transparent",
+    "bg-[var(--vde-color-secondary)] text-[var(--vde-color-secondary-foreground)] [border-color:var(--vde-control-edge)]",
   outline:
     "bg-transparent text-[var(--vde-color-foreground)] [border-color:var(--vde-color-border)]",
   destructive:
-    "bg-[var(--vde-color-danger)] text-[var(--vde-color-danger-foreground)] border-transparent",
+    "bg-[var(--vde-color-danger)] text-[var(--vde-color-danger-foreground)] [border-color:var(--vde-control-edge)]",
 };
 
 /**

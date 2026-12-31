@@ -54,13 +54,13 @@ export const SectionShell = React.forwardRef<HTMLElement, SectionShellProps>(
       <section ref={ref} className={classes} {...props}>
         <div className={innerClasses}>
           {eyebrow ? (
-            <p className="[font-size:var(--vde-font-size-caption)] [letter-spacing:var(--vde-letter-spacing-wide)] [line-height:var(--vde-line-height-ui)] [color:var(--vde-color-muted-foreground)] [font-family:var(--vde-font-mono)]">
+            <p className="[font-size:var(--vde-font-size-caption)] [letter-spacing:var(--vde-letter-spacing-wide)] [line-height:var(--vde-line-height-ui)] [color:var(--vde-color-muted-foreground)] [font-family:var(--vde-font-mono)] [text-transform:var(--vde-label-transform)]">
               {eyebrow}
             </p>
           ) : null}
 
           {heading ? (
-            <h2 className="font-semibold [font-size:var(--vde-font-size-headline)] [font-family:var(--vde-font-display)] [line-height:var(--vde-line-height-tight)] [letter-spacing:var(--vde-letter-spacing-tight)]">
+            <h2 className="font-semibold [font-size:var(--vde-font-size-headline)] [font-family:var(--vde-font-display)] [text-transform:var(--vde-heading-transform)] [font-synthesis-weight:var(--vde-heading-synthesis)] [line-height:var(--vde-line-height-tight)] [letter-spacing:var(--vde-letter-spacing-tight)]">
               {heading}
             </h2>
           ) : null}

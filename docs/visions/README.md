@@ -5,7 +5,7 @@
 
 # Visions
 
-13 visions across 5 families. Each ships a hand-tuned light
+14 visions across 5 families. Each ships a hand-tuned light
 and dark palette and self-hosted faces, and each is held to the same floors — see
 [DESIGN.md](../../DESIGN.md) for the rules that apply to all of them.
 
@@ -31,6 +31,7 @@ Hard edges, monospace rhythm, and high information density for tools and console
 
 - [Terminal](terminal.md) — Command-line certainty rendered as UI.
 - [Brutalist](brutalist.md) — Function first — structure over decoration.
+- [Workbench](workbench.md) — Black ink on paper, with one yellow to point with.
 
 ## Atmospheric & Luminous
 

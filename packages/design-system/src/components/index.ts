@@ -157,6 +157,27 @@ export type {
   AccordionContentProps,
 } from './Accordion';
 
+// Lists, galleries and facts: the pieces of an index page and the page behind it.
+export { FilterGroup } from './FilterGroup';
+export type { FilterGroupProps, FilterOption } from './FilterGroup';
+
+export { useQueryParam } from './use-query-param';
+
+export { LinkCard } from './LinkCard';
+export type { LinkCardProps } from './LinkCard';
+
+export { LinkList, LinkListItem } from './LinkList';
+export type { LinkListProps, LinkListItemProps } from './LinkList';
+
+export { ImageGallery } from './ImageGallery';
+export type { ImageGalleryProps, ImageGalleryLabels, GalleryImage } from './ImageGallery';
+
+export { MotionSafeImage } from './MotionSafeImage';
+export type { MotionSafeImageProps } from './MotionSafeImage';
+
+export { FactList } from './FactList';
+export type { FactListProps, Fact } from './FactList';
+
 // ---------------------------------------------------------------------------
 // Expressive / showcase components — atmospheric, theme-driven set used to
 // demonstrate the system's range. Separated from the core primitives above.

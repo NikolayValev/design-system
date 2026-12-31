@@ -1,6 +1,6 @@
 ---
 name: Visionary Design Engine
-description: A neutral core that carries a floor, and 13 named visions that carry the identity.
+description: A neutral core that carries a floor, and 14 named visions that carry the identity.
 colors:
   background: "oklch(0.992 0.004 75)"
   foreground: "oklch(0.21 0.012 55)"
@@ -117,7 +117,7 @@ components:
 
 ## Overview
 
-This system does not have a look. It has a **contract** and a **floor**, and then it has 13 named visions that each have a look of their own.
+This system does not have a look. It has a **contract** and a **floor**, and then it has 14 named visions that each have a look of their own.
 
 That is the whole thesis, and `ARCHITECTURE.md` has stated it from the beginning: _shared vibe, not identical appearance_. Products built on this should feel related without being forced into one house style, and should be able to diverge visually without fighting the system. A vision can be Swiss and square, or neon and floating, or a warm unbleached workshop, and the same `Card` renders correctly in all three without a single per-theme branch inside it.
 
@@ -205,7 +205,7 @@ Three shadow tokens: `--vde-shadow-hard` (offset, no blur), `--vde-shadow-neon` 
 **The One Device Rule.** A hairline border and a wide drop shadow both drawing the same edge is redundant, and every surface component in this library used to apply both unconditionally. Each vision now commits to one:
 
 - **Float** — the shadow defines the edge, so `borderWeight` is `0px`. Used by `immersive` and `synthwave`, where depth is the thesis.
-- **Seam** — the hairline defines the edge, so the ambient shadow is tightened to a true seam (6px blur or less). Used by the other eleven.
+- **Seam** — the hairline defines the edge, so the ambient shadow is tightened to a true seam (6px blur or less). Used by the other twelve.
 
 `swiss_international` picks neither and has no shadow at all, which is also a commitment. The validator fails any vision that has both a border and an ambient blur above 12px.
 
@@ -235,7 +235,30 @@ Every component reads `--vde-*` and branches on nothing. Four of them did branch
 - **SectionShell** — `eyebrow`, then `heading`, then `description`. The eyebrow is **opt-in**: it used to render at 12px uppercase whenever present, and every section and page template supplied a default string, so the library shipped a small all-caps label above every heading.
 - **FeatureTile** — the icon sits inline with its heading, not in a bordered tile stacked above it.
 - **NavigationOrb** — `focus-visible` on the trigger and every item, `inert` when closed, Escape to close, focus restored to the trigger.
+- **LinkCard**, **LinkList** — one real link stretched over the whole card or row, so there is one tab stop and one name to read out. An `action` sits above it and stays a control of its own. List rows share columns through subgrid, and stack by the width of the list, not of the screen.
+- **FilterGroup** — `aria-pressed` buttons, one always on. Keep the choice in the URL with `useQueryParam`.
+- **ImageGallery** — cropped thumbnails that open whole in a full-screen viewer. Its buttons stay in one place however the images differ.
+- **FactList** — a `dl` whose labels share one column.
+- **MotionSafeImage** — swaps an animated image for a still under `prefers-reduced-motion`, which CSS cannot do for a GIF.
 - **Charts** — `title` is a required prop. `role="img"` with no accessible name is a defect, not a variation.
+
+### Control tokens
+
+How a control is drawn is a vision's choice, so it is a set of tokens with a quiet default. A vision that sets none of them gets a flat button with a 1px press.
+
+| Token                                                             | Default               | Drives                                                        |
+| ----------------------------------------------------------------- | --------------------- | ------------------------------------------------------------- |
+| `--vde-control-edge`                                              | `transparent`         | Edge of filled buttons, badges and switches                   |
+| `--vde-control-shadow`, `-hover`, `-press`                        | the vision's shadows  | Depth of filled buttons                                       |
+| `--vde-control-outline-background`, `-shadow`, `-shadow-hover`    | see `vde-core/css.ts` | The outline button                                            |
+| `--vde-control-hover-translate`, `-press-translate`               | `none`, `0 1px`       | How a button moves                                            |
+| `--vde-control-marker`, `-marker-size`                            | accent, `0.125rem`    | Selected tab; ticks and dots in menus                         |
+| `--vde-switch-track`, `-thumb`, `-thumb-checked`, `-thumb-shadow` | border, background    | The switch                                                    |
+| `--vde-link-card-shadow`                                          | the ambient shadow    | LinkCard at rest                                              |
+| `--vde-heading-transform`, `-heading-synthesis`                   | `none`, `weight`      | Section headings; `none` stops fake bold on a one-weight face |
+| `--vde-label-transform`                                           | `none`                | Eyebrows and small labels                                     |
+
+`workbench` sets them all. Its yellow accent is 1.4:1 on white, so nothing may depend on yellow alone: every yellow control has an ink edge, and the marker is ink.
 
 ## Motion
 
@@ -276,7 +299,7 @@ vision may express itself through motion a user cannot stop.
 ### Don't
 
 - **Don't** branch on `activeVision.id` inside a component.
-- **Don't** hardcode a fallback inside `var(--vde-x, LITERAL)`. The token already has a base value, and the literal will fire in visions that never asked for it — which is how a purple-to-cyan mesh ended up in all 13.
+- **Don't** hardcode a fallback inside `var(--vde-x, LITERAL)`. The token already has a base value, and the literal will fire in visions that never asked for it — which is how a purple-to-cyan mesh ended up in every vision there was.
 - **Don't** write a raw hex, a raw `rgba()`, `text-[13px]` or `rounded-[18px]` outside the theme files. The lint will fail the build.
 - **Don't** use `text-xs`. It is 12px, below the interactive floor; use `--vde-font-size-ui`, or `--vde-font-size-caption` for metadata nobody clicks.
 - **Don't** stack `opacity-*` on muted text to make it quieter. Opacity over an unknown backdrop produces contrast nobody measured — use `--vde-color-muted-foreground`, which has been.

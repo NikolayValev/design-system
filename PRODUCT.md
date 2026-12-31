@@ -22,7 +22,7 @@ Three audiences, and the unusual one is first because it drives the most design 
 
 The system provides infrastructure, not a house style. Projects built on it should feel related without being forced into one look, and should be able to diverge visually without fighting the system.
 
-Concretely, that means the core is deliberately identity-free and the identity lives in named, swappable visions — 13 of them, each with a hand-tuned light _and_ dark palette. `vde-core/` owns the contract and a single CSS emitter; `vde-themes/` owns the values. A consumer imports exactly one vision's CSS and gets a complete, coherent surface with no local override block.
+Concretely, that means the core is deliberately identity-free and the identity lives in named, swappable visions — 14 of them, each with a hand-tuned light _and_ dark palette. `vde-core/` owns the contract and a single CSS emitter; `vde-themes/` owns the values. A consumer imports exactly one vision's CSS and gets a complete, coherent surface with no local override block.
 
 The corollary matters as much as the rule: **because the core carries no identity, it has to carry a floor.** A system that permits any aesthetic still owes every consumer legible type, sufficient contrast, reachable focus, and motion that can be turned off. Range is the feature; the floor is what makes range safe.
 

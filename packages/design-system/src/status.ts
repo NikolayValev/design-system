@@ -56,6 +56,14 @@ export const componentStatus = {
   Toast: ready(),
   Tooltip: ready(),
 
+  // Lists, galleries and facts
+  FactList: experimental("core"),
+  FilterGroup: experimental("core"),
+  ImageGallery: experimental("core"),
+  LinkCard: experimental("core"),
+  LinkList: experimental("core"),
+  MotionSafeImage: experimental("core"),
+
   // Charts
   AreaChart: experimental(
     "chart",

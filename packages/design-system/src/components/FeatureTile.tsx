@@ -38,7 +38,7 @@ export const FeatureTile = React.forwardRef<HTMLDivElement, FeatureTileProps>(
 
     return (
       <article ref={ref} className={classes} {...props}>
-        <h3 className="flex items-center font-semibold [gap:var(--vde-space-xs)] [font-size:var(--vde-font-size-title)] [font-family:var(--vde-font-display)] [line-height:var(--vde-line-height-tight)]">
+        <h3 className="flex items-center font-semibold [gap:var(--vde-space-xs)] [font-size:var(--vde-font-size-title)] [font-family:var(--vde-font-display)] [font-synthesis-weight:var(--vde-heading-synthesis)] [line-height:var(--vde-line-height-tight)]">
           {icon ? (
             <span
               aria-hidden="true"

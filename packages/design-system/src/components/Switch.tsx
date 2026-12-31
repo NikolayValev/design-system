@@ -21,7 +21,7 @@ const trackClasses = [
   "cursor-pointer",
   "items-center",
   "border-2",
-  "border-transparent",
+  "[border-color:var(--vde-control-edge)]",
   "[border-radius:var(--vde-radius-pill)]",
   "transition-[background-color]",
   "[transition-duration:var(--vde-motion-duration-fast)]",
@@ -32,7 +32,7 @@ const trackClasses = [
   "disabled:cursor-not-allowed",
   "disabled:opacity-50",
   "aria-checked:[background:var(--vde-color-accent)]",
-  "aria-[checked=false]:[background:var(--vde-color-border)]",
+  "aria-[checked=false]:[background:var(--vde-switch-track)]",
 ].join(" ");
 
 const thumbClasses = [
@@ -41,8 +41,7 @@ const thumbClasses = [
   "h-5",
   "w-5",
   "[border-radius:var(--vde-radius-pill)]",
-  "[background:var(--vde-color-background)]",
-  "[box-shadow:var(--vde-shadow-ambient)]",
+  "[box-shadow:var(--vde-switch-thumb-shadow)]",
   "transition-transform",
   "[transition-duration:var(--vde-motion-duration-fast)]",
   "[transition-timing-function:var(--vde-motion-easing-standard)]",
@@ -86,7 +85,12 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       >
         <span
           aria-hidden="true"
-          className={[thumbClasses, on ? "translate-x-5" : "translate-x-0"].join(" ")}
+          className={[
+            thumbClasses,
+            on
+              ? "translate-x-5 [background:var(--vde-switch-thumb-checked)]"
+              : "translate-x-0 [background:var(--vde-switch-thumb)]",
+          ].join(" ")}
         />
       </button>
     );

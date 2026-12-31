@@ -7,7 +7,7 @@ import { join } from 'node:path';
  * (code splitting puts anything shared in chunks). With `sideEffects` limited
  * to CSS in package.json, an app's bundler can then drop every module it
  * doesn't import: `import { Button }` no longer ships Radix, the charts and
- * all 13 visions. Types are still one bundle from src/index.ts.
+ * all 14 visions. Types are still one bundle from src/index.ts.
  * scripts/check-bundle-size.mjs measures this in CI.
  */
 function sourceModules(dir: string): string[] {

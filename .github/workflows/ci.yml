@@ -164,7 +164,7 @@ jobs:
       - name: Validate Storybook status tags match componentStatus
         run: pnpm validate:story-status
 
-      # Exports plus the design floors: WCAG AA contrast across all 13 visions in
+      # Exports plus the design floors: WCAG AA contrast across all 14 visions in
       # both modes, the body line-height and interactive type floors, the radius
       # scale, edge redundancy, and overshoot on the standard easing.
       - name: Validate design-system exports and design floors
@@ -191,7 +191,7 @@ jobs:
       # Advisory. The source currently reports exactly one anti-pattern —
       # clay_soft's emphatic spring — and that is a documented divergence, not a
       # backlog item (see the Motion section of DESIGN.md). The remaining notes
-      # are "colour outside DESIGN.md", which is inherent to a 13-vision catalog
+      # are "colour outside DESIGN.md", which is inherent to a 14-vision catalog
       # whose records cannot all fit one single-valued frontmatter. Keeping this
       # advisory is deliberate: the rules we hold to are in eslint and the floor
       # validator, and this is the wider net that catches what they do not.

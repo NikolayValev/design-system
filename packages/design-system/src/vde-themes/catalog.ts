@@ -11,6 +11,7 @@ import { solarpunkTheme } from "./solarpunk.theme";
 import { swissInternationalTheme } from "./swiss-international.theme";
 import { synthwaveTheme } from "./synthwave.theme";
 import { terminalTheme } from "./terminal.theme";
+import { workbenchTheme } from "./workbench.theme";
 import { y2kChromeTheme } from "./y2k-chrome.theme";
 import { zenTheme } from "./zen.theme";
 
@@ -26,6 +27,7 @@ export {
   swissInternationalTheme,
   synthwaveTheme,
   terminalTheme,
+  workbenchTheme,
   y2kChromeTheme,
   zenTheme,
 };
@@ -47,6 +49,7 @@ export const visionThemes: VisionTheme[] = [
   // Technical & Utility
   terminalTheme,
   brutalistTheme,
+  workbenchTheme,
   // Atmospheric & Luminous
   immersiveTheme,
   synthwaveTheme,

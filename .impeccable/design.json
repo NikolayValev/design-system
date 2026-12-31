@@ -6,17 +6,17 @@
     "shadows": {
       "ambient": {
         "role": "resting",
-        "description": "The resting shadow on a surface. Tightened to a seam in the eleven visions whose hairline defines the edge; left wide in immersive and synthwave, which drop the hairline instead.",
+        "description": "The resting shadow on a surface. Tightened to a seam in the twelve visions whose hairline defines the edge; left wide in immersive and synthwave, which drop the hairline instead.",
         "token": "--vde-shadow-ambient"
       },
       "hard": {
         "role": "offset",
-        "description": "An offset shadow with no blur. Brutalist and terminal idiom.",
+        "description": "An offset shadow with no blur. Brutalist, terminal and workbench idiom.",
         "token": "--vde-shadow-hard"
       },
       "neon": {
         "role": "glow",
-        "description": "A coloured glow. Deliberate character in terminal, immersive, synthwave, solarpunk and y2k_chrome; none in the other eight.",
+        "description": "A coloured glow. Deliberate character in terminal, immersive, synthwave, solarpunk and y2k_chrome; none in the other nine.",
         "token": "--vde-shadow-neon"
       }
     },
@@ -36,7 +36,7 @@
     },
     "backdrop": {
       "token": "--vde-surface-blur",
-      "rule": "Blur is a vision's choice, not a default. It is 0px in seven visions; immersive at 14px and synthwave at 10px are the ones where layering is the thesis."
+      "rule": "Blur is a vision's choice, not a default. It is 0px in eight visions; immersive at 14px and synthwave at 10px are the ones where layering is the thesis."
     },
     "measure": {
       "token": "--vde-measure",
@@ -44,7 +44,7 @@
       "rule": "Prose slots cap here. Inside the 65-75 character readable band."
     },
     "floors": {
-      "contrast": "WCAG AA 4.5:1 on seven foreground/background pairs, both modes, all 13 visions",
+      "contrast": "WCAG AA 4.5:1 on seven foreground/background pairs, both modes, all 14 visions",
       "bodyLineHeight": 1.5,
       "interactiveFontSize": "0.875rem",
       "bodyFontSize": "1rem",

@@ -26,10 +26,10 @@ export const StatChip = React.forwardRef<HTMLLIElement, StatChipProps>(
 
     return (
       <li ref={ref} className={classes} {...props}>
-        <p className="[font-size:var(--vde-font-size-caption)] [letter-spacing:var(--vde-letter-spacing-wide)] [line-height:var(--vde-line-height-ui)] [color:var(--vde-color-muted-foreground)] [font-family:var(--vde-font-mono)]">
+        <p className="[font-size:var(--vde-font-size-caption)] [letter-spacing:var(--vde-letter-spacing-wide)] [line-height:var(--vde-line-height-ui)] [color:var(--vde-color-muted-foreground)] [font-family:var(--vde-font-mono)] [text-transform:var(--vde-label-transform)]">
           {label}
         </p>
-        <p className="font-semibold [margin-top:var(--vde-space-xs)] [font-size:var(--vde-font-size-title)] [font-family:var(--vde-font-display)] [line-height:var(--vde-line-height-tight)]">
+        <p className="font-semibold [margin-top:var(--vde-space-xs)] [font-size:var(--vde-font-size-title)] [font-family:var(--vde-font-display)] [font-synthesis-weight:var(--vde-heading-synthesis)] [line-height:var(--vde-line-height-tight)]">
           {value}
         </p>
       </li>

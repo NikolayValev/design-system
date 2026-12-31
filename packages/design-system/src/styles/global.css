@@ -128,6 +128,30 @@
   --vde-gallery-torn-clip-path: none;
   --vde-gallery-tape-opacity: 0;
   --vde-media-scanline-opacity: 0;
+  /*
+   * How controls, headings and labels are drawn. The defaults are what the
+   * components did before these were tokens, so a vision only sets the ones it
+   * wants to change.
+   */
+  --vde-control-edge: transparent;
+  --vde-control-shadow: var(--vde-shadow-ambient);
+  --vde-control-shadow-hover: var(--vde-control-shadow);
+  --vde-control-shadow-press: var(--vde-control-shadow);
+  --vde-control-outline-background: transparent;
+  --vde-control-outline-shadow: none;
+  --vde-control-outline-shadow-hover: var(--vde-control-outline-shadow);
+  --vde-control-hover-translate: none;
+  --vde-control-press-translate: 0 1px;
+  --vde-control-marker: var(--vde-color-accent);
+  --vde-control-marker-size: 0.125rem;
+  --vde-switch-track: var(--vde-color-border);
+  --vde-switch-thumb: var(--vde-color-background);
+  --vde-switch-thumb-checked: var(--vde-color-background);
+  --vde-switch-thumb-shadow: var(--vde-shadow-ambient);
+  --vde-link-card-shadow: var(--vde-shadow-ambient);
+  --vde-heading-transform: none;
+  --vde-heading-synthesis: weight;
+  --vde-label-transform: none;
 }
 
 @theme inline {

@@ -66,5 +66,5 @@ export const indicatorSlotClasses = [
   "w-4",
   "items-center",
   "justify-center",
-  "text-[var(--vde-color-accent)]",
+  "[color:var(--vde-control-marker)]",
 ].join(" ");

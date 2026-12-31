@@ -126,13 +126,13 @@ Components reference variables, never raw values:
 
 ## Vision Themes
 
-The design system ships **13 curated visions** across five families. Each vision provides a complete set of `--vde-*` CSS custom properties (colors, spacing, radius, typography motion) plus shadcn-compatible aliases (`--primary`, `--background`, `--foreground`, etc.).
+The design system ships **14 curated visions** across five families. Each vision provides a complete set of `--vde-*` CSS custom properties (colors, spacing, radius, typography motion) plus shadcn-compatible aliases (`--primary`, `--background`, `--foreground`, etc.).
 
 Families and vision IDs:
 
 - **Editorial & Print** — `editorial`, `museum`
 - **Minimal & Structured** — `swiss_international`, `zen`, `clay_soft`
-- **Technical & Utility** — `terminal`, `brutalist`
+- **Technical & Utility** — `terminal`, `brutalist`, `workbench`
 - **Atmospheric & Luminous** — `immersive`, `synthwave`, `noir`
 - **Expressive & Statement** — `solarpunk`, `y2k_chrome`
 
