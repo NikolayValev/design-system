@@ -1,5 +1,13 @@
 # @nikolayvalev/command-panel
 
+## 5.0.0
+
+### Patch Changes
+
+- Updated dependencies [8213433]
+- Updated dependencies [af3e162]
+  - @nikolayvalev/design-system@3.3.0
+
 ## 4.0.0
 
 ### Patch Changes
