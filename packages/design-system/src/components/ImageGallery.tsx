@@ -69,6 +69,12 @@ function columnClasses(count: number, tall: boolean): string {
   return "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4";
 }
 
+/*
+ * Square, for an icon. The padding is marked important because it has to beat the
+ * one from the button's size, and Tailwind v4 orders the two the other way round.
+ */
+const arrowButtonClasses = "w-11 shrink-0 !px-0";
+
 function Arrow({ back = false }: { back?: boolean }): JSX.Element {
   return (
     <svg
@@ -195,7 +201,7 @@ export const ImageGallery = React.forwardRef<
                   <Button
                     variant="outline"
                     size="lg"
-                    className="w-11 shrink-0 [padding-inline:0]"
+                    className={arrowButtonClasses}
                     aria-label={words.previous}
                     onClick={() => step(-1)}
                   >
@@ -204,7 +210,7 @@ export const ImageGallery = React.forwardRef<
                   <Button
                     variant="outline"
                     size="lg"
-                    className="w-11 shrink-0 [padding-inline:0]"
+                    className={arrowButtonClasses}
                     aria-label={words.next}
                     onClick={() => step(1)}
                   >

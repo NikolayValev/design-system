@@ -12,6 +12,7 @@ import {
 import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { Button } from "./Button";
+import { utilities } from "../styles/tailwind-v4-test-utils";
 import { FactList } from "./FactList";
 import { FilterGroup } from "./FilterGroup";
 import { ImageGallery } from "./ImageGallery";
@@ -89,6 +90,25 @@ describe("ImageGallery", () => {
     await user.keyboard("{Escape}");
     rerender(<ImageGallery label="Photos" images={[]} />);
     expect(container.innerHTML).toBe("");
+  });
+
+  // Tailwind v4 orders utilities its own way, so the gallery's padding can lose
+  // to the button's. With 24px each side, a 44px button has no room for its icon.
+  it("leaves room for the arrow icons in Tailwind v4", async () => {
+    const { viewer } = await openSecond();
+    for (const name of ["Previous image", "Next image"]) {
+      const button = within(viewer).getByRole("button", { name });
+      const css = await utilities([...button.classList]);
+      const paddings = [
+        ...css.matchAll(/^ {2}\S+ \{\s*padding-inline: ([^;]+);/gm),
+      ].map((match) => match[1]);
+      const winner =
+        paddings.find((value) => value.includes("!important")) ??
+        paddings[paddings.length - 1];
+      expect(winner, paddings.join(", ")).toMatch(
+        /^(0|calc\(var\(--spacing\) \* 0\))( !important)?$/,
+      );
+    }
   });
 
   it("takes its words from the app", async () => {

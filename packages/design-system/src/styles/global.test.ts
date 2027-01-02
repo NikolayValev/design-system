@@ -1,25 +1,5 @@
-import { readFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { compile } from 'tailwindcss';
 import { describe, expect, it } from 'vitest';
-
-const require = createRequire(import.meta.url);
-const here = path.dirname(fileURLToPath(import.meta.url));
-
-/** Compile global.css with the real Tailwind v4 compiler, as a consumer's build would. */
-async function utilities(candidates: string[]): Promise<string> {
-  const css = await readFile(path.join(here, 'global.css'), 'utf8');
-  const compiler = await compile(css, {
-    base: here,
-    loadStylesheet: async (id, base) => {
-      const file = id === 'tailwindcss' ? require.resolve('tailwindcss/index.css') : path.resolve(base, id);
-      return { path: file, base: path.dirname(file), content: await readFile(file, 'utf8') };
-    },
-  });
-  return compiler.build(candidates);
-}
+import { utilities } from './tailwind-v4-test-utils';
 
 /** The declaration a single utility compiles to, e.g. `max-width: var(--container-3xl)`. */
 function declaration(css: string, className: string, property: string): string | undefined {
