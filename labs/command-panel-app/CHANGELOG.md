@@ -1,5 +1,13 @@
 # @apps/command-panel
 
+## 0.0.8
+
+### Patch Changes
+
+- Updated dependencies [1fe1261]
+  - @nikolayvalev/design-system@3.3.1
+  - @nikolayvalev/command-panel@5.0.0
+
 ## 0.0.7
 
 ### Patch Changes

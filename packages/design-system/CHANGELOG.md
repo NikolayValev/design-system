@@ -1,5 +1,11 @@
 # Migration to OKLCH Color System
 
+## 3.3.1
+
+### Patch Changes
+
+- 1fe1261: `ImageGallery` shows the arrows on its previous and next buttons again in apps on Tailwind v4, where the button's own padding left them no room.
+
 ## 3.3.0
 
 ### Minor Changes
