@@ -1,6 +1,6 @@
 {
   "name": "@nikolayvalev/design-system",
-  "version": "3.3.0",
+  "version": "3.3.1",
   "description": "Many brands, one codebase: a React component library with 14 visual identities, each in light and dark.",
   "type": "module",
   "bin": {
